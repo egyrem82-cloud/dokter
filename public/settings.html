@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengaturan - Dyraadoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+
+  <!-- ✅ Schema.org — VALID -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "Klinik Asy-Syifa Husada",
+    "alternateName": "Dyraadoc",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Raya Takeran",
+      "addressLocality": "Takeran",
+      "addressRegion": "Magetan",
+      "postalCode": "63372",
+      "addressCountry": "ID"
+    },
+    "telephone": "+62351123456"
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+      --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+    }
+    .sidebar.hidden, .sidebar:not(.show) { display: none; }
+    @media (max-width: 991px) {
+      .sidebar { display: none !important; }
+    }
+
+    .sidebar-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .sidebar-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+    }
+    .nav-item {
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-item:hover,
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .nav-item.active {
+      border-left: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .user-name { font-size: 0.875rem; font-weight: 500; color: var(--secondary); }
+    .user-role { font-size: 0.75rem; color: var(--gray); }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-logout:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .main-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-left: 0;
+      transition: margin-left 0.3s ease;
+    }
+    .main-layout.with-sidebar {
+      margin-left: 280px;
+    }
+
+    .navbar {
+      background: white;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+
+    .btn {
+      padding: 0.625rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .main-content {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .header-icon {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .header-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .header-text p {
+      color: var(--gray);
+      font-size: 1rem;
+      margin: 0.25rem 0 0;
+    }
+
+    .settings-section {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--gray-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: white;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+    .form-error {
+      color: #ef4444;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    /* ✅ Upload Avatar */
+    .avatar-upload {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .avatar-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      overflow: hidden;
+    }
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .avatar-input {
+      display: none;
+    }
+    .avatar-label {
+      padding: 0.75rem 1.5rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .avatar-label:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ✅ Password Strength */
+    .password-strength {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      background: #ef4444;
+      transition: width 0.3s, background 0.3s;
+    }
+    .strength-weak { background: #ef4444; }
+    .strength-medium { background: #f59e0b; }
+    .strength-strong { background: #10b981; }
+
+    /* ✅ Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .2s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      transform: translateX(200%);
+      transition: transform 0.3s ease;
+      z-index: 9999;
+    }
+    .toast.show {
+      transform: translateX(0);
+    }
+    .toast.success { background: #10b981; }
+    .toast.error { background: #ef4444; }
+
+    .footer {
+      background: var(--secondary);
+      color: white;
+      padding: 1.25rem 2rem;
+      flex-shrink: 0;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .footer-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .footer-info p { margin: 0 0 0.5rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="pilih-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">health_and_safety</span> Pilih Dokter
+      </a>
+      <a href="jadwal-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">schedule</span> Jadwal
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <span class="material-symbols-outlined">history</span> Riwayat
+      </a>
+      <a href="settings.html" class="nav-item active">
+        <span class="material-symbols-outlined">settings</span> Pengaturan
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar" id="sidebar-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-role">Pasien</div>
+        </div>
+      </div>
+      <button id="sidebar-logout-btn" class="btn-logout">
+        <span class="material-symbols-outlined">logout</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-layout" id="mainLayout">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <img src="assets/img/logo.jpg" alt="Logo Klinik" class="logo" />
+        <span>Dyraadoc</span>
+      </div>
+      <div class="nav-links" id="navRight">
+        <!-- Diisi dinamis -->
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="page-header">
+          <span class="header-icon"><span class="material-symbols-outlined">settings</span></span>
+          <div class="header-text">
+            <h1>Pengaturan Akun</h1>
+            <p>Kelola profil, keamanan, dan preferensi Anda</p>
+          </div>
+        </div>
+
+        <form id="settingsForm">
+          <!-- ✅ Profil -->
+          <section class="settings-section">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined">person</span> Profil
+            </h2>
+            <div class="form-group">
+              <label class="form-label">Foto Profil</label>
+              <div class="avatar-upload">
+                <div class="avatar-preview" id="avatarPreview">
+                  <span id="avatarInitial">U</span>
+                </div>
+                <div>
+                  <input type="file" id="avatarInput" class="avatar-input" accept="image/*">
+                  <label for="avatarInput" class="avatar-label">Unggah Foto</label>
+                  <p style="font-size: 0.875rem; color: var(--gray); margin-top: 0.5rem;">
+                    Format: JPG, PNG (max 2 MB)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="fullName" class="form-control" placeholder="Masukkan nama lengkap">
+              <div class="form-error" id="fullNameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nomor HP</label>
+              <input type="tel" id="phone" class="form-control" placeholder="Contoh: 081234567890">
+              <div class="form-error" id="phoneError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat</label>
+              <textarea id="address" class="form-control" rows="3" placeholder="Alamat lengkap"></textarea>
+              <div class="form-error" id="addressError"></div>
+            </div>
+          </section>
+
+          <!-- ✅ Keamanan -->
+          <section class="settings-section">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined">lock</span> Keamanan
+            </h2>
+            <div class="form-group">
+              <label class="form-label">Password Lama</label>
+              <input type="password" id="oldPassword" class="form-control" placeholder="••••••••">
+              <div class="form-error" id="oldPasswordError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password Baru</label>
+              <input type="password" id="newPassword" class="form-control" placeholder="••••••••">
+              <div class="password-strength">
+                <div class="strength-bar" id="strengthBar"></div>
+              </div>
+              <div class="form-error" id="newPasswordError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Konfirmasi Password Baru</label>
+              <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••">
+              <div class="form-error" id="confirmPasswordError"></div>
+            </div>
+          </section>
+
+          <!-- ✅ Preferensi -->
+          <section class="settings-section">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined">notifications</span> Preferensi
+            </h2>
+            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>Notifikasi Email</span>
+              <label class="switch">
+                <input type="checkbox" id="emailNotify" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>Notifikasi SMS</span>
+              <label class="switch">
+                <input type="checkbox" id="smsNotify">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>Mode Gelap</span>
+              <label class="switch">
+                <input type="checkbox" id="darkMode">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">
+              <span class="material-symbols-outlined">save</span> Simpan Perubahan
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-outline">
+              <span class="material-symbols-outlined">undo</span> Batalkan
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo-text">
+          <img src="assets/img/logo.jpg" alt="Logo Klinik" class="footer-logo" />
+          <span>Klinik Asy-Syifa Husada</span>
+        </div>
+        <div class="footer-info">
+          <p>© 2025 Klinik Asy-Syifa Husada — Takeran, Magetan</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ✅ Validasi & Helper
+    function validatePhone(phone) {
+      const re = /^08[1-9][0-9]{7,10}$/;
+      return re.test(phone);
+    }
+
+    function getPasswordStrength(password) {
+      let score = 0;
+      if (password.length >= 6) score++;
+      if (/[a-z]/.test(password)) score++;
+      if (/[A-Z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+      return Math.min(score, 4);
+    }
+
+    function updatePasswordStrength() {
+      const pass = document.getElementById('newPassword').value;
+      const bar = document.getElementById('strengthBar');
+      const strength = getPasswordStrength(pass);
+      
+      bar.style.width = `${strength * 25}%`;
+      bar.className = 'strength-bar';
+      if (strength >= 3) bar.classList.add('strength-strong');
+      else if (strength === 2) bar.classList.add('strength-medium');
+      else if (strength > 0) bar.classList.add('strength-weak');
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function loadUserData() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (user) {
+        document.getElementById('fullName').value = user.nama_lengkap || '';
+        document.getElementById('phone').value = user.no_hp || '';
+        document.getElementById('address').value = user.alamat || '';
+
+        // Avatar
+        const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+        document.getElementById('avatarInitial').textContent = initial;
+        
+        if (user.foto_profile) {
+          document.getElementById('avatarPreview').innerHTML = `<img src="${user.foto_profile}" alt="Foto Profil">`;
+        }
+
+        // Sidebar
+        document.getElementById('sidebar-user-name').textContent = user.nama_lengkap || 'User';
+        const sidebarInitial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+        document.getElementById('sidebar-avatar').innerHTML = `<span>${sidebarInitial}</span>`;
+
+        // Preferensi
+        document.getElementById('emailNotify').checked = user.notifications?.email !== false;
+        document.getElementById('smsNotify').checked = user.notifications?.sms === true;
+        document.getElementById('darkMode').checked = user.theme === 'dark';
+      }
+    }
+
+    function saveUserData() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        showToast('Sesi berakhir. Silakan login ulang.', 'error');
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return false;
+      }
+
+      // Validasi
+      let valid = true;
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      if (!fullName) {
+        document.getElementById('fullNameError').textContent = 'Nama lengkap wajib diisi';
+        document.getElementById('fullNameError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('fullNameError').style.display = 'none';
+      }
+
+      if (!validatePhone(phone)) {
+        document.getElementById('phoneError').textContent = 'Nomor HP tidak valid (contoh: 081234567890)';
+        document.getElementById('phoneError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('phoneError').style.display = 'none';
+      }
+
+      if (!address) {
+        document.getElementById('addressError').textContent = 'Alamat wajib diisi';
+        document.getElementById('addressError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('addressError').style.display = 'none';
+      }
+
+      // Password
+      const oldPass = document.getElementById('oldPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+
+      if (newPass || oldPass || confirmPass) {
+        if (!oldPass) {
+          document.getElementById('oldPasswordError').textContent = 'Masukkan password lama';
+          document.getElementById('oldPasswordError').style.display = 'block';
+          valid = false;
+        } else {
+          document.getElementById('oldPasswordError').style.display = 'none';
+        }
+
+        if (newPass.length < 6) {
+          document.getElementById('newPasswordError').textContent = 'Password minimal 6 karakter';
+          document.getElementById('newPasswordError').style.display = 'block';
+          valid = false;
+        } else {
+          document.getElementById('newPasswordError').style.display = 'none';
+        }
+
+        if (newPass !== confirmPass) {
+          document.getElementById('confirmPasswordError').textContent = 'Password tidak cocok';
+          document.getElementById('confirmPasswordError').style.display = 'block';
+          valid = false;
+        } else {
+          document.getElementById('confirmPasswordError').style.display = 'none';
+        }
+      }
+
+      if (!valid) return false;
+
+      // Update data
+      const updatedUser = {
+        ...user,
+        nama_lengkap: fullName,
+        no_hp: phone,
+        alamat: address,
+        notifications: {
+          email: document.getElementById('emailNotify').checked,
+          sms: document.getElementById('smsNotify').checked
+        },
+        theme: document.getElementById('darkMode').checked ? 'dark' : 'light'
+      };
+
+      // Simpan ke localStorage
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+
+      // Simulasi API success (bisa diganti dengan fetch ke backend)
+      setTimeout(() => {
+        showToast('Pengaturan berhasil disimpan!');
+      }, 300);
+
+      return true;
+    }
+
+    // ✅ Init
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      const token = localStorage.getItem('token');
+      const isLoggedIn = !!(user && token);
+
+      if (!isLoggedIn) {
+        showToast('Silakan login terlebih dahulu', 'error');
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return;
+      }
+
+      // Sidebar
+      const sidebar = document.getElementById('sidebar');
+      const mainLayout = document.getElementById('mainLayout');
+      sidebar.classList.add('show');
+      mainLayout.classList.add('with-sidebar');
+
+      // Nav
+      document.getElementById('navRight').innerHTML = `
+        <span style="color:#64748b">Halo, <strong>${user.nama_lengkap || user.username}</strong></span>
+      `;
+
+      // Logout
+      document.getElementById('sidebar-logout-btn').onclick = () => {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        location.reload();
+      };
+
+      // Load data
+      loadUserData();
+
+      // Events
+      document.getElementById('newPassword').addEventListener('input', updatePasswordStrength);
+      document.getElementById('avatarInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById('avatarPreview').innerHTML = `<img src="${reader.result}" alt="Foto Profil">`;
+            // Simpan ke localStorage (base64 sementara)
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            user.foto_profile = reader.result;
+            localStorage.setItem('user', JSON.stringify(user));
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', e => {
+        e.preventDefault();
+        saveUserData();
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        loadUserData();
+        showToast('Perubahan dibatalkan', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

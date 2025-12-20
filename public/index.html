@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dyraadoc • Klinik Asy-Syifa Husada - Takeran, Magetan</title>
+  <meta name="description" content="Pelayanan kesehatan terpercaya di Takeran, Magetan — Cepat, Aman, dan Penuh Keikhlasan.">
+  
+  <!-- ✅ FIXED: HAPUS SEMUA SPASI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  
+  <style>
+    /* ========================================
+       🌿 HOME.CSS — Google UI Style (Embedded)
+       ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+      --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(13, 148, 136, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid rgba(13, 148, 136, 0.1);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--secondary);
+      transition: transform 0.3s;
+    }
+
+    .nav-brand:hover {
+      transform: scale(1.02);
+    }
+
+    .logo {
+      height: 42px;
+      width: 42px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.2);
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      padding: 5rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-content {
+      flex: 1;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      color: var(--secondary);
+      letter-spacing: -0.5px;
+    }
+
+    .highlight {
+      position: relative;
+      color: var(--primary);
+      display: inline-block;
+    }
+
+    .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.3), rgba(13, 148, 136, 0.1));
+      border-radius: 3px;
+      z-index: -1;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      animation: fadeInScale 1s ease-out 0.3s both;
+      position: relative;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-logo {
+      width: 380px;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(13, 148, 136, 0.2);
+      border: 4px solid white;
+      transition: transform 0.4s;
+    }
+
+    .hero-logo:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 5rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(13, 148, 136, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(13, 148, 136, 0.15);
+      border-color: var(--primary-light);
+    }
+
+    .info-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      display: inline-block;
+      transition: transform 0.4s;
+    }
+
+    .info-card:hover .card-icon {
+      transform: scale(1.2) rotateY(360deg);
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .info-card p {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 4rem 5%;
+      background: linear-gradient(135deg, var(--primary-light) 0%, #dbeafe 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.1), transparent);
+      border-radius: 50%;
+    }
+
+    .contact-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 3rem;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(13, 148, 136, 0.12);
+      position: relative;
+      border: 2px solid rgba(13, 148, 136, 0.1);
+    }
+
+    .contact-card h2 {
+      color: var(--secondary);
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 1.05rem;
+    }
+
+    .contact-list > li {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 1rem;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+
+    .contact-list > li:hover {
+      background: var(--primary-light);
+    }
+
+    .contact-list .material-symbols-outlined {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-top: 2px;
+    }
+
+    .contact-list strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact-list a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-list a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .schedule-list {
+      padding-left: 1.5rem;
+      margin: 0.75rem 0 0;
+      list-style: disc;
+    }
+
+    .schedule-list li {
+      margin: 0.5rem 0;
+      color: var(--gray);
+    }
+
+    /* News Ticker */
+    .news-ticker {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #0d9488, #0c4a6e);
+      color: white;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 -4px 20px rgba(13, 148, 136, 0.4);
+      z-index: 1000;
+      animation: fadeInUp 0.5s ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ticker-label {
+      font-weight: 700;
+      margin-right: 15px;
+      font-size: 1rem;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 45s linear infinite;
+    }
+
+    .ticker-content:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .ticker-content a {
+      color: #e0f2fe;
+      text-decoration: none;
+      margin: 0 25px;
+      transition: color 0.3s;
+    }
+
+    .ticker-content a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* Assistant Panel */
+    .assistant-panel {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .assistant-panel.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .assistant-avatar {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.4);
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: all 0.3s;
+      border: 3px solid white;
+    }
+
+    .assistant-avatar:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 8px 30px rgba(13, 148, 136, 0.5);
+    }
+
+    .assistant-bubble {
+      background: white;
+      padding: 14px 18px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(13, 148, 136, 0.15);
+      font-size: 0.95rem;
+      max-width: 280px;
+      line-height: 1.6;
+      border: 2px solid var(--primary-light);
+    }
+
+    .assistant-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .assistant-btn {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--gray-light);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .assistant-btn:hover {
+      background: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .assistant-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .assistant-btn.primary:hover {
+      box-shadow: 0 4px 16px rgba(13, 148, 136, 0.4);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, var(--secondary), #0369a1);
+      color: white;
+      margin-top: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent, var(--primary));
+    }
+
+    .footer p {
+      margin: 0.75rem 0;
+      font-size: 1rem;
+    }
+
+    .footer a {
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* Material Icons */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 1.2rem;
+      vertical-align: middle;
+    }
+
+    .card-icon .material-symbols-outlined {
+      font-size: 3.5rem;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 5%;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-logo {
+        width: 280px;
+        height: 280px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .info-grid,
+      .contact-section {
+        padding: 2rem 5%;
+      }
+
+      .contact-card {
+        padding: 2rem;
+      }
+
+      .assistant-panel {
+        bottom: 80px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Assistant Dyraadoc -->
+  <div id="assistant-panel" class="assistant-panel">
+    <div class="assistant-avatar">🌿</div>
+    <div class="assistant-bubble">
+      Assalamu’alaikum, ada yang bisa <strong>Dyraadoc</strong> bantu?
+    </div>
+    <div class="assistant-actions">
+      <button class="assistant-btn" onclick="showJadwal()">
+        <span class="material-symbols-outlined">calendar_month</span> Jadwal Dokter
+      </button>
+      <button class="assistant-btn primary" onclick="goToRegister()">
+        <span class="material-symbols-outlined">edit_note</span> Daftar
+      </button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <img src="assets/img/logo.jpg" alt="Logo Asy-Syifa Husada" class="logo" />
+      <span>Klinik Asy-Syifa Husada</span>
+    </div>
+    <div class="nav-links">
+      <a href="jadwal-dokter.html" class="nav-link">
+        <span class="material-symbols-outlined">event</span> Jadwal Dokter
+      </a>
+      <a href="login.html" class="nav-link">
+        <span class="material-symbols-outlined">login</span> Masuk
+      </a>
+      <a href="daftar.html" class="btn btn-outline">
+        <span class="material-symbols-outlined">person_add</span> Daftar
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Selamat Datang di <span class="highlight">Klinik Asy-Syifa Husada</span></h1>
+      <p class="subtitle">
+        Pelayanan kesehatan terpercaya di <strong>Takeran, Magetan</strong>.<br>
+        Cepat, Aman, dan Penuh Keikhlasan.
+      </p>
+      <div class="hero-cta">
+        <a href="jadwal-dokter.html" class="btn btn-primary">
+          <span class="material-symbols-outlined">calendar_today</span> Lihat Jadwal Dokter
+        </a>
+        <a href="daftar.html" class="btn btn-secondary">
+          <span class="material-symbols-outlined">assignment_ind</span> Daftar Pasien Baru
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/img/logo.jpg" alt="Logo Klinik" class="hero-logo">
+    </div>
+  </header>
+
+  <!-- Info Panels -->
+  <section class="info-grid">
+    <div class="info-card">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">medical_services</span>
+      </div>
+      <h3>Layanan Lengkap</h3>
+      <p>Umum, Gigi, dan Konsultasi via Chat dengan tenaga medis profesional.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">volunteer_activism</span>
+      </div>
+      <h3>Penuh Keikhlasan</h3>
+      <p>Dilayani dengan hati, sesuai nilai-nilai Asy-Syifa.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">location_on</span>
+      </div>
+      <h3>Lokasi Strategis</h3>
+      <p>Di pusat Takeran, Magetan — mudah diakses dari mana saja.</p>
+    </div>
+  </section>
+
+  <!-- Contact & Location -->
+  <section class="contact-section">
+    <div class="contact-card">
+      <h2>
+        <span class="material-symbols-outlined">contact_phone</span>
+        Kontak & Jam Praktik
+      </h2>
+      <ul class="contact-list">
+        <li>
+          <span class="material-symbols-outlined">place</span>
+          <div>
+            <strong>Alamat</strong>: Jl. Raya Takeran No. 45, Magetan
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined">call</span>
+          <div>
+            <strong>WA Resmi</strong>: 
+            <a href="https://wa.me/087839753605" target="_blank">+62 878-3975-3605</a>
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined">schedule</span>
+          <div>
+            <strong>Jam Praktik</strong>:
+            <ul class="schedule-list">
+              <li>Senin–Jumat: 07.30–12.30 & 16.00–21.00</li>
+              <li>Sabtu: 13.00–17.00 & 17.30–21.00</li>
+              <li>Minggu & Libur Nasional: 13.00–17.00</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 <strong>Klinik Asy-Syifa Husada</strong> — Takeran, Magetan</p>
+    <p>Dibuat oleh Dyraadoc • Sistem Informasi Klinik</p>
+  </footer>
+
+  <!-- News Ticker (Sticky Bottom) -->
+  <div class="news-ticker">
+    <span class="ticker-label">📰 Berita Kesehatan Hari Ini:</span>
+    <div class="ticker-content" id="tickerContent">
+      Memuat berita kesehatan terkini...
+    </div>
+  </div>
+
+  <script>
+    // ===== HOME.JS — Embedded =====
+    function showJadwal() {
+      window.location.href = 'jadwal-dokter.html';
+    }
+    function goToRegister() {
+      window.location.href = 'daftar.html';
+    }
+    async function loadHealthNews() {
+      const tickerEl = document.getElementById('tickerContent');
+      if (!tickerEl) return;
+      try {
+        // ✅ FIXED: hapus spasi di ceid=ID:id
+        const rssUrl = 'https://news.google.com/rss/search?q=kesehatan+indonesia&hl=id&gl=ID&ceid=ID:id';
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(proxyUrl);
+        const data = await res.json();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(data.contents, 'text/xml');
+        const items = Array.from(doc.querySelectorAll('item'))
+          .slice(0, 12)
+          .map(item => ({
+            title: item.querySelector('title')?.textContent?.replace(/[\u200B-\u200D\uFEFF]/g, '') || '[Berita]',
+            link: item.querySelector('link')?.textContent || '#'
+          }));
+        const repeated = [...items, ...items, ...items];
+        tickerEl.innerHTML = repeated.map(item => 
+          `<a href="${item.link}" target="_blank">${item.title}</a>`
+        ).join(' • ');
+      } catch (err) {
+        console.warn('⚠️ Fallback ke berita lokal');
+        const localNews = [
+          "Vaksinasi lansia capai 98% di Puskesmas Takeran",
+          "Klinik Asy-Syifa layani konsultasi gigi gratis tiap Sabtu",
+          "Tips sehat Ramadan: perbanyak kurma & air putih saat sahur",
+          "DBD turun 40% berkat gerakan PSN 3M+",
+          "Rapid test antigen hasil 15 menit tersedia di Asy-Syifa"
+        ];
+        tickerEl.innerHTML = [...localNews, ...localNews, ...localNews].join(' • ');
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const panel = document.getElementById('assistant-panel');
+      if (panel) setTimeout(() => panel.classList.add('show'), 800);
+      loadHealthNews();
+      setInterval(loadHealthNews, 20 * 60 * 1000);
+    });
+  </script>
+</body>
+</html>

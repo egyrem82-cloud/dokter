@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Masuk - Dyraadoc | Klinik Asy-Syifa Husada</title>
+  <meta name="description" content="Sistem antrean & konsultasi online Klinik Asy-Syifa Husada Takeran, Magetan.">
+
+  <!-- ✅ Preconnect & Fonts (tanpa spasi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+
+  <!-- ✅ Schema.org — VALID (tanpa spasi) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "Klinik Asy-Syifa Husada",
+    "alternateName": "Dyraadoc",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Raya Takeran",
+      "addressLocality": "Takeran",
+      "addressRegion": "Magetan",
+      "postalCode": "63372",
+      "addressCountry": "ID"
+    },
+    "telephone": "+62351123456",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:30",
+      "closes": "21:00"
+    }],
+    "medicalSpecialty": "GeneralPractice",
+    "url": "https://dyraadoc.id"
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+      --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .auth-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: float 20s infinite ease-in-out;
+    }
+    .shape-1 { width: 300px; height: 300px; background: var(--primary); top: -100px; left: -100px; }
+    .shape-2 { width: 400px; height: 400px; background: var(--primary-dark); bottom: -150px; right: -150px; }
+    .shape-3 { width: 250px; height: 250px; background: var(--primary); top: 50%; right: 10%; }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0) rotate(0deg); }
+      25% { transform: translate(20px,-20px) rotate(5deg); }
+      50% { transform: translate(-15px,15px) rotate(-5deg); }
+      75% { transform: translate(15px,20px) rotate(3deg); }
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 50px;
+      background: white;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .back-link:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateX(-5px);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(13, 148, 136, 0.12);
+      overflow: hidden;
+      animation: slideUp 0.6s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-header {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-logo {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .auth-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    .auth-header p {
+      opacity: 0.95;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .clinic-location {
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+      opacity: 0.8;
+    }
+
+    .auth-form {
+      padding: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.625rem;
+      font-size: 0.95rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--gray-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: var(--light);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .password-toggle:hover {
+      color: var(--primary);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    .forgot-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .forgot-link:hover {
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 2rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .divider span {
+      padding: 0 1rem;
+    }
+
+    .btn-google {
+      width: 100%;
+      background: white;
+      color: #333;
+      border: 2px solid var(--gray-light);
+      padding: 0.875rem;
+      font-weight: 500;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .btn-google:hover {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .google-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .auth-footer {
+      text-align: center;
+      padding: 0 2rem 2rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .auth-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .auth-footer a:hover {
+      color: var(--primary-dark);
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transform: translateX(400px);
+      transition: transform 0.4s;
+      z-index: 9999;
+      max-width: 350px;
+    }
+    .toast.show {
+      transform: translateX(0);
+    }
+    .toast.success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .toast.error { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+    @media (max-width: 640px) {
+      .auth-container { padding: 1rem; }
+      .auth-card { border-radius: 20px; }
+      .auth-header { padding: 2rem 1.5rem; }
+      .auth-header h1 { font-size: 1.5rem; }
+      .auth-form { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="auth-shape shape-1"></div>
+    <div class="auth-shape shape-2"></div>
+    <div class="auth-shape shape-3"></div>
+  </div>
+
+  <a href="index.html" class="back-link">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M15 10H5M5 10L9 6M5 10L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Kembali ke Beranda
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">ASY</div>
+      <h1>Selamat Datang di Dyraadoc! 👋</h1>
+      <p>Masuk untuk konsultasi & antrean di <strong>Klinik Asy-Syifa Husada</strong></p>
+      <p class="clinic-location">📍 Takeran, Magetan</p>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label for="identifier">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+          </svg>
+          Email atau Username
+        </label>
+        <input 
+          type="text" 
+          id="identifier" 
+          name="identifier" 
+          placeholder="Contoh: pasien123 atau pasien@gmail.com"
+          required 
+          autocomplete="username" 
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          Kata Sandi
+        </label>
+        <div class="password-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Minimal 6 karakter"
+            required 
+            autocomplete="current-password" 
+          />
+          <button type="button" class="password-toggle" onclick="togglePassword()">
+            <svg class="eye-open" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+              <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+            </svg>
+            <svg class="eye-closed" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="display: none;">
+              <path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clip-rule="evenodd"/>
+              <path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="rememberMe" />
+          <span>Ingat saya</span>
+        </label>
+        <a href="#" class="forgot-link">Lupa kata sandi?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <span class="btn-text">Masuk ke Dyraadoc</span>
+      </button>
+    </form>
+
+    <div class="divider"><span>atau</span></div>
+
+    <div class="auth-form" style="padding: 0 2rem 1.5rem;">
+      <button type="button" id="googleLoginBtn" class="btn btn-google">
+        <svg class="google-icon" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Lanjutkan dengan Google
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      <p>Belum punya akun? <a href="daftar.html">Daftar sekarang →</a></p>
+      <p class="help-text">
+        Butuh bantuan? Hubungi kami: <strong>+62 351 123456</strong>
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ✅ Google Identity Services (tanpa spasi) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <script>
+    // 🔑 GANTI DENGAN CLIENT ID-MU YANG VALID
+    const GOOGLE_CLIENT_ID = "150871978436-alhaabqd2u2eutusn1r6e3teo9lpiq8p.apps.googleusercontent.com";
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const eyeOpen = document.querySelector('.eye-open');
+      const eyeClosed = document.querySelector('.eye-closed');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.style.display = 'none';
+        eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('loginBtn');
+      
+      if (!identifier || !password) {
+        showToast('❌ Email/username dan password wajib diisi', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        await new Promise(r => setTimeout(r, 800));
+        const user = {
+          id: Date.now(),
+          nama_lengkap: identifier.includes('@') ? identifier.split('@')[0] : identifier,
+          username: identifier,
+          email: identifier.includes('@') ? identifier : `${identifier}@example.com`,
+          foto_profile: null,
+          role: "Pasien"
+        };
+        localStorage.setItem('user', JSON.stringify(user));
+        localStorage.setItem('token', 'dummy-jwt-token-' + Math.random().toString(36).substr(2, 15));
+        showToast('✅ Login berhasil!', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 800);
+      } catch (err) {
+        showToast('❌ Login gagal. Cek kembali data Anda.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Dyraadoc';
+      }
+    }
+
+    function handleCredentialResponse(response) {
+      try {
+        const base64Url = response.credential.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0)).slice(-2)).join(''));
+        const payload = JSON.parse(jsonPayload);
+        
+        const user = {
+          id: payload.sub,
+          nama_lengkap: payload.name,
+          email: payload.email,
+          foto_profile: payload.picture,
+          role: "Pasien"
+        };
+        localStorage.setItem('user', JSON.stringify(user));
+        localStorage.setItem('token', response.credential);
+        showToast(`✅ Selamat datang, ${payload.name}!`, 'success');
+        setTimeout(() => location.href = 'dashboard.html', 800);
+      } catch (e) {
+        showToast('❌ Login Google gagal', 'error');
+      }
+    }
+
+    function initGoogleLogin() {
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.includes('123456')) {
+        console.warn('⚠️ Client ID belum diganti');
+        document.getElementById('googleLoginBtn').onclick = () => {
+          showToast('⚠️ Ganti GOOGLE_CLIENT_ID dengan milikmu di Google Cloud Console', 'error');
+        };
+        return;
+      }
+
+      try {
+        // Coba pakai Google Identity Services
+        if (window.google && google.accounts && google.accounts.id) {
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleCredentialResponse
+          });
+          google.accounts.id.renderButton(
+            document.getElementById('googleLoginBtn').parentNode,
+            { theme: "outline", size: "large", width: "100%" }
+          );
+          google.accounts.id.prompt();
+        } else {
+          // Fallback ke popup manual
+          document.getElementById('googleLoginBtn').onclick = () => {
+            const redirectUri = encodeURIComponent(window.location.origin + "/auth/google-callback.html");
+            const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile&prompt=select_account`;
+            window.open(url, 'Google Login', 'width=500,height=600');
+          };
+        }
+      } catch (err) {
+        console.error("Error init Google:", err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      
+      // Load Google SDK
+      const checkGoogle = setInterval(() => {
+        if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+          clearInterval(checkGoogle);
+          initGoogleLogin();
+        }
+      }, 100);
+
+      // Timeout fallback
+      setTimeout(() => {
+        if (typeof google === 'undefined') {
+          document.getElementById('googleLoginBtn').onclick = () => {
+            const redirectUri = encodeURIComponent(window.location.origin + "/auth/google-callback.html");
+            const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile&prompt=select_account`;
+            window.open(url, '_blank', 'width=500,height=600');
+          };
+        }
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar - Dyraadoc | Klinik Asy-Syifa Husada</title>
+  <meta name="description" content="Daftar akun untuk konsultasi & antrean online di Klinik Asy-Syifa Husada Takeran, Magetan.">
+
+  <!-- ✅ Preconnect & Fonts (SPASI DIHAPUS!) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+
+  <!-- ✅ Schema.org — VALID (tanpa spasi) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "Klinik Asy-Syifa Husada",
+    "alternateName": "Dyraadoc",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Raya Takeran",
+      "addressLocality": "Takeran",
+      "addressRegion": "Magetan",
+      "postalCode": "63372",
+      "addressCountry": "ID"
+    },
+    "telephone": "+62351123456",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:30",
+      "closes": "21:00"
+    }],
+    "medicalSpecialty": "GeneralPractice",
+    "url": "https://dyraadoc.id"
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+      --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .auth-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: float 20s infinite ease-in-out;
+    }
+    .shape-1 { width: 300px; height: 300px; background: var(--primary); top: -100px; left: -100px; }
+    .shape-2 { width: 400px; height: 400px; background: var(--primary-dark); bottom: -150px; right: -150px; }
+    .shape-3 { width: 250px; height: 250px; background: var(--primary); top: 50%; right: 10%; }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0) rotate(0deg); }
+      25% { transform: translate(20px,-20px) rotate(5deg); }
+      50% { transform: translate(-15px,15px) rotate(-5deg); }
+      75% { transform: translate(15px,20px) rotate(3deg); }
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 50px;
+      background: white;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .back-link:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateX(-5px);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(13, 148, 136, 0.12);
+      overflow: hidden;
+      animation: slideUp 0.6s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-header {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-logo {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .auth-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    .auth-header p {
+      opacity: 0.95;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .auth-form {
+      padding: 2rem;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.625rem;
+      font-size: 0.95rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--gray-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: var(--light);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s;
+    }
+    .form-group textarea { min-height: 80px; }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .password-toggle:hover {
+      color: var(--primary);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 0.375rem;
+    }
+    .input-error {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      cursor: pointer;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin-top: 0.125rem;
+    }
+    .link-terms {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .link-terms:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 2rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .divider span { padding: 0 1rem; }
+
+    .btn-google {
+      width: 100%;
+      background: white;
+      color: #333;
+      border: 2px solid var(--gray-light);
+      padding: 0.875rem;
+      font-weight: 500;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .btn-google:hover {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .google-icon { width: 20px; height: 20px; }
+
+    .auth-footer {
+      text-align: center;
+      padding: 0 2rem 2rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .auth-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transform: translateX(400px);
+      transition: transform 0.4s;
+      z-index: 9999;
+      max-width: 350px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .toast.error { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+    @media (max-width: 640px) {
+      .auth-container { padding: 1rem; }
+      .auth-card { border-radius: 20px; max-width: 100%; }
+      .auth-header { padding: 2rem 1.5rem; }
+      .auth-header h1 { font-size: 1.5rem; }
+      .auth-form { padding: 1.5rem; max-height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="auth-shape shape-1"></div>
+    <div class="auth-shape shape-2"></div>
+    <div class="auth-shape shape-3"></div>
+  </div>
+
+  <a href="index.html" class="back-link">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M15 10H5M5 10L9 6M5 10L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Kembali ke Beranda
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">ASY</div>
+      <h1>Daftar Akun Baru 📝</h1>
+      <p>Lengkapi data diri untuk konsultasi di Klinik Asy-Syifa Husada</p>
+    </div>
+
+    <form id="registerForm" class="auth-form">
+      <div class="form-group">
+        <label for="nama_lengkap">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+          </svg>
+          Nama Lengkap
+        </label>
+        <input 
+          type="text" 
+          id="nama_lengkap" 
+          placeholder="Contoh: Ahmad Fauzi"
+          required 
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+          </svg>
+          Email
+        </label>
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="ahmad@gmail.com"
+          required 
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="no_hp">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+          </svg>
+          Nomor HP
+        </label>
+        <input 
+          type="tel" 
+          id="no_hp" 
+          placeholder="081234567890"
+          required 
+          autocomplete="tel"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="alamat">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+          </svg>
+          Alamat
+        </label>
+        <textarea 
+          id="alamat" 
+          rows="3" 
+          placeholder="Jl. Raya Takeran No. 123, Magetan"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          Kata Sandi
+        </label>
+        <div class="password-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="Minimal 6 karakter"
+            minlength="6"
+            required 
+            autocomplete="new-password"
+          />
+          <button type="button" class="password-toggle" onclick="togglePassword()">
+            <svg class="eye-open" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+              <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+            </svg>
+            <svg class="eye-closed" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="display: none;">
+              <path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clip-rule="evenodd"/>
+              <path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z"/>
+            </svg>
+          </button>
+        </div>
+        <small class="form-hint">Gunakan minimal 6 karakter untuk keamanan</small>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="agreeTerms" required />
+          <span>Saya setuju dengan <a href="#" class="link-terms">Syarat & Ketentuan</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="registerBtn">
+        <span class="btn-text">Daftar Sekarang</span>
+        <span class="btn-loader" style="display: none;">
+          <svg class="spinner-small" width="20" height="20" viewBox="0 0 20 20">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="40" stroke-dashoffset="10"/>
+          </svg>
+          Memproses...
+        </span>
+      </button>
+    </form>
+
+    <div class="divider"><span>atau</span></div>
+
+    <div class="auth-form" style="padding: 0 2rem 1.5rem;">
+      <button id="googleRegisterBtn" class="btn btn-google">
+        <svg class="google-icon" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Daftar dengan Google
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      <p>Sudah punya akun? <a href="login.html">Masuk sekarang →</a></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ✅ Google Identity Services (tanpa spasi) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <script>
+    // 🔑 GANTI DENGAN CLIENT ID-MU DARI GOOGLE CLOUD CONSOLE
+    const GOOGLE_CLIENT_ID = "150871978436-alhaabqd2u2eutusn1r6e3teo9lpiq8p.apps.googleusercontent.com";
+
+    // ✅ HANDLE GOOGLE REGISTER (diperbaiki — validasi error 400)
+    function handleGoogleCredential(response) {
+      if (!response || response.error) {
+        console.warn('Google error:', response?.error);
+        return showToast('❌ Login Google dibatalkan atau gagal', 'error');
+      }
+      if (!response.credential) {
+        return showToast('❌ Tidak ada data akun Google', 'error');
+      }
+
+      try {
+        // Normalisasi Base64
+        let base64Url = response.credential.split('.')[1];
+        if (!base64Url) throw new Error("Invalid JWT");
+        base64Url = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64Url.length % 4) base64Url += '=';
+
+        const jsonPayload = decodeURIComponent(
+          atob(base64Url)
+            .split('')
+            .map(c => '%' + ('00' + c.charCodeAt(0)).slice(-2))
+            .join('')
+        );
+        const payload = JSON.parse(jsonPayload);
+
+        // Simpan user
+        const user = {
+          id: payload.sub,
+          nama_lengkap: payload.name || payload.email.split('@')[0],
+          email: payload.email,
+          no_hp: "",
+          alamat: "",
+          foto_profile: payload.picture || null,
+          role: "Pasien",
+          created_at: new Date().toISOString()
+        };
+
+        localStorage.setItem('user', JSON.stringify(user));
+        localStorage.setItem('token', response.credential);
+        showToast(`✅ Selamat datang, ${user.nama_lengkap}!`, 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+        
+      } catch (e) {
+        console.error("Token error:", e);
+        showToast('❌ Gagal memproses akun Google. Coba dengan popup.', 'error');
+        // Fallback ke popup jika FedCM gagal
+        setTimeout(() => {
+          const redirectUri = encodeURIComponent(window.location.origin + "/auth/google-callback.html");
+          const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile&prompt=select_account`;
+          window.open(url, '_blank', 'width=500,height=600');
+        }, 800);
+      }
+    }
+
+    // ✅ INISIALISASI GOOGLE
+    function initGoogle() {
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.includes('123456')) {
+        document.getElementById('googleRegisterBtn').onclick = () => {
+          showToast('⚠️ Ganti GOOGLE_CLIENT_ID dengan milikmu di Google Cloud Console', 'error');
+        };
+        return;
+      }
+
+      try {
+        if (window.google?.accounts?.id) {
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredential
+          });
+          google.accounts.id.renderButton(
+            document.getElementById('googleRegisterBtn'),
+            { theme: "outline", size: "large", width: "320px" } // ✅ Width fix: "320px" bukan "100%"
+          );
+          google.accounts.id.prompt();
+        } else {
+          document.getElementById('googleRegisterBtn').onclick = () => {
+            const redirectUri = encodeURIComponent(window.location.origin + "/auth/google-callback.html");
+            const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile&prompt=select_account`;
+            window.open(url, '_blank', 'width=500,height=600');
+          };
+        }
+      } catch (err) {
+        console.error("Google init error:", err);
+        showToast('⚠️ Gagal inisialisasi Google. Coba refresh.', 'error');
+      }
+    }
+
+    // 🔁 FUNGSI BANTUAN
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const eyeOpen = document.querySelector('.eye-open');
+      const eyeClosed = document.querySelector('.eye-closed');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      eyeOpen.style.display = input.type === 'password' ? 'block' : 'none';
+      eyeClosed.style.display = input.type === 'password' ? 'none' : 'block';
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      const icon = { success: '✅', error: '❌' }[type] || '';
+      toast.textContent = `${icon} ${message}`;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function setButtonLoading(isLoading) {
+      const btn = document.getElementById('registerBtn');
+      if (!btn) return;
+      btn.disabled = isLoading;
+      const text = btn.querySelector('.btn-text');
+      const loader = btn.querySelector('.btn-loader');
+      if (text && loader) {
+        text.style.display = isLoading ? 'none' : 'block';
+        loader.style.display = isLoading ? 'flex' : 'none';
+      }
+    }
+
+    function validateRegisterData(data) {
+      if (!data.nama_lengkap || data.nama_lengkap.length < 3) return '❌ Nama minimal 3 karakter';
+      if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return '❌ Email tidak valid';
+      if (!data.no_hp || !/^(\+?62|0)8[0-9]{8,11}$/.test(data.no_hp.replace(/[\s-]/g, ''))) return '❌ No HP tidak valid';
+      if (!data.alamat || data.alamat.length < 10) return '❌ Alamat minimal 10 karakter';
+      if (!data.password || data.password.length < 6) return '❌ Password minimal 6 karakter';
+      return null;
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const data = {
+        nama_lengkap: document.getElementById('nama_lengkap').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        no_hp: document.getElementById('no_hp').value.trim(),
+        alamat: document.getElementById('alamat').value.trim(),
+        password: document.getElementById('password').value
+      };
+
+      const err = validateRegisterData(data);
+      if (err) return showToast(err, 'error');
+      if (!document.getElementById('agreeTerms').checked) 
+        return showToast('❌ Setujui syarat & ketentuan', 'error');
+
+      try {
+        setButtonLoading(true);
+        const user = {
+          id: Date.now(),
+          ...data,
+          foto_profile: null,
+          role: "Pasien",
+          created_at: new Date().toISOString()
+        };
+        localStorage.setItem('user', JSON.stringify(user));
+        localStorage.setItem('token', 'mock-token-' + Math.random().toString(36).slice(2, 15));
+        showToast('✅ Registrasi berhasil!', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+      } catch (err) {
+        showToast(`❌ ${err.message || 'Gagal daftar'}`, 'error');
+      } finally {
+        setButtonLoading(false);
+      }
+    }
+
+    // ✅ INISIALISASI
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('registerForm')?.addEventListener('submit', handleRegister);
+      
+      // Tunggu Google SDK
+      const check = setInterval(() => {
+        if (typeof google !== 'undefined' && google.accounts?.id) {
+          clearInterval(check);
+          initGoogle();
+        }
+      }, 100);
+
+      setTimeout(() => {
+        if (typeof google === 'undefined') {
+          document.getElementById('googleRegisterBtn').onclick = () => {
+            showToast('ℹ️ Gunakan tombol Google di atas.', 'info');
+          };
+        }
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

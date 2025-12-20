@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Dashboard pasien - Dyraadoc | Klinik Asy-Syifa Husada Takeran, Magetan">
+  <title>Dashboard - Dyraadoc</title>
+  
+  <!-- ✅ Favicon — foto kamu -->
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  
+  <!-- ✅ FIXED: hapus spasi di font URL -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <!-- ✅ Structured Data — TANPA SPASI -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "Klinik Asy-Syifa Husada",
+    "url": "https://dyraadoc.id",
+    "logo": "https://dyraadoc.id/assets/img/logo.jpg"
+  }
+  </script>
+
+  <style>
+    /* ===== DASHBOARD.CSS - Styling Dashboard Dyraadoc ===== */
+
+    /* === VARIABEL & RESET === */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #10b981;
+      --tertiary: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-light: #9ca3af;
+      
+      --bg-white: #ffffff;
+      --bg-gray: #f9fafb;
+      --bg-dark: #111827;
+      
+      --border-light: #e5e7eb;
+      --border-medium: #d1d5db;
+      
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+      
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-gray);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-white);
+      border-right: 1px solid var(--border-light);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.hidden {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .sidebar-brand {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-gray);
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-gray);
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .user-role {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-setting {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-gray);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-setting:hover {
+      background: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    /* === MAIN LAYOUT === */
+    .main-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-left: 280px;
+    }
+
+    /* === NAVBAR (di main layout) === */
+    .navbar {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .role-badge.admin {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 1px solid #fbbf24;
+    }
+
+    .role-badge.user {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e40af;
+      border: 1px solid #3b82f6;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--bg-gray);
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      padding: 0.625rem 1.25rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-gray);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      background: var(--bg-gray);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-icon:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    /* === DASHBOARD CONTAINER === */
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+      flex: 1;
+    }
+
+    /* === HEADER === */
+    .dashboard-header {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .user-info-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .user-details h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .user-email {
+      font-size: 0.875rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .user-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .date-time {
+      text-align: right;
+    }
+
+    .current-date {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .current-time {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* === QUICK ACCESS === */
+    .quick-access {
+      margin-bottom: 2rem;
+    }
+
+    .quick-access h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .quick-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      background: var(--bg-white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-card.primary {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    }
+
+    .quick-card.primary:hover {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    }
+
+    .quick-card.primary .card-icon {
+      background: var(--primary);
+    }
+
+    .quick-card.secondary {
+      border-color: var(--secondary);
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    }
+
+    .quick-card.secondary:hover {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    }
+
+    .quick-card.secondary .card-icon {
+      background: var(--secondary);
+    }
+
+    .quick-card.tertiary {
+      border-color: var(--tertiary);
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    .quick-card.tertiary:hover {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+
+    .quick-card.tertiary .card-icon {
+      background: var(--tertiary);
+    }
+
+    .quick-card .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .quick-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .quick-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* === STATS GRID (Admin) === */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      border: 2px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* === ACTION GRID === */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .action-card {
+      background: var(--bg-white);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-light);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .action-card:not(.disabled):hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+
+    .action-card.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bg-gray);
+    }
+
+    .action-card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-card .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .action-card .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* === RECENT ACTIVITY === */
+    .recent-activity {
+      background: var(--bg-white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .view-all {
+      font-size: 0.875rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .view-all:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg-gray);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .activity-item:hover {
+      background: #f3f4f6;
+      transform: translateX(4px);
+    }
+
+    .activity-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: white;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .activity-content p {
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .activity-time {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    /* === CLINIC INFO === */
+    .clinic-info {
+      margin-bottom: 2rem;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid #fbbf24;
+    }
+
+    .info-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #92400e;
+    }
+
+    .info-card p {
+      margin-bottom: 0.5rem;
+      color: #78350f;
+    }
+
+    .info-card a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .info-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* === TIPS SECTION === */
+    .tips-section {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      margin-top: 2rem;
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .tips-section h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+      color: #92400e;
+    }
+
+    .tips-section p {
+      color: #78350f;
+      line-height: 1.6;
+    }
+
+    /* === LOADING OVERLAY === */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 9999;
+      backdrop-filter: blur(5px);
+    }
+
+    .spinner-large {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-overlay p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* === TOAST === */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--bg-dark);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xl);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 10000;
+      max-width: 400px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    .toast.warning {
+      background: var(--warning);
+    }
+
+    .toast.info {
+      background: var(--info);
+    }
+
+    /* === OVERLAY (untuk sidebar mobile) */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 80;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .main-layout {
+        margin-left: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .dashboard-container {
+        padding: 1rem;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .user-info-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .quick-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .action-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 kolom di HP */
+        gap: 0.75rem;
+      }
+
+      .action-card {
+        padding: 1rem;
+        min-width: 80px;
+      }
+
+      .action-card .card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .action-card .card-title {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .action-card .card-desc {
+        font-size: 0.75rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dashboard-header {
+        padding: 1.5rem;
+      }
+
+      .user-details h1 {
+        font-size: 1.25rem;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.125rem;
+      }
+
+      .current-time {
+        font-size: 1.25rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+      }
+
+      .action-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom di HP kecil */
+      }
+    }
+
+    /* === UTILITIES === */
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-light { color: var(--text-light); }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a href="pilih-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">health_and_safety</span>
+        Konsultasi
+      </a>
+      <a href="jadwal-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">schedule</span>
+        Jadwal
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <span class="material-symbols-outlined">history</span>
+        Riwayat
+      </a>
+      <a href="antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">queue</span>
+        Antrean
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-role">Pasien</div>
+        </div>
+      </div>
+      <a href="settings.html" class="btn-setting">
+        <span class="material-symbols-outlined">settings</span>
+        Pengaturan
+      </a>
+      <button id="sidebar-logout-btn" class="btn btn-outline">
+        <span class="material-symbols-outlined">logout</span>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo">
+        <span>Dyraadoc</span>
+      </div>
+      <div class="nav-links">
+        <span id="user-role-badge" class="role-badge user">
+          <span class="material-symbols-outlined">person</span>
+          Pasien
+        </span>
+        <button id="logoutBtn" class="btn btn-outline">
+          <span class="material-symbols-outlined">logout</span>
+          Keluar
+        </button>
+      </div>
+    </nav>
+
+    <main class="dashboard-container">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="user-info-header">
+          <!-- ✅ Ganti avatar jadi foto kamu (versi besar) -->
+          <div class="avatar-wrapper">
+            <img id="user-avatar" src="assets/img/logo.jpg" alt="User" class="avatar" 
+                 style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);">
+          </div>
+          <div class="user-details">
+            <h1 id="user-greeting">Selamat pagi, User! 🌤️</h1>
+            <p id="user-email" class="user-email">user@example.com</p>
+            <div class="user-status">
+              <span class="status-dot online"></span>
+              <span>Aktif sekarang</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="date-time">
+            <div class="current-date" id="currentDate">Senin, 12 Des 2025</div>
+            <div class="current-time" id="currentTime">08:45</div>
+          </div>
+          <button class="btn btn-icon" title="Segarkan data">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Quick Access -->
+      <section class="quick-access">
+        <h2>Konsultasi & Antrean</h2>
+        <div class="quick-cards">
+          <a href="pilih-dokter.html" class="quick-card primary">
+            <div class="card-icon">
+              <span class="material-symbols-outlined">chat</span>
+            </div>
+            <div>
+              <h3>Chat Dokter</h3>
+              <p>Konsultasi triase awal</p>
+            </div>
+          </a>
+          <a href="jadwal-dokter.html" class="quick-card secondary">
+            <div class="card-icon">
+              <span class="material-symbols-outlined">schedule</span>
+            </div>
+            <div>
+              <h3>Jadwal Dokter</h3>
+              <p>Lihat jadwal praktik</p>
+            </div>
+          </a>
+          <a href="riwayat.html" class="quick-card tertiary">
+            <div class="card-icon">
+              <span class="material-symbols-outlined">history</span>
+            </div>
+            <div>
+              <h3>Riwayat Konsultasi</h3>
+              <p>Lihat percakapan sebelumnya</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <div class="section-header">
+          <h2>Aktivitas Terbaru</h2>
+          <a href="#" class="view-all">Lihat semua</a>
+        </div>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <div class="activity-icon">
+              <span class="material-symbols-outlined">edit_note</span>
+            </div>
+            <div class="activity-content">
+              <p><strong>dr. Haryo</strong> merespon konsultasi Anda</p>
+              <span class="activity-time">2 jam yang lalu</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">
+              <span class="material-symbols-outlined">event_available</span>
+            </div>
+            <div class="activity-content">
+              <p>Antrean nomor <strong>A-045</strong> telah dikonfirmasi</p>
+              <span class="activity-time">Kemarin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Klinik -->
+      <section class="clinic-info">
+        <div class="info-card">
+          <h3>📍 Klinik Asy-Syifa Husada</h3>
+          <p>Jl. Raya Takeran, Magetan</p>
+          <p><strong>⏰ Buka:</strong> Senin–Sabtu, 07.30–21.00</p>
+          <p><strong>📞 Hubungi:</strong> <a href="tel:+62351123456">+62 351 123456</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner-large"></div>
+    <p>Memuat dashboard...</p>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ===== DASHBOARD.JS - Logic untuk Halaman Dashboard =====
+    document.addEventListener('DOMContentLoaded', initDashboard);
+
+    /**
+     * Initialize dashboard
+     */
+    async function initDashboard() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const token = localStorage.getItem('token');
+
+      // 🔐 Redirect ke login jika belum login
+      if (!user || !token) {
+        showToast('🔐 Silakan login terlebih dahulu', 'error');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1500);
+        return;
+      }
+
+      // Show loading
+      showLoading(true);
+
+      // Simulate data loading
+      await new Promise(resolve => setTimeout(resolve, 600));
+
+      try {
+        renderUserInfo(user);
+        renderDashboardContent(user);
+        startClock();
+
+        // Setup logout
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', handleLogout);
+        }
+
+        // Setup sidebar logout
+        const sidebarLogoutBtn = document.getElementById('sidebar-logout-btn');
+        if (sidebarLogoutBtn) {
+          sidebarLogoutBtn.addEventListener('click', handleLogout);
+        }
+
+        // Setup hamburger
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        if (hamburgerBtn) {
+          hamburgerBtn.addEventListener('click', toggleSidebar);
+        }
+
+        // Setup overlay
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+          overlay.addEventListener('click', closeSidebar);
+        }
+      } catch (err) {
+        console.error('❌ Dashboard error:', err);
+        showToast('⚠️ Gagal memuat dashboard. Coba refresh halaman.', 'error');
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    /**
+     * Toggle sidebar (mobile)
+     */
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    }
+
+    /**
+     * Close sidebar
+     */
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Render user info di header (dengan null safety)
+     */
+    function renderUserInfo(user) {
+      const initials = getInitials(user.nama_lengkap || user.username || 'U');
+      
+      safeSetText('user-greeting', `Halo, ${user.nama_lengkap || user.username}!`);
+      safeSetText('user-email', user.email || '—');
+      safeSetText('sidebar-user-name', user.nama_lengkap || user.username);
+      
+      // Update role badge
+      const badge = document.getElementById('user-role-badge');
+      if (badge) {
+        const isAdmin = user.role === 'admin';
+        badge.innerHTML = `
+          <span class="material-symbols-outlined">person</span>
+          ${isAdmin ? 'Admin' : 'Pasien'}
+        `;
+        badge.className = `role-badge ${isAdmin ? 'admin' : 'user'}`;
+      }
+    }
+
+    /**
+     * Render dashboard content based on role (null-safe)
+     */
+    function renderDashboardContent(user) {
+      const container = document.querySelector('.dashboard-container');
+      if (!container) return;
+
+      if (user.role === 'admin') {
+        // Admin Dashboard
+        const statsHTML = `
+          <div class="stats-grid" id="quick-stats">
+            <h2>📊 Statistik Klinik</h2>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value" id="stat-doctors">5</div>
+                <div class="stat-label">👨‍⚕️ Total Dokter</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="stat-patients">24</div>
+                <div class="stat-label">🧑 Total Pasien</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="stat-queue">8</div>
+                <div class="stat-label">🎫 Antrean Hari Ini</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="stat-consultations">156</div>
+                <div class="stat-label">💬 Total Konsultasi</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const mainContent = container.querySelector('.dashboard-header').nextElementSibling;
+        if (mainContent) {
+          mainContent.insertAdjacentHTML('beforebegin', statsHTML);
+          animateStats();
+        }
+      } else {
+        // User/Patient Dashboard — pastikan "Chat Dokter" langsung ke dr. Haryo
+        const quickAccess = container.querySelector('.quick-access');
+        if (quickAccess) {
+          const cards = quickAccess.querySelector('.quick-cards');
+          if (cards && cards.children[0]) {
+            cards.children[0].href = 'pilih-dokter.html';
+            const desc = cards.children[0].querySelector('p');
+            if (desc) desc.textContent = 'Konsultasi langsung dengan dr. Haryo (Umum)';
+          }
+        }
+      }
+    }
+
+    /**
+     * Handle logout
+     */
+    function handleLogout() {
+      const confirmed = confirm('Yakin ingin keluar?');
+      if (!confirmed) return;
+
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      
+      showToast('✅ Berhasil keluar', 'success');
+      
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 800);
+    }
+
+    /**
+     * Start real-time clock (null-safe)
+     */
+    function startClock() {
+      function updateClock() {
+        const now = new Date();
+        
+        const dateOptions = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        };
+        const dateStr = now.toLocaleDateString('id-ID', dateOptions);
+        safeSetText('currentDate', dateStr);
+        
+        const timeStr = now.toTimeString().substring(0, 8);
+        safeSetText('currentTime', timeStr);
+      }
+      
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    /**
+     * Animate stats numbers (null-safe)
+     */
+    function animateStats() {
+      const stats = [
+        { id: 'stat-doctors', target: 5 },
+        { id: 'stat-patients', target: 24 },
+        { id: 'stat-queue', target: 8 },
+        { id: 'stat-consultations', target: 156 }
+      ];
+
+      stats.forEach(({ id, target }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 20));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 40);
+      });
+    }
+
+    // ✅ HELPER FUNCTIONS — null-safe & reusable
+
+    /**
+     * Set text content safely
+     */
+    function safeSetText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    /**
+     * Get user initials (handle edge cases)
+     */
+    function getInitials(name) {
+      if (!name || typeof name !== 'string') return 'U';
+      return name
+        .split(' ')
+        .map(word => word[0]?.toUpperCase() || '')
+        .filter(char => char)
+        .join('')
+        .substring(0, 2) || 'U';
+    }
+
+    /**
+     * Get current greeting based on time
+     */
+    function getCurrentGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 11) return 'Selamat pagi! ☀️';
+      if (hour < 15) return 'Selamat siang! 🌤️';
+      if (hour < 18) return 'Selamat sore! 🌅';
+      return 'Selamat malam! 🌙';
+    }
+
+    /**
+     * Get random health tip
+     */
+    function getHealthTip() {
+      const tips = [
+        'Minum air putih minimal 8 gelas sehari untuk menjaga metabolisme tubuh.',
+        'Tidur yang cukup 7–8 jam per hari penting untuk kesehatan mental dan fisik.',
+        'Olahraga ringan 30 menit setiap hari dapat meningkatkan daya tahan tubuh.',
+        'Konsumsi buah dan sayur setiap hari untuk memenuhi kebutuhan vitamin.',
+        'Cuci tangan dengan sabun secara teratur untuk mencegah penyakit.',
+        'Hindari stres berlebihan dengan melakukan aktivitas yang Anda sukai.',
+        'Jaga postur tubuh yang baik saat bekerja untuk menghindari nyeri punggung.',
+        'Batasi konsumsi gula dan garam untuk menjaga kesehatan jantung.'
+      ];
+      return tips[Math.floor(Math.random() * tips.length)];
+    }
+
+    /**
+     * Show/hide loading overlay
+     */
+    function showLoading(show) {
+      const overlay = document.getElementById('loading-overlay');
+      if (!overlay) return;
+
+      if (show) {
+        overlay.style.display = 'flex';
+      } else {
+        setTimeout(() => {
+          overlay.style.display = 'none';
+        }, 300);
+      }
+    }
+
+    /**
+     * Show toast notification (with auto-create)
+     */
+    function showToast(message, type = 'info') {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
