@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Pengaturan - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .setting-group {
+      margin-bottom: 2rem;
+    }
+    .setting-group h3 {
+      color: #0d9488;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #0d9488;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Pengaturan Sistem</h1>
+      <p>Kelola pengaturan Klinik Asy-Syifa Husada</p>
+    </div>
+
+    <div class="nav-links">
+      <a href="admin-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="admin-dokter.html" class="nav-link">Dokter</a>
+      <a href="admin-pasien.html" class="nav-link">Pasien</a>
+      <a href="admin-antrean.html" class="nav-link">Antrean</a>
+      <a href="admin-pengaturan.html" class="nav-link active">Pengaturan</a>
+    </div>
+
+    <div class="card">
+      <div class="setting-group">
+        <h3>Informasi Klinik</h3>
+        <div class="form-group">
+          <label>Nama Klinik</label>
+          <input type="text" id="namaKlinik" value="Klinik Asy-Syifa Husada">
+        </div>
+        <div class="form-group">
+          <label>Alamat</label>
+          <textarea id="alamatKlinik">Jl. Raya Takeran, Takeran, Magetan</textarea>
+        </div>
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="text" id="teleponKlinik" value="+62 878-3975-3605">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="emailKlinik" value="admin@klinik.com">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Jam Operasional</h3>
+        <div class="form-group">
+          <label>Senin - Jumat</label>
+          <input type="text" id="jamOperasional1" value="07:30 - 21:00">
+        </div>
+        <div class="form-group">
+          <label>Sabtu</label>
+          <input type="text" id="jamOperasional2" value="13:00 - 21:00">
+        </div>
+        <div class="form-group">
+          <label>Minggu</label>
+          <input type="text" id="jamOperasional3" value="13:00 - 17:00">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Pengaturan Sistem</h3>
+        <div class="form-group">
+          <div class="toggle-switch">
+            <label>Mode Maintenance</label>
+            <label class="switch">
+              <input type="checkbox" id="maintenanceMode">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="toggle-switch">
+            <label>Notifikasi Email</label>
+            <label class="switch">
+              <input type="checkbox" id="emailNotif" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="toggle-switch">
+            <label>Notifikasi SMS</label>
+            <label class="switch">
+              <input type="checkbox" id="smsNotif" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Maksimal Antrean Per Hari</label>
+          <input type="number" id="maxAntrean" value="50">
+        </div>
+        <div class="form-group">
+          <label>Durasi Konsultasi (menit)</label>
+          <input type="number" id="durasiKonsultasi" value="30">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Keamanan</h3>
+        <div class="form-group">
+          <label>Password Admin</label>
+          <input type="password" id="newPassword" placeholder="Masukkan password baru">
+        </div>
+        <div class="form-group">
+          <label>Konfirmasi Password</label>
+          <input type="password" id="confirmPassword" placeholder="Konfirmasi password baru">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveSettings()">Simpan Pengaturan</button>
+    </div>
+
+    <div class="card">
+      <div class="setting-group">
+        <h3>Backup & Restore</h3>
+        <button class="btn btn-primary" onclick="backupData()">Backup Data</button>
+        <button class="btn btn-danger" onclick="restoreData()">Restore Data</button>
+        <button class="btn btn-primary" onclick="exportData()">Export Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai admin
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'admin') {
+      alert('Akses ditolak. Hanya admin yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Fungsi untuk load pengaturan
+    async function loadSettings() {
+      try {
+        const response = await fetch('http://localhost:3000/api/settings', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (response.ok) {
+          const settings = await response.json();
+          // Isi form dengan data pengaturan
+          document.getElementById('namaKlinik').value = settings.nama_klinik || 'Klinik Asy-Syifa Husada';
+          document.getElementById('alamatKlinik').value = settings.alamat || 'Jl. Raya Takeran, Takeran, Magetan';
+          document.getElementById('teleponKlinik').value = settings.telepon || '+62 878-3975-3605';
+          document.getElementById('emailKlinik').value = settings.email || 'admin@klinik.com';
+          document.getElementById('maintenanceMode').checked = settings.maintenance_mode || false;
+          document.getElementById('maxAntrean').value = settings.max_antrean || 50;
+          document.getElementById('durasiKonsultasi').value = settings.durasi_konsultasi || 30;
+        }
+      } catch (err) {
+        console.error('Error loading settings:', err);
+      }
+    }
+
+    // Fungsi untuk save pengaturan
+    async function saveSettings() {
+      const settings = {
+        nama_klinik: document.getElementById('namaKlinik').value,
+        alamat: document.getElementById('alamatKlinik').value,
+        telepon: document.getElementById('teleponKlinik').value,
+        email: document.getElementById('emailKlinik').value,
+        maintenance_mode: document.getElementById('maintenanceMode').checked,
+        max_antrean: parseInt(document.getElementById('maxAntrean').value),
+        durasi_konsultasi: parseInt(document.getElementById('durasiKonsultasi').value)
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(settings)
+        });
+
+        if (response.ok) {
+          alert('Pengaturan berhasil disimpan!');
+        } else {
+          throw new Error('Gagal menyimpan pengaturan');
+        }
+      } catch (err) {
+        console.error('Error:', err);
+        alert('Gagal menyimpan pengaturan');
+      }
+    }
+
+    // Fungsi untuk backup data
+    function backupData() {
+      if (confirm('Yakin ingin backup data? Proses ini akan menyimpan semua data ke file.')) {
+        alert('Backup dimulai... (Fitur akan segera hadir)');
+      }
+    }
+
+    // Fungsi untuk restore data
+    function restoreData() {
+      if (confirm('Yakin ingin restore data? Ini akan mengganti semua data saat ini.')) {
+        alert('Pilih file backup untuk restore... (Fitur akan segera hadir)');
+      }
+    }
+
+    // Fungsi untuk export data
+    function exportData() {
+      alert('Export data dimulai... (Fitur akan segera hadir)');
+    }
+
+    // Load pengaturan saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', loadSettings);
+  </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Pasien - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0d9488;
+    }
+    .stat-label {
+      color: #64748b;
+      margin-top: 0.5rem;
+    }
+    .search-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .search-box button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      background: #0d9488;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .filter-select {
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .user-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.5rem;
+    }
+    .user-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      position: relative;
+    }
+    .user-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    .user-info h3 {
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .user-info p {
+      color: #64748b;
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+    .user-role {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .role-user {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    .role-admin {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+    .role-dokter {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-edit {
+      background: #f59e0b;
+      color: white;
+    }
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-view {
+      background: #0d9488;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e2e8f0;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .page-btn.active {
+      background: #0d9488;
+      color: white;
+      border-color: #0d9488;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Admin Pasien</h1>
+      <p>Kelola data pasien di Klinik Asy-Syifa Husada</p>
+    </div>
+
+    <div class="nav-links">
+      <a href="admin-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="admin-dokter.html" class="nav-link">Dokter</a>
+      <a href="admin-pasien.html" class="nav-link active">Pasien</a>
+      <a href="admin-antrean.html" class="nav-link">Antrean</a>
+      <a href="admin-pengaturan.html" class="nav-link">Pengaturan</a>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number" id="totalUsers">0</div>
+          <div class="stat-label">Total User</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="totalPasien">0</div>
+          <div class="stat-label">Total Pasien</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="totalAdmin">0</div>
+          <div class="stat-label">Admin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="totalDokter">0</div>
+          <div class="stat-label">Dokter</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari pasien berdasarkan nama, email, atau nomor HP...">
+        <button onclick="searchUsers()">Cari</button>
+      </div>
+
+      <div class="filter-box">
+        <select class="filter-select" id="roleFilter" onchange="filterUsers()">
+          <option value="">Semua Role</option>
+          <option value="user">Pasien</option>
+          <option value="admin">Admin</option>
+          <option value="dokter">Dokter</option>
+        </select>
+        <select class="filter-select" id="sortFilter" onchange="sortUsers()">
+          <option value="created_at_desc">Terbaru</option>
+          <option value="created_at_asc">Terlama</option>
+          <option value="nama_lengkap_asc">Nama A-Z</option>
+          <option value="nama_lengkap_desc">Nama Z-A</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Daftar Pasien</h2>
+      <div id="userList" class="user-list">
+        <!-- User akan muncul di sini -->
+      </div>
+      
+      <div class="pagination" id="pagination">
+        <!-- Pagination akan muncul di sini -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai admin
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'admin') {
+      alert('Akses ditolak. Hanya admin yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Variabel global
+    let allUsers = [];
+    let currentPage = 1;
+    const usersPerPage = 10;
+
+    // Fungsi untuk ambil semua user
+    async function loadUsers() {
+      try {
+        const response = await fetch('http://localhost:3000/api/users', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal ambil data user');
+
+        const users = await response.json();
+        allUsers = users;
+        updateStats(users);
+        renderUsers(users);
+        renderPagination(users.length);
+      } catch (err) {
+        console.error('Error:', err);
+        alert('Gagal mengambil data pasien');
+      }
+    }
+
+    // Fungsi untuk update stats
+    function updateStats(users) {
+      const totalUsers = users.length;
+      const totalPasien = users.filter(u => u.role === 'user').length;
+      const totalAdmin = users.filter(u => u.role === 'admin').length;
+      const totalDokter = users.filter(u => u.role === 'dokter').length;
+
+      document.getElementById('totalUsers').textContent = totalUsers;
+      document.getElementById('totalPasien').textContent = totalPasien;
+      document.getElementById('totalAdmin').textContent = totalAdmin;
+      document.getElementById('totalDokter').textContent = totalDokter;
+    }
+
+    // Fungsi untuk render users
+    function renderUsers(users) {
+      const startIndex = (currentPage - 1) * usersPerPage;
+      const endIndex = startIndex + usersPerPage;
+      const usersToShow = users.slice(startIndex, endIndex);
+
+      const container = document.getElementById('userList');
+      container.innerHTML = usersToShow.map(user => `
+        <div class="user-card">
+          <div class="user-avatar">${user.nama_lengkap.charAt(0)}</div>
+          <div class="user-info">
+            <h3>${user.nama_lengkap}</h3>
+            <p><strong>Email:</strong> ${user.email}</p>
+            <p><strong>Username:</strong> ${user.username}</p>
+            <p><strong>HP:</strong> ${user.no_hp || 'Tidak ada'}</p>
+            <p><strong>Alamat:</strong> ${user.alamat || 'Tidak ada'}</p>
+            <p><strong>Dibuat:</strong> ${new Date(user.created_at).toLocaleDateString('id-ID')}</p>
+            <p><strong>Role:</strong> 
+              <span class="user-role role-${user.role}">${user.role}</span>
+            </p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-view" onclick="viewUser(${user.id})">Lihat</button>
+            <button class="btn btn-edit" onclick="editUser(${user.id})">Edit</button>
+            <button class="btn btn-delete" onclick="deleteUser(${user.id})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Fungsi untuk render pagination
+    function renderPagination(totalUsers) {
+      const totalPages = Math.ceil(totalUsers / usersPerPage);
+      const container = document.getElementById('pagination');
+      
+      let paginationHTML = '';
+      
+      // Previous button
+      if (currentPage > 1) {
+        paginationHTML += `<button class="page-btn" onclick="changePage(${currentPage - 1})">Previous</button>`;
+      }
+      
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        paginationHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+      
+      // Next button
+      if (currentPage < totalPages) {
+        paginationHTML += `<button class="page-btn" onclick="changePage(${currentPage + 1})">Next</button>`;
+      }
+      
+      container.innerHTML = paginationHTML;
+    }
+
+    // Fungsi untuk ganti halaman
+    function changePage(page) {
+      currentPage = page;
+      filterUsers(); // Apply current filters
+    }
+
+    // Fungsi untuk filter users
+    function filterUsers() {
+      let filtered = [...allUsers];
+      
+      // Filter by role
+      const roleFilter = document.getElementById('roleFilter').value;
+      if (roleFilter) {
+        filtered = filtered.filter(user => user.role === roleFilter);
+      }
+      
+      // Search filter
+      const searchInput = document.getElementById('searchInput').value.toLowerCase();
+      if (searchInput) {
+        filtered = filtered.filter(user => 
+          user.nama_lengkap.toLowerCase().includes(searchInput) ||
+          user.email.toLowerCase().includes(searchInput) ||
+          (user.no_hp && user.no_hp.toLowerCase().includes(searchInput)) ||
+          user.username.toLowerCase().includes(searchInput)
+        );
+      }
+      
+      // Sort
+      sortUsers(filtered);
+    }
+
+    // Fungsi untuk sort users
+    function sortUsers(filteredUsers = null) {
+      let users = filteredUsers || [...allUsers];
+      
+      const sortFilter = document.getElementById('sortFilter').value;
+      
+      switch (sortFilter) {
+        case 'created_at_desc':
+          users.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+          break;
+        case 'created_at_asc':
+          users.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+          break;
+        case 'nama_lengkap_asc':
+          users.sort((a, b) => a.nama_lengkap.localeCompare(b.nama_lengkap));
+          break;
+        case 'nama_lengkap_desc':
+          users.sort((a, b) => b.nama_lengkap.localeCompare(a.nama_lengkap));
+          break;
+      }
+      
+      // Reset to first page when sorting
+      currentPage = 1;
+      renderUsers(users);
+      renderPagination(users.length);
+    }
+
+    // Fungsi untuk search users
+    function searchUsers() {
+      filterUsers();
+    }
+
+    // Fungsi untuk view user
+    function viewUser(id) {
+      const user = allUsers.find(u => u.id === id);
+      if (user) {
+        alert(`Detail User:\n\nNama: ${user.nama_lengkap}\nEmail: ${user.email}\nUsername: ${user.username}\nHP: ${user.no_hp || 'Tidak ada'}\nAlamat: ${user.alamat || 'Tidak ada'}\nRole: ${user.role}\nDibuat: ${new Date(user.created_at).toLocaleString('id-ID')}`);
+      }
+    }
+
+    // Fungsi untuk edit user
+    function editUser(id) {
+      alert('Fitur edit user akan segera hadir');
+    }
+
+    // Fungsi untuk delete user
+    async function deleteUser(id) {
+      if (!confirm('Yakin ingin menghapus user ini?')) return;
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/users/${id}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal hapus user');
+
+        alert('User berhasil dihapus!');
+        loadUsers(); // Refresh data
+      } catch (err) {
+        console.error('Error:', err);
+        alert('Gagal menghapus user');
+      }
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', searchUsers);
+    document.getElementById('roleFilter').addEventListener('change', filterUsers);
+    document.getElementById('sortFilter').addEventListener('change', sortUsers);
+
+    // Load users saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', loadUsers);
+  </script>
+</body>
+</html>

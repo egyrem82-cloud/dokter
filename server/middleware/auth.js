@@ -1,22 +1,50 @@
 // server/middleware/auth.js
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET;
+require('dotenv').config();
 
-module.exports = (req, res, next) => {
-  const auth = req.headers.authorization;
-  if (!auth || !auth.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Token tidak ditemukan' });
+const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  
+  // ✅ Cek JWT_SECRET dulu
+  if (!process.env.JWT_SECRET) {
+    console.error('❌ JWT_SECRET tidak ditemukan di .env');
+    return res.status(500).json({ error: 'Server configuration error' });
   }
 
-  const token = auth.split(' ')[1]; // ✅ pastikan ambil bagian ke-2
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Token tidak ditemukan atau format salah' });
+  }
+
+  const token = authHeader.split(' ')[1];
+
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    // ✅ FIX: Tambahin options untuk algorithm
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256'], // ✅ HARUS PAKAI INI!
+      issuer: process.env.JWT_ISSUER || 'dyraadoc-api'
+    });
+    
     req.user = decoded;
     next();
   } catch (err) {
+    console.error('❌ Auth error:', err.message); // ✅ Log error
+    
+    // ✅ FIX: Handle error dengan spesifik
     if (err.name === 'TokenExpiredError') {
       return res.status(401).json({ error: 'Sesi habis. Silakan login ulang.' });
     }
+    if (err.name === 'JsonWebTokenError') {
+      if (err.message.includes('invalid algorithm')) {
+        return res.status(401).json({ error: 'Token tidak valid (algoritma salah). Hubungi admin.' });
+      }
+      return res.status(401).json({ error: `Token tidak valid: ${err.message}` });
+    }
+    if (err.name === 'NotBeforeError') {
+      return res.status(401).json({ error: 'Token belum aktif.' });
+    }
+    
     return res.status(401).json({ error: 'Token tidak valid.' });
   }
 };
+
+module.exports = { authMiddleware };

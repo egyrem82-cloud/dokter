@@ -1,14 +1,6 @@
 // controllers/doctorController.js
-const { Pool } = require('pg');
-
-// ✅ Config DB (pakai env biar aman)
-const pool = new Pool({
-  user: process.env.DB_USER || 'postgres',
-  host: process.env.DB_HOST || 'localhost',
-  database: process.env.DB_NAME || 'dyraadoc_klinik',
-  password: process.env.DB_PASS || '',
-  port: process.env.DB_PORT || 5432,
-});
+const { pool } = require('../config/database');
+require('dotenv').config();
 
 // ✅ Helper: hari dalam bahasa Indonesia
 function getHariIndonesia(date = new Date()) {

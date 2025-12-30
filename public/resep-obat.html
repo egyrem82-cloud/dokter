@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resep Obat - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      color: #1e293b;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR - same as other pages */
+    .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; top: 0; left: 0; height: 100vh; z-index: 90; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1); transition: transform 0.3s ease; }
+    @media (max-width: 991px) { .sidebar { transform: translateX(-100%); } .sidebar.show { transform: translateX(0); } }
+
+    .sidebar-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 0.75rem; }
+    .sidebar-logo { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .sidebar-brand { font-weight: 700; font-size: 1.25rem; color: #0c4a6e; }
+
+    .sidebar-nav { flex: 1; padding: 1.5rem 0; overflow-y: auto; }
+    .nav-item { padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: #64748b; text-decoration: none; transition: all 0.2s; }
+    .nav-item:hover, .nav-item.active { background: #ecfdf5; color: #0d9488; }
+    .nav-item.active { border-left: 3px solid #0d9488; }
+
+    .main-layout { flex: 1; display: flex; flex-direction: column; margin-left: 280px; }
+    @media (max-width: 991px) { .main-layout { margin-left: 0; } }
+
+    .navbar { background: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 100; }
+    
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .page-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .header-icon { width: 48px; height: 48px; background: #ecfdf5; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0d9488; }
+    .header-text h1 { font-size: 1.75rem; font-weight: 700; color: #0c4a6e; margin: 0; }
+    .header-text p { color: #64748b; font-size: 1rem; margin: 0.25rem 0 0; }
+
+    .card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1); }
+
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b; }
+    .form-control { width: 100%; padding: 0.75rem 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; }
+    .form-control:focus { outline: none; border-color: #0d9488; box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1); }
+
+    .btn { padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-primary { background: linear-gradient(135deg, #0d9488, #0f766e); color: white; border: none; }
+    .btn-secondary { background: #e2e8f0; color: #475569; border: none; }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Resep Preview */
+    .resep-preview { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; margin-top: 1.5rem; }
+    .resep-header { text-align: center; margin-bottom: 1.5rem; }
+    .resep-header img { width: 80px; height: 80px; border-radius: 16px; object-fit: cover; margin: 0 auto 1rem; }
+    .resep-header h2 { font-size: 1.5rem; color: #0c4a6e; margin: 0; }
+    .resep-header p { color: #64748b; margin: 0.25rem 0; }
+    
+    .resep-body { margin-bottom: 1.5rem; }
+    .resep-row { display: flex; margin-bottom: 0.75rem; }
+    .resep-label { width: 120px; font-weight: 600; color: #1e293b; }
+    .resep-value { flex: 1; }
+
+    .obat-list { margin-top: 1rem; }
+    .obat-item { display: flex; padding: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+    .obat-name { flex: 1; font-weight: 500; }
+    .obat-dosis { color: #64748b; font-size: 0.9rem; }
+
+    .resep-footer { text-align: right; color: #64748b; font-style: italic; }
+
+    @media (max-width: 768px) {
+      .resep-row { flex-direction: column; }
+      .resep-label { margin-bottom: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="pilih-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">health_and_safety</span> Konsultasi
+      </a>
+      <a href="jadwal-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">schedule</span> Jadwal
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <span class="material-symbols-outlined">history</span> Riwayat
+      </a>
+      <a href="antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">queue</span> Antrean
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar" id="sidebar-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Dokter</div>
+          <div class="user-role">Dokter</div>
+        </div>
+      </div>
+      <button id="sidebar-logout-btn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;">
+        <span class="material-symbols-outlined">logout</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-layout">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
+        <span>Dyraadoc</span>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <div class="header-icon">
+          <span class="material-symbols-outlined">medication</span>
+        </div>
+        <div class="header-text">
+          <h1>Resep Obat</h1>
+          <p>Buat dan kelola resep untuk pasien</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Buat Resep Baru</h2>
+        
+        <form id="resepForm">
+          <div class="form-group">
+            <label class="form-label">Nama Pasien *</label>
+            <input type="text" id="namaPasien" class="form-control" placeholder="Masukkan nama pasien" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Diagnosa *</label>
+            <textarea id="diagnosa" class="form-control" rows="3" placeholder="Masukkan diagnosa" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Obat</label>
+            <div id="obatList">
+              <div class="obat-row" data-index="0">
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">
+                  <input type="text" name="obat[0][nama]" class="form-control" placeholder="Nama obat" style="flex:2;">
+                  <input type="text" name="obat[0][dosis]" class="form-control" placeholder="Dosis" style="flex:1;">
+                  <button type="button" class="btn btn-secondary" onclick="removeObat(0)" style="padding:0.5rem;height:auto;">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addObat()" style="margin-top:0.5rem;">
+              <span class="material-symbols-outlined" style="font-size:1rem;">add</span> Tambah Obat
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Catatan Tambahan</label>
+            <textarea id="catatan" class="form-control" rows="3" placeholder="Catatan untuk apotek atau pasien"></textarea>
+          </div>
+
+          <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary">
+              <span class="material-symbols-outlined">save</span> Simpan Resep
+            </button>
+            <button type="button" id="previewBtn" class="btn btn-secondary">
+              <span class="material-symbols-outlined">visibility</span> Preview PDF
+            </button>
+            <button type="button" id="downloadBtn" class="btn btn-secondary">
+              <span class="material-symbols-outlined">download</span> Download PDF
+            </button>
+          </div>
+        </form>
+
+        <!-- Preview Resep -->
+        <div class="resep-preview" id="resepPreview" style="display:none;">
+          <div class="resep-header">
+            <img src="assets/img/logo.jpg" alt="Logo">
+            <h2>KLINIK ASY-SYIFA HUSADA</h2>
+            <p>Jl. Raya Takeran, Magetan • Telp: (0351) 123456</p>
+          </div>
+          
+          <div class="resep-body">
+            <div class="resep-row">
+              <div class="resep-label">Nama Pasien</div>
+              <div class="resep-value" id="previewNamaPasien">–</div>
+            </div>
+            <div class="resep-row">
+              <div class="resep-label">Tanggal</div>
+              <div class="resep-value" id="previewTanggal">–</div>
+            </div>
+            <div class="resep-row">
+              <div class="resep-label">Diagnosa</div>
+              <div class="resep-value" id="previewDiagnosa">–</div>
+            </div>
+            
+            <h3 style="margin:1.5rem 0 1rem;font-weight:600;color:#0c4a6e;">Daftar Obat</h3>
+            <div class="obat-list" id="previewObatList">
+              <div class="obat-item">
+                <div class="obat-name">–</div>
+                <div class="obat-dosis">–</div>
+              </div>
+            </div>
+            
+            <div class="resep-row" style="margin-top:1.5rem;">
+              <div class="resep-label">Catatan</div>
+              <div class="resep-value" id="previewCatatan">–</div>
+            </div>
+          </div>
+          
+          <div class="resep-footer">
+            <p>Dokter: <span id="previewDokter">–</span></p>
+            <p>Tanda tangan elektronik</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let obatIndex = 1;
+
+    function addObat() {
+      const obatList = document.getElementById('obatList');
+      const div = document.createElement('div');
+      div.className = 'obat-row';
+      div.dataset.index = obatIndex;
+      div.innerHTML = `
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">
+          <input type="text" name="obat[${obatIndex}][nama]" class="form-control" placeholder="Nama obat" style="flex:2;">
+          <input type="text" name="obat[${obatIndex}][dosis]" class="form-control" placeholder="Dosis" style="flex:1;">
+          <button type="button" class="btn btn-secondary" onclick="removeObat(${obatIndex})" style="padding:0.5rem;height:auto;">✕</button>
+        </div>
+      `;
+      obatList.appendChild(div);
+      obatIndex++;
+    }
+
+    function removeObat(index) {
+      const row = document.querySelector(`.obat-row[data-index="${index}"]`);
+      if (row) row.remove();
+    }
+
+    function updatePreview() {
+      const nama = document.getElementById('namaPasien').value || '–';
+      const diagnosa = document.getElementById('diagnosa').value || '–';
+      const catatan = document.getElementById('catatan').value || '–';
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      
+      document.getElementById('previewNamaPasien').textContent = nama;
+      document.getElementById('previewTanggal').textContent = new Date().toLocaleDateString('id-ID');
+      document.getElementById('previewDiagnosa').textContent = diagnosa;
+      document.getElementById('previewCatatan').textContent = catatan;
+      document.getElementById('previewDokter').textContent = user.nama_lengkap || 'Dokter';
+
+      // Update obat list
+      const obatRows = document.querySelectorAll('.obat-row');
+      const previewList = document.getElementById('previewObatList');
+      
+      if (obatRows.length === 0) {
+        previewList.innerHTML = `<div class="obat-item"><div class="obat-name">–</div></div>`;
+        return;
+      }
+
+      let html = '';
+      obatRows.forEach(row => {
+        const namaInput = row.querySelector('input[name$="[nama]"]');
+        const dosisInput = row.querySelector('input[name$="[dosis]"]');
+        const namaObat = namaInput?.value || '–';
+        const dosis = dosisInput?.value || '–';
+        
+        html += `
+          <div class="obat-item">
+            <div class="obat-name">${namaObat}</div>
+            <div class="obat-dosis">${dosis}</div>
+          </div>
+        `;
+      });
+      previewList.innerHTML = html;
+    }
+
+    document.getElementById('previewBtn').addEventListener('click', () => {
+      updatePreview();
+      document.getElementById('resepPreview').style.display = 'block';
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      updatePreview();
+      
+      // ✅ Kirim ke backend untuk generate PDF
+      const resepData = {
+        nama_pasien: document.getElementById('namaPasien').value,
+        diagnosa: document.getElementById('diagnosa').value,
+        obat: Array.from(document.querySelectorAll('.obat-row')).map(row => ({
+          nama: row.querySelector('input[name$="[nama]"]').value,
+          dosis: row.querySelector('input[name$="[dosis]"]').value
+        })).filter(obat => obat.nama),
+        catatan: document.getElementById('catatan').value
+      };
+
+      fetch('http://localhost:3000/api/resep/generate', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.token}`
+        },
+        body: JSON.stringify(resepData)
+      })
+      .then(res => res.blob())
+      .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `resep_${resepData.nama_pasien}_${new Date().toISOString().slice(0,10)}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+          a.remove();
+        }, 100);
+      })
+      .catch(err => {
+        alert('Gagal generate PDF: ' + err.message);
+      });
+    });
+
+    document.getElementById('resepForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const resepData = {
+        nama_pasien: document.getElementById('namaPasien').value.trim(),
+        diagnosa: document.getElementById('diagnosa').value.trim(),
+        obat: Array.from(document.querySelectorAll('.obat-row')).map(row => ({
+          nama: row.querySelector('input[name$="[nama]"]').value.trim(),
+          dosis: row.querySelector('input[name$="[dosis]"]').value.trim()
+        })).filter(obat => obat.nama),
+        catatan: document.getElementById('catatan').value.trim()
+      };
+
+      if (!resepData.nama_pasien || !resepData.diagnosa) {
+        alert('Nama pasien dan diagnosa wajib diisi');
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:3000/api/resep', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.token}`
+          },
+          body: JSON.stringify(resepData)
+        });
+
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.error || 'Gagal menyimpan resep');
+
+        alert('✅ Resep berhasil disimpan!');
+        updatePreview();
+        
+      } catch (err) {
+        alert('❌ Gagal: ' + err.message);
+      }
+    });
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.id || user.role !== 'dokter') {
+        alert('Akses ditolak. Hanya dokter yang bisa membuat resep.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('sidebar-user-name').textContent = user.nama_lengkap || 'Dokter';
+      const avatarEl = document.getElementById('sidebar-avatar');
+      if (avatarEl) avatarEl.innerHTML = `<span>${(user.nama_lengkap || 'D').charAt(0)}</span>`;
+    });
+  </script>
+</body>
+</html>

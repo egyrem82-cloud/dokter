@@ -5,7 +5,9 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "setup-db": "node -e \"require('dotenv').config(); const { spawn } = require('child_process'); const db = process.env.DB_NAME; spawn('psql', ['-U', process.env.DB_USER, '-d', db, '-f', 'database.sql'], { stdio: 'inherit' });\"",
+    "test": "echo 'Tests coming soon...' && exit 0"
   },
   "keywords": [
     "klinik",
@@ -22,9 +24,11 @@
     "express": "^4.22.1",
     "express-rate-limit": "^8.2.1",
     "groq-sdk": "^0.37.0",
+    "joi": "^18.0.2",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.0.2",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"

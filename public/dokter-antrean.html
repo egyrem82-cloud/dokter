@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Antrean Dokter - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .user-details h3 {
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .user-details p {
+      color: #64748b;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1);
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0d9488;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      color: #64748b;
+      font-size: 1rem;
+    }
+    .antrean-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.5rem;
+    }
+    .antrean-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1);
+      border-left: 4px solid #0d9488;
+    }
+    .antrean-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .antrean-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0d9488;
+    }
+    .antrean-status {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .status-dipanggil {
+      background: #fef3c7;
+      color: #d97706;
+    }
+    .status-menunggu {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    .status-selesai {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    .status-dibatalkan {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .antrean-info h3 {
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+    .antrean-info p {
+      color: #64748b;
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+    .antrean-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-terima {
+      background: #10b981;
+      color: white;
+    }
+    .btn-tolak {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-selesai {
+      background: #0d9488;
+      color: white;
+    }
+    .btn-batal {
+      background: #f59e0b;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+    }
+    .search-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .search-box button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      background: #0d9488;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Antrean Saya</h1>
+      <p>Kelola antrean pasien yang ditangani oleh Anda</p>
+      
+      <div class="user-info">
+        <div class="user-avatar">D</div>
+        <div class="user-details">
+          <h3 id="dokterName">Dokter</h3>
+          <p id="spesialisasi">Spesialis Umum</p>
+          <p id="dokterEmail">dokter@klinik.com</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="dokter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="dokter-antrean.html" class="nav-link active">Antrean</a>
+      <a href="dokter-konsultasi.html" class="nav-link">Konsultasi</a>
+      <a href="dokter-jadwal.html" class="nav-link">Jadwal</a>
+      <a href="dokter-profil.html" class="nav-link">Profil</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number" id="totalAntrean">0</div>
+        <div class="stat-label">Total Antrean</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="menungguCount">0</div>
+        <div class="stat-label">Menunggu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="dipanggilCount">0</div>
+        <div class="stat-label">Dipanggil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="selesaiCount">0</div>
+        <div class="stat-label">Selesai</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cari antrean berdasarkan nomor atau nama pasien...">
+      <button onclick="searchAntrean()">Cari</button>
+    </div>
+
+    <div class="antrean-list" id="antreanList">
+      <!-- Antrean akan muncul di sini -->
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai dokter
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'dokter') {
+      alert('Akses ditolak. Hanya dokter yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Tampilkan info dokter
+    document.getElementById('dokterName').textContent = user.nama_lengkap || user.email || 'Dokter';
+    document.getElementById('spesialisasi').textContent = user.spesialisasi || 'Spesialis Umum';
+    document.getElementById('dokterEmail').textContent = user.email || 'dokter@klinik.com';
+
+    // Fungsi logout
+    function logout() {
+      if (confirm('Yakin ingin logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Fungsi untuk ambil data antrean
+    async function loadAntrean() {
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/antrean/dokter/${user.id}`, { headers });
+        
+        if (!response.ok) throw new Error('Gagal ambil data antrean');
+        
+        const antrean = await response.json();
+        updateStats(antrean);
+        renderAntrean(antrean);
+
+      } catch (err) {
+        console.error('Load antrean error:', err);
+        alert('Gagal mengambil data antrean');
+      }
+    }
+
+    // Fungsi untuk update stats
+    function updateStats(antrean) {
+      const total = antrean.length;
+      const menunggu = antrean.filter(a => a.status === 'menunggu').length;
+      const dipanggil = antrean.filter(a => a.status === 'dipanggil').length;
+      const selesai = antrean.filter(a => a.status === 'selesai').length;
+
+      document.getElementById('totalAntrean').textContent = total;
+      document.getElementById('menungguCount').textContent = menunggu;
+      document.getElementById('dipanggilCount').textContent = dipanggil;
+      document.getElementById('selesaiCount').textContent = selesai;
+    }
+
+    // Fungsi untuk render antrean
+    function renderAntrean(antrean) {
+      const container = document.getElementById('antreanList');
+      
+      if (antrean.length === 0) {
+        container.innerHTML = `
+          <div class="antrean-card">
+            <h3>Tidak ada antrean</h3>
+            <p>Semua antrean sudah ditangani atau tidak ada pasien baru.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = antrean.map(antrean => `
+        <div class="antrean-card">
+          <div class="antrean-header">
+            <div class="antrean-number">#${antrean.id}</div>
+            <div class="antrean-status status-${antrean.status}">${getStatusText(antrean.status)}</div>
+          </div>
+          <div class="antrean-info">
+            <h3>${antrean.nama_pasien || 'Pasien'}</h3>
+            <p><strong>Waktu:</strong> ${new Date(antrean.created_at).toLocaleString('id-ID')}</p>
+            <p><strong>No. HP:</strong> ${antrean.no_hp || 'Tidak ada'}</p>
+            <p><strong>Keluhan:</strong> ${antrean.keluhan || 'Tidak ada'}</p>
+            ${antrean.updated_at ? `<p><strong>Update:</strong> ${new Date(antrean.updated_at).toLocaleString('id-ID')}</p>` : ''}
+          </div>
+          <div class="antrean-actions">
+            ${antrean.status === 'menunggu' ? `
+              <button class="btn btn-terima" onclick="terimaAntrean(${antrean.id})">Terima</button>
+              <button class="btn btn-tolak" onclick="tolakAntrean(${antrean.id})">Tolak</button>
+            ` : ''}
+            ${antrean.status === 'dipanggil' ? `
+              <button class="btn btn-selesai" onclick="selesaiAntrean(${antrean.id})">Selesai</button>
+              <button class="btn btn-batal" onclick="batalAntrean(${antrean.id})">Batal</button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Fungsi untuk ambil text status
+    function getStatusText(status) {
+      const statusMap = {
+        'menunggu': 'Menunggu',
+        'dipanggil': 'Dipanggil',
+        'selesai': 'Selesai',
+        'dibatalkan': 'Dibatalkan'
+      };
+      return statusMap[status] || status;
+    }
+
+    // Fungsi untuk terima antrean
+    async function terimaAntrean(id) {
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/antrean/${id}/terima`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal menerima antrean');
+
+        alert('Antrean diterima! Silakan lanjutkan ke konsultasi.');
+        loadAntrean(); // Refresh data
+      } catch (err) {
+        console.error('Terima antrean error:', err);
+        alert('Gagal menerima antrean');
+      }
+    }
+
+    // Fungsi untuk tolak antrean
+    async function tolakAntrean(id) {
+      if (!confirm('Yakin ingin menolak antrean ini?')) return;
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/antrean/${id}/tolak`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal menolak antrean');
+
+        alert('Antrean ditolak!');
+        loadAntrean(); // Refresh data
+      } catch (err) {
+        console.error('Tolak antrean error:', err);
+        alert('Gagal menolak antrean');
+      }
+    }
+
+    // Fungsi untuk selesai antrean
+    async function selesaiAntrean(id) {
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/antrean/${id}/selesai`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal menyelesaikan antrean');
+
+        alert('Antrean selesai!');
+        loadAntrean(); // Refresh data
+      } catch (err) {
+        console.error('Selesai antrean error:', err);
+        alert('Gagal menyelesaikan antrean');
+      }
+    }
+
+    // Fungsi untuk batal antrean
+    async function batalAntrean(id) {
+      if (!confirm('Yakin ingin membatalkan antrean ini?')) return;
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/antrean/${id}/batal`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal membatalkan antrean');
+
+        alert('Antrean dibatalkan!');
+        loadAntrean(); // Refresh data
+      } catch (err) {
+        console.error('Batal antrean error:', err);
+        alert('Gagal membatalkan antrean');
+      }
+    }
+
+    // Fungsi untuk search antrean
+    function searchAntrean() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      
+      if (!searchTerm) {
+        loadAntrean();
+        return;
+      }
+
+      // Cari antrean lokal (karena udah di-load)
+      fetch(`http://localhost:3000/api/antrean/dokter/${user.id}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      })
+      .then(response => response.json())
+      .then(antrean => {
+        const filtered = antrean.filter(a => 
+          a.id.toString().includes(searchTerm) ||
+          (a.nama_pasien && a.nama_pasien.toLowerCase().includes(searchTerm))
+        );
+        updateStats(filtered);
+        renderAntrean(filtered);
+      })
+      .catch(err => {
+        console.error('Search error:', err);
+        alert('Gagal mencari antrean');
+      });
+    }
+
+    // Load data saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', loadAntrean);
+  </script>
+</body>
+</html>

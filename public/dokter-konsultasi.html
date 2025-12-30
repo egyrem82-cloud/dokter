@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Konsultasi Dokter - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .user-details h3 {
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .user-details p {
+      color: #64748b;
+    }
+    .chat-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 16px 16px 0 0;
+    }
+    .chat-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .message {
+      max-width: 70%;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+    .message-dokter {
+      background: #dcfce7;
+      color: #166534;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+    .message-pasien {
+      background: #f8fafc;
+      color: #374151;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+    .message-info {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+      text-align: right;
+    }
+    .chat-input {
+      padding: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 1rem;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+    .chat-input button {
+      padding: 1rem 1.5rem;
+      background: #0d9488;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-input button:hover {
+      background: #0f766e;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+    .patient-info {
+      background: #f0fdfa;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .patient-info h3 {
+      color: #0d9488;
+      margin-bottom: 0.5rem;
+    }
+    .patient-info p {
+      color: #64748b;
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+    .status-online {
+      background: #10b981;
+    }
+    .status-offline {
+      background: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Konsultasi</h1>
+      <p>Berikan konsultasi medis kepada pasien</p>
+      
+      <div class="user-info">
+        <div class="user-avatar">D</div>
+        <div class="user-details">
+          <h3 id="dokterName">Dokter</h3>
+          <p id="spesialisasi">Spesialis Umum</p>
+          <p id="dokterEmail">dokter@klinik.com</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="dokter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="dokter-antrean.html" class="nav-link">Antrean</a>
+      <a href="dokter-konsultasi.html" class="nav-link active">Konsultasi</a>
+      <a href="dokter-jadwal.html" class="nav-link">Jadwal</a>
+      <a href="dokter-profil.html" class="nav-link">Profil</a>
+    </div>
+
+    <div class="patient-info">
+      <h3>Pasien Terpilih</h3>
+      <p><strong>Nama:</strong> <span id="patientName">Pilih pasien</span></p>
+      <p><strong>No. HP:</strong> <span id="patientPhone">-</span></p>
+      <p><strong>Keluhan:</strong> <span id="patientKeluhan">-</span></p>
+      <p><strong>Status:</strong> <span class="status-indicator status-online"></span> <span id="patientStatus">Online</span></p>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2>Konsultasi dengan Pasien</h2>
+      </div>
+      
+      <div class="chat-messages" id="chatMessages">
+        <!-- Pesan akan muncul di sini -->
+        <div class="message message-dokter">
+          Halo, saya dokter. Bagaimana kabar Anda hari ini?
+          <div class="message-info">10:30 AM</div>
+        </div>
+        <div class="message message-pasien">
+          Saya merasa pusing dan demam sejak kemarin dok.
+          <div class="message-info">10:31 AM</div>
+        </div>
+      </div>
+      
+      <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Ketik pesan Anda...">
+        <button onclick="sendMessage()">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai dokter
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'dokter') {
+      alert('Akses ditolak. Hanya dokter yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Tampilkan info dokter
+    document.getElementById('dokterName').textContent = user.nama_lengkap || user.email || 'Dokter';
+    document.getElementById('spesialisasi').textContent = user.spesialisasi || 'Spesialis Umum';
+    document.getElementById('dokterEmail').textContent = user.email || 'dokter@klinik.com';
+
+    // Fungsi logout
+    function logout() {
+      if (confirm('Yakin ingin logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Fungsi untuk kirim pesan
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+
+      const now = new Date();
+      const time = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message message-dokter';
+      messageDiv.innerHTML = `
+        ${message}
+        <div class="message-info">${time}</div>
+      `;
+
+      document.getElementById('chatMessages').appendChild(messageDiv);
+      input.value = '';
+
+      // Scroll ke bawah
+      const chatMessages = document.getElementById('chatMessages');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Fungsi untuk terima pesan (simulasi)
+    function receiveMessage(message, time) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message message-pasien';
+      messageDiv.innerHTML = `
+        ${message}
+        <div class="message-info">${time}</div>
+      `;
+
+      document.getElementById('chatMessages').appendChild(messageDiv);
+
+      // Scroll ke bawah
+      const chatMessages = document.getElementById('chatMessages');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Event listener untuk Enter
+    document.getElementById('messageInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    // Simulasi pesan masuk
+    setTimeout(() => {
+      receiveMessage('Terima kasih dokter, saya merasa lebih baik sekarang.', '10:35 AM');
+    }, 3000);
+
+    // Load data pasien terpilih
+    function loadSelectedPatient() {
+      // Ambil dari localStorage atau dari parameter URL
+      const selectedPatient = JSON.parse(localStorage.getItem('selectedPatient') || '{}');
+      
+      if (selectedPatient.nama_pasien) {
+        document.getElementById('patientName').textContent = selectedPatient.nama_pasien;
+        document.getElementById('patientPhone').textContent = selectedPatient.no_hp || 'Tidak ada';
+        document.getElementById('patientKeluhan').textContent = selectedPatient.keluhan || 'Tidak ada';
+      }
+    }
+
+    // Load data saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSelectedPatient();
+    });
+  </script>
+</body>
+</html>

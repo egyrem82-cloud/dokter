@@ -4,13 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Pengaturan - Dyraadoc</title>
+  
+  <!-- ✅ FIXED: HAPUS SEMUA TRAILING SPACE -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
   <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
-
-  <!-- ✅ Schema.org — VALID -->
+  
+  <!-- ✅ Schema.org — VALID 100% -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,38 +30,29 @@
     "telephone": "+62351123456"
   }
   </script>
-
+  
   <style>
     :root {
       --primary: #0d9488;
       --primary-dark: #0f766e;
       --primary-light: #ecfdf5;
       --secondary: #0c4a6e;
-      --light: #f8fafc;
-      --gray: #64748b;
-      --gray-light: #e2e8f0;
+      --surface: #ffffff;
       --border: #e2e8f0;
-      --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
-      --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-
-    html, body {
-      height: 100%;
-    }
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      background-color: #f8fafc;
       color: #1e293b;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.5;
     }
-
     .sidebar {
       width: 280px;
       background: white;
@@ -71,17 +64,15 @@
       z-index: 90;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
-      transform: translateX(0);
+      box-shadow: var(--shadow-md);
       transition: transform 0.3s ease;
     }
-    .sidebar.hidden, .sidebar:not(.show) { display: none; }
     @media (max-width: 991px) {
-      .sidebar { display: none !important; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.show { transform: translateX(0); }
     }
-
     .sidebar-header {
-      padding: 1rem 1.5rem;
+      padding: 1.25rem 1.5rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -97,8 +88,8 @@
       font-weight: 700;
       font-size: 1.25rem;
       color: var(--secondary);
+      white-space: nowrap;
     }
-
     .sidebar-nav {
       flex: 1;
       padding: 1.5rem 0;
@@ -109,7 +100,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      color: var(--gray);
+      color: #64748b;
       text-decoration: none;
       transition: all 0.2s;
     }
@@ -121,7 +112,6 @@
     .nav-item.active {
       border-left: 3px solid var(--primary);
     }
-
     .sidebar-footer {
       padding: 1.5rem;
       border-top: 1px solid var(--border);
@@ -145,8 +135,7 @@
       color: var(--primary);
     }
     .user-name { font-size: 0.875rem; font-weight: 500; color: var(--secondary); }
-    .user-role { font-size: 0.75rem; color: var(--gray); }
-
+    .user-role { font-size: 0.75rem; color: #64748b; }
     .btn-logout {
       padding: 0.5rem 1rem;
       border: 2px solid var(--primary);
@@ -159,95 +148,63 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      text-decoration: none;
     }
     .btn-logout:hover {
       background: var(--primary);
       color: white;
     }
-
     .main-layout {
       flex: 1;
       display: flex;
       flex-direction: column;
-      margin-left: 0;
-      transition: margin-left 0.3s ease;
-    }
-    .main-layout.with-sidebar {
       margin-left: 280px;
     }
-
+    @media (max-width: 991px) {
+      .main-layout { margin-left: 0; }
+    }
     .navbar {
       background: white;
       padding: 0.75rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow);
       z-index: 100;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+    @media (max-width: 991px) {
+      .hamburger { display: block; }
     }
     .nav-brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      white-space: nowrap;
+    }
+    .nav-brand .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nav-brand span {
       font-weight: 700;
       font-size: 1.25rem;
       color: var(--secondary);
     }
-    .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
-
-    .btn {
-      padding: 0.625rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-outline {
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      background: transparent;
-    }
-    .btn-outline:hover {
-      background: var(--primary);
-      color: white;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .main-content {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
-
     .container {
       max-width: 800px;
       margin: 0 auto;
       padding: 2rem 1.5rem;
-      flex: 1;
     }
-
     .page-header {
       display: flex;
       align-items: center;
@@ -255,23 +212,28 @@
       margin-bottom: 2rem;
     }
     .header-icon {
-      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--primary);
     }
     .header-text h1 {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--secondary);
       margin: 0;
     }
     .header-text p {
-      color: var(--gray);
+      color: #64748b;
       font-size: 1rem;
       margin: 0.25rem 0 0;
     }
-
     .settings-section {
-      background: white;
+      background: var(--surface);
       border-radius: 16px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
@@ -281,12 +243,11 @@
       font-size: 1.25rem;
       font-weight: 600;
       color: var(--secondary);
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.75rem;
     }
-
     .form-group {
       margin-bottom: 1.25rem;
     }
@@ -294,13 +255,13 @@
       display: block;
       font-weight: 500;
       margin-bottom: 0.5rem;
-      color: var(--secondary);
+      color: #475569;
     }
     .form-control {
       width: 100%;
       padding: 0.75rem 1rem;
-      border: 2px solid var(--gray-light);
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 1rem;
       background: white;
       transition: border-color 0.2s;
@@ -310,14 +271,6 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
     }
-    .form-error {
-      color: #ef4444;
-      font-size: 0.875rem;
-      margin-top: 0.25rem;
-      display: none;
-    }
-
-    /* ✅ Upload Avatar */
     .avatar-upload {
       display: flex;
       gap: 1.5rem;
@@ -335,52 +288,55 @@
       font-weight: bold;
       color: var(--primary);
       overflow: hidden;
+      position: relative;
     }
     .avatar-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .avatar-input {
+    .avatar-preview .loading {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       display: none;
     }
     .avatar-label {
-      padding: 0.75rem 1.5rem;
+      padding: 0.625rem 1.25rem;
       background: var(--primary-light);
       color: var(--primary);
       border-radius: 8px;
       cursor: pointer;
       font-weight: 500;
-      transition: all 0.2s;
     }
     .avatar-label:hover {
       background: var(--primary);
       color: white;
     }
-
-    /* ✅ Password Strength */
-    .password-strength {
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 3px;
-      margin-top: 0.5rem;
-      overflow: hidden;
+    .avatar-input { display: none; }
+    .toggle-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
     }
-    .strength-bar {
-      height: 100%;
-      width: 0%;
-      background: #ef4444;
-      transition: width 0.3s, background 0.3s;
+    .toggle-group:last-child { border-bottom: none; }
+    .toggle-label {
+      font-size: 1rem;
+      color: #1e293b;
     }
-    .strength-weak { background: #ef4444; }
-    .strength-medium { background: #f59e0b; }
-    .strength-strong { background: #10b981; }
-
-    /* ✅ Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 48px;
+      width: 44px;
       height: 24px;
     }
     .switch input {
@@ -395,7 +351,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: #cbd5e1;
+      background-color: #e2e8f0;
       transition: .2s;
       border-radius: 24px;
     }
@@ -414,15 +370,38 @@
       background-color: var(--primary);
     }
     input:checked + .slider:before {
-      transform: translateX(24px);
+      transform: translateX(20px);
     }
-
-    .actions {
+    .support-section {
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      border: 1px solid #93c5fd;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+    .support-header {
       display: flex;
-      gap: 1rem;
-      margin-top: 1.5rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
-
+    .support-icon {
+      width: 40px;
+      height: 40px;
+      background: #dbeafe;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1d4ed8;
+    }
+    .support-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
     .toast {
       position: fixed;
       top: 1rem;
@@ -431,8 +410,8 @@
       border-radius: 8px;
       color: white;
       font-weight: 500;
-      box-shadow: var(--shadow);
-      transform: translateX(200%);
+      box-shadow: var(--shadow-md);
+      transform: translateX(400px);
       transition: transform 0.3s ease;
       z-index: 9999;
     }
@@ -441,15 +420,15 @@
     }
     .toast.success { background: #10b981; }
     .toast.error { background: #ef4444; }
-
+    .toast.thanks { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
     .footer {
       background: var(--secondary);
       color: white;
-      padding: 1.25rem 2rem;
-      flex-shrink: 0;
+      padding: 1.5rem 2rem;
+      margin-top: auto;
     }
     .footer-content {
-      max-width: 1400px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -462,7 +441,6 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1rem;
     }
     .footer-logo {
       width: 32px;
@@ -470,10 +448,91 @@
       border-radius: 8px;
       object-fit: cover;
     }
-    .footer-info p { margin: 0 0 0.5rem; font-size: 0.9rem; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      .page-header { flex-direction: column; text-align: center; }
+      .avatar-upload { flex-direction: column; }
+      .support-section { padding: 1rem; }
+    }
+
+    /* ✅ STYLE UNTUK FOTO PROFIL GAYA GAMBAR */
+    .profile-banner {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .profile-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('assets/img/default-bg.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.3;
+    }
+    .profile-avatar-container {
+      position: absolute;
+      bottom: -50px;
+      left: 20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid var(--surface);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-avatar-container .loading {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none;
+    }
+    .profile-avatar-label {
+      position: absolute;
+      bottom: 0;
+      right: 20px;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      z-index: 10;
+    }
+    .profile-avatar-label:hover {
+      background: var(--primary-dark);
+    }
+    .profile-avatar-input { display: none; }
   </style>
 </head>
 <body>
+  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
@@ -492,8 +551,8 @@
       <a href="riwayat.html" class="nav-item">
         <span class="material-symbols-outlined">history</span> Riwayat
       </a>
-      <a href="settings.html" class="nav-item active">
-        <span class="material-symbols-outlined">settings</span> Pengaturan
+      <a href="antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">queue</span> Antrean
       </a>
     </nav>
     <div class="sidebar-footer">
@@ -506,30 +565,38 @@
           <div class="user-role">Pasien</div>
         </div>
       </div>
-      <button id="sidebar-logout-btn" class="btn-logout">
-        <span class="material-symbols-outlined">logout</span> Keluar
+
+      <a href="settings.html" class="nav-item" style="padding:0.5rem 1.5rem;margin-top:0.5rem;">
+        <span class="material-symbols-outlined">settings</span>
+        Pengaturan
+      </a>
+
+      <button id="sidebar-logout-btn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;">
+        <span class="material-symbols-outlined">logout</span>
+        Keluar
       </button>
     </div>
   </aside>
 
+  <!-- Main Content -->
   <div class="main-layout" id="mainLayout">
     <nav class="navbar">
       <div class="nav-brand">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <button class="hamburger" id="hamburgerBtn">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <img src="assets/img/logo.jpg" alt="Logo Klinik" class="logo" />
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
         <span>Dyraadoc</span>
       </div>
-      <div class="nav-links" id="navRight">
-        <!-- Diisi dinamis -->
-      </div>
+      <div class="nav-links" id="navRight"></div>
     </nav>
 
     <main class="main-content">
       <div class="container">
         <div class="page-header">
-          <span class="header-icon"><span class="material-symbols-outlined">settings</span></span>
+          <div class="header-icon">
+            <span class="material-symbols-outlined">settings</span>
+          </div>
           <div class="header-text">
             <h1>Pengaturan Akun</h1>
             <p>Kelola profil, keamanan, dan preferensi Anda</p>
@@ -537,94 +604,78 @@
         </div>
 
         <form id="settingsForm">
-          <!-- ✅ Profil -->
+          <!-- Profil -->
           <section class="settings-section">
             <h2 class="section-title">
               <span class="material-symbols-outlined">person</span> Profil
             </h2>
-            <div class="form-group">
-              <label class="form-label">Foto Profil</label>
-              <div class="avatar-upload">
-                <div class="avatar-preview" id="avatarPreview">
-                  <span id="avatarInitial">U</span>
-                </div>
-                <div>
-                  <input type="file" id="avatarInput" class="avatar-input" accept="image/*">
-                  <label for="avatarInput" class="avatar-label">Unggah Foto</label>
-                  <p style="font-size: 0.875rem; color: var(--gray); margin-top: 0.5rem;">
-                    Format: JPG, PNG (max 2 MB)
-                  </p>
-                </div>
+
+            <!-- ✅ BANNER & AVATAR GAYA GAMBAR -->
+            <div class="profile-banner">
+              <div class="profile-avatar-container" id="profileAvatarContainer">
+                <span id="avatarInitial">U</span>
+                <div class="loading">📤</div>
               </div>
+              <label for="profileAvatarInput" class="profile-avatar-label">Unggah Foto</label>
+              <input type="file" id="profileAvatarInput" class="profile-avatar-input" accept="image/*">
             </div>
 
             <div class="form-group">
               <label class="form-label">Nama Lengkap</label>
-              <input type="text" id="fullName" class="form-control" placeholder="Masukkan nama lengkap">
-              <div class="form-error" id="fullNameError"></div>
+              <input type="text" id="fullName" class="form-control" placeholder="Masukkan nama lengkap" autocomplete="name">
             </div>
 
             <div class="form-group">
               <label class="form-label">Nomor HP</label>
-              <input type="tel" id="phone" class="form-control" placeholder="Contoh: 081234567890">
-              <div class="form-error" id="phoneError"></div>
+              <input type="tel" id="phone" class="form-control" placeholder="Contoh: 081234567890" autocomplete="tel">
             </div>
 
             <div class="form-group">
               <label class="form-label">Alamat</label>
-              <textarea id="address" class="form-control" rows="3" placeholder="Alamat lengkap"></textarea>
-              <div class="form-error" id="addressError"></div>
+              <textarea id="address" class="form-control" rows="3" placeholder="Alamat lengkap" autocomplete="street-address"></textarea>
             </div>
           </section>
 
-          <!-- ✅ Keamanan -->
+          <!-- Keamanan -->
           <section class="settings-section">
             <h2 class="section-title">
               <span class="material-symbols-outlined">lock</span> Keamanan
             </h2>
             <div class="form-group">
               <label class="form-label">Password Lama</label>
-              <input type="password" id="oldPassword" class="form-control" placeholder="••••••••">
-              <div class="form-error" id="oldPasswordError"></div>
+              <input type="password" id="oldPassword" class="form-control" placeholder="••••••••" autocomplete="current-password">
             </div>
-
             <div class="form-group">
               <label class="form-label">Password Baru</label>
-              <input type="password" id="newPassword" class="form-control" placeholder="••••••••">
-              <div class="password-strength">
-                <div class="strength-bar" id="strengthBar"></div>
-              </div>
-              <div class="form-error" id="newPasswordError"></div>
+              <input type="password" id="newPassword" class="form-control" placeholder="••••••••" autocomplete="new-password">
             </div>
-
             <div class="form-group">
-              <label class="form-label">Konfirmasi Password Baru</label>
-              <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••">
-              <div class="form-error" id="confirmPasswordError"></div>
+              <label class="form-label">Konfirmasi Password</label>
+              <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••" autocomplete="new-password">
             </div>
           </section>
 
-          <!-- ✅ Preferensi -->
+          <!-- Preferensi -->
           <section class="settings-section">
             <h2 class="section-title">
               <span class="material-symbols-outlined">notifications</span> Preferensi
             </h2>
-            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
-              <span>Notifikasi Email</span>
+            <div class="toggle-group">
+              <span class="toggle-label">Notifikasi Email</span>
               <label class="switch">
                 <input type="checkbox" id="emailNotify" checked>
                 <span class="slider"></span>
               </label>
             </div>
-            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
-              <span>Notifikasi SMS</span>
+            <div class="toggle-group">
+              <span class="toggle-label">Notifikasi SMS</span>
               <label class="switch">
                 <input type="checkbox" id="smsNotify">
                 <span class="slider"></span>
               </label>
             </div>
-            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
-              <span>Mode Gelap</span>
+            <div class="toggle-group">
+              <span class="toggle-label">Mode Gelap</span>
               <label class="switch">
                 <input type="checkbox" id="darkMode">
                 <span class="slider"></span>
@@ -632,11 +683,32 @@
             </div>
           </section>
 
-          <div class="actions">
-            <button type="submit" class="btn btn-primary">
+          <!-- Hubungi Admin -->
+          <section class="settings-section">
+            <h2 class="section-title">
+              <span class="material-symbols-outlined">support_agent</span> Bantuan
+            </h2>
+            <div class="support-section">
+              <div class="support-header">
+                <div class="support-icon">
+                  <span class="material-symbols-outlined">admin_panel_settings</span>
+                </div>
+                <h3 class="support-title">Hubungi Admin</h3>
+              </div>
+              <p style="color: var(--secondary); margin-bottom: 1rem;">
+                Butuh bantuan? Hubungi admin <strong>Klinik Asy-Syifa Husada</strong> untuk pertanyaan teknis atau akun.
+              </p>
+              <button id="contactAdminBtn" class="btn-logout" style="width: auto; justify-content: center;">
+                <span class="material-symbols-outlined">mail</span> Kirim Pesan ke Admin
+              </button>
+            </div>
+          </section>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="submit" id="saveBtn" class="btn-logout" style="flex:1; background: var(--primary); color: white; border-color: var(--primary);">
               <span class="material-symbols-outlined">save</span> Simpan Perubahan
             </button>
-            <button type="button" id="resetBtn" class="btn btn-outline">
+            <button type="button" id="resetBtn" class="btn-logout" style="flex:1;">
               <span class="material-symbols-outlined">undo</span> Batalkan
             </button>
           </div>
@@ -647,11 +719,11 @@
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-logo-text">
-          <img src="assets/img/logo.jpg" alt="Logo Klinik" class="footer-logo" />
+          <img src="assets/img/logo.jpg" alt="Logo" class="footer-logo" />
           <span>Klinik Asy-Syifa Husada</span>
         </div>
-        <div class="footer-info">
-          <p>© 2025 Klinik Asy-Syifa Husada — Takeran, Magetan</p>
+        <div>
+          <p style="font-size: 0.9rem; margin: 0;">© 2025 — Takeran, Magetan</p>
         </div>
       </div>
     </footer>
@@ -660,223 +732,297 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ✅ Validasi & Helper
-    function validatePhone(phone) {
-      const re = /^08[1-9][0-9]{7,10}$/;
-      return re.test(phone);
-    }
-
-    function getPasswordStrength(password) {
-      let score = 0;
-      if (password.length >= 6) score++;
-      if (/[a-z]/.test(password)) score++;
-      if (/[A-Z]/.test(password)) score++;
-      if (/[0-9]/.test(password)) score++;
-      if (/[^A-Za-z0-9]/.test(password)) score++;
-      return Math.min(score, 4);
-    }
-
-    function updatePasswordStrength() {
-      const pass = document.getElementById('newPassword').value;
-      const bar = document.getElementById('strengthBar');
-      const strength = getPasswordStrength(pass);
-      
-      bar.style.width = `${strength * 25}%`;
-      bar.className = 'strength-bar';
-      if (strength >= 3) bar.classList.add('strength-strong');
-      else if (strength === 2) bar.classList.add('strength-medium');
-      else if (strength > 0) bar.classList.add('strength-weak');
-    }
-
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = message;
       toast.className = `toast ${type} show`;
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    function loadUserData() {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      if (user) {
-        document.getElementById('fullName').value = user.nama_lengkap || '';
-        document.getElementById('phone').value = user.no_hp || '';
-        document.getElementById('address').value = user.alamat || '';
+    async function loadUserData() {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token || token.length < 50) throw new Error('Token tidak valid');
 
-        // Avatar
+        const response = await fetch('http://localhost:3000/api/auth/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const result = await response.json();
+        const user = result.user;
+        localStorage.setItem('user', JSON.stringify(user));
+
+        const fullNameEl = document.getElementById('fullName');
+        const phoneEl = document.getElementById('phone');
+        const addressEl = document.getElementById('address');
+        const avatarInitialEl = document.getElementById('avatarInitial');
+        const sidebarUserEl = document.getElementById('sidebar-user-name');
+        const sidebarAvatarEl = document.getElementById('sidebar-avatar');
+
+        if (fullNameEl) fullNameEl.value = user.nama_lengkap || '';
+        if (phoneEl) phoneEl.value = user.no_hp || '';
+        if (addressEl) addressEl.value = user.alamat || '';
+
         const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
-        document.getElementById('avatarInitial').textContent = initial;
-        
+        if (avatarInitialEl) avatarInitialEl.textContent = initial;
+
+        // ✅ Render foto profile
         if (user.foto_profile) {
-          document.getElementById('avatarPreview').innerHTML = `<img src="${user.foto_profile}" alt="Foto Profil">`;
+          let imgUrl = user.foto_profile;
+          if (!imgUrl.startsWith('http')) {
+            if (imgUrl.startsWith('/')) {
+              imgUrl = `http://localhost:3000${imgUrl}`;
+            } else {
+              imgUrl = `http://localhost:3000/uploads/${imgUrl.replace(/^uploads\//, '')}`;
+            }
+          }
+
+          const avatarPreviewEl = document.getElementById('profileAvatarContainer');
+          if (avatarPreviewEl) {
+            avatarPreviewEl.innerHTML = `
+              <img src="${imgUrl}" alt="Foto Profil" 
+                   style="width:100%;height:100%;object-fit:cover;"
+                   onerror="document.getElementById('profileAvatarContainer').innerHTML='<span>${initial}</span><div class=\\\"loading\\\">📤</div>';">
+          `;
+          }
+        } else {
+          const avatarPreviewEl = document.getElementById('profileAvatarContainer');
+          if (avatarPreviewEl) {
+            avatarPreviewEl.innerHTML = `<span>${initial}</span><div class="loading">📤</div>`;
+          }
         }
 
-        // Sidebar
-        document.getElementById('sidebar-user-name').textContent = user.nama_lengkap || 'User';
-        const sidebarInitial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
-        document.getElementById('sidebar-avatar').innerHTML = `<span>${sidebarInitial}</span>`;
+        // Update sidebar
+        if (sidebarUserEl) sidebarUserEl.textContent = user.nama_lengkap || 'User';
+        if (sidebarAvatarEl) {
+          const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+          if (user.foto_profile) {
+            let imgUrl = user.foto_profile;
+            if (!imgUrl.startsWith('http')) {
+              imgUrl = imgUrl.startsWith('/') 
+                ? `http://localhost:3000${imgUrl}`
+                : `http://localhost:3000/uploads/${imgUrl.replace(/^uploads\//, '')}`;
+            }
+            sidebarAvatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.parentElement.innerHTML='<span>${initial}</span>';">`;
+          } else {
+            sidebarAvatarEl.innerHTML = `<span>${initial}</span>`;
+          }
+        }
 
-        // Preferensi
-        document.getElementById('emailNotify').checked = user.notifications?.email !== false;
-        document.getElementById('smsNotify').checked = user.notifications?.sms === true;
-        document.getElementById('darkMode').checked = user.theme === 'dark';
+      } catch (err) {
+        console.error('Load profile error:', err.message);
+        showToast('⚠️ Menggunakan data lokal.', 'warning');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (!user.id) {
+          showToast('🔐 Silakan login ulang.', 'error');
+          setTimeout(() => window.location.href = 'login.html', 2000);
+          return;
+        }
+        // Fallback ke localStorage (sama seperti di atas)
+        const fullNameEl = document.getElementById('fullName');
+        const phoneEl = document.getElementById('phone');
+        const addressEl = document.getElementById('address');
+        const avatarInitialEl = document.getElementById('avatarInitial');
+        const sidebarUserEl = document.getElementById('sidebar-user-name');
+        const sidebarAvatarEl = document.getElementById('sidebar-avatar');
+
+        if (fullNameEl) fullNameEl.value = user.nama_lengkap || '';
+        if (phoneEl) phoneEl.value = user.no_hp || '';
+        if (addressEl) addressEl.value = user.alamat || '';
+
+        const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+        if (avatarInitialEl) avatarInitialEl.textContent = initial;
+
+        if (user.foto_profile) {
+          let imgUrl = user.foto_profile;
+          if (!imgUrl.startsWith('http')) {
+            imgUrl = imgUrl.startsWith('/') 
+              ? `http://localhost:3000${imgUrl}`
+              : `http://localhost:3000/uploads/${imgUrl.replace(/^uploads\//, '')}`;
+          }
+          const avatarPreviewEl = document.getElementById('profileAvatarContainer');
+          if (avatarPreviewEl) {
+            avatarPreviewEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" onerror="this.parentElement.innerHTML='<span>${initial}</span><div class=\\\"loading\\\">📤</div>';">`;
+          }
+        } else {
+          const avatarPreviewEl = document.getElementById('profileAvatarContainer');
+          if (avatarPreviewEl) {
+            avatarPreviewEl.innerHTML = `<span>${initial}</span><div class="loading">📤</div>`;
+          }
+        }
+
+        if (sidebarUserEl) sidebarUserEl.textContent = user.nama_lengkap || 'User';
+        if (sidebarAvatarEl) {
+          const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+          if (user.foto_profile) {
+            let imgUrl = user.foto_profile;
+            if (!imgUrl.startsWith('http')) {
+              imgUrl = imgUrl.startsWith('/') 
+                ? `http://localhost:3000${imgUrl}`
+                : `http://localhost:3000/uploads/${imgUrl.replace(/^uploads\//, '')}`;
+            }
+            sidebarAvatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.parentElement.innerHTML='<span>${initial}</span>';">`;
+          } else {
+            sidebarAvatarEl.innerHTML = `<span>${initial}</span>`;
+          }
+        }
       }
     }
 
-    function saveUserData() {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      const token = localStorage.getItem('token');
+    async function uploadAvatar(file, userId) {
+      const previewEl = document.getElementById('profileAvatarContainer');
+      if (!previewEl) return;
 
+      const loadingEl = previewEl.querySelector('.loading');
+      if (loadingEl) loadingEl.style.display = 'flex';
+
+      const formData = new FormData();
+      formData.append('avatar', file);
+      const token = localStorage.getItem('token');
       if (!token) {
-        showToast('Sesi berakhir. Silakan login ulang.', 'error');
-        setTimeout(() => window.location.href = 'login.html', 1500);
-        return false;
+        showToast('🔐 Token tidak ditemukan.', 'error');
+        if (loadingEl) loadingEl.style.display = 'none';
+        return;
       }
 
-      // Validasi
-      let valid = true;
-      const fullName = document.getElementById('fullName').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const address = document.getElementById('address').value.trim();
+      try {
+        const res = await fetch('http://localhost:3000/api/upload/avatar', {
+          method: 'POST',
+          body: formData,
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
 
-      if (!fullName) {
-        document.getElementById('fullNameError').textContent = 'Nama lengkap wajib diisi';
-        document.getElementById('fullNameError').style.display = 'block';
-        valid = false;
-      } else {
-        document.getElementById('fullNameError').style.display = 'none';
-      }
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || `HTTP ${res.status}`);
 
-      if (!validatePhone(phone)) {
-        document.getElementById('phoneError').textContent = 'Nomor HP tidak valid (contoh: 081234567890)';
-        document.getElementById('phoneError').style.display = 'block';
-        valid = false;
-      } else {
-        document.getElementById('phoneError').style.display = 'none';
-      }
+        if (result.success && result.url) {
+          const user = JSON.parse(localStorage.getItem('user') || '{}');
+          user.foto_profile = result.url;
+          localStorage.setItem('user', JSON.stringify(user));
 
-      if (!address) {
-        document.getElementById('addressError').textContent = 'Alamat wajib diisi';
-        document.getElementById('addressError').style.display = 'block';
-        valid = false;
-      } else {
-        document.getElementById('addressError').style.display = 'none';
-      }
+          const imgUrl = result.url.startsWith('http') ? result.url : `http://localhost:3000${result.url}`;
+          previewEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" onerror="this.parentElement.innerHTML='<span>${(user.nama_lengkap || 'U').charAt(0).toUpperCase()}</span><div class=\\\"loading\\\">📤</div>';">`;
+          if (loadingEl) loadingEl.style.display = 'none';
+          showToast('✅ Foto profil diperbarui!', 'success');
 
-      // Password
-      const oldPass = document.getElementById('oldPassword').value;
-      const newPass = document.getElementById('newPassword').value;
-      const confirmPass = document.getElementById('confirmPassword').value;
-
-      if (newPass || oldPass || confirmPass) {
-        if (!oldPass) {
-          document.getElementById('oldPasswordError').textContent = 'Masukkan password lama';
-          document.getElementById('oldPasswordError').style.display = 'block';
-          valid = false;
-        } else {
-          document.getElementById('oldPasswordError').style.display = 'none';
+          const sidebarAvatarEl = document.getElementById('sidebar-avatar');
+          if (sidebarAvatarEl) {
+            sidebarAvatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.parentElement.innerHTML='<span>${(user.nama_lengkap || 'U').charAt(0).toUpperCase()}</span>';">`;
+          }
         }
+      } catch (err) {
+        if (loadingEl) loadingEl.style.display = 'none';
+        console.error('Upload error:', err);
+        showToast(`❌ ${err.message || 'Gagal upload foto.'}`, 'error');
 
-        if (newPass.length < 6) {
-          document.getElementById('newPasswordError').textContent = 'Password minimal 6 karakter';
-          document.getElementById('newPasswordError').style.display = 'block';
-          valid = false;
-        } else {
-          document.getElementById('newPasswordError').style.display = 'none';
-        }
-
-        if (newPass !== confirmPass) {
-          document.getElementById('confirmPasswordError').textContent = 'Password tidak cocok';
-          document.getElementById('confirmPasswordError').style.display = 'block';
-          valid = false;
-        } else {
-          document.getElementById('confirmPasswordError').style.display = 'none';
-        }
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+        previewEl.innerHTML = `<span>${initial}</span><div class="loading">📤</div>`;
+        user.foto_profile = null;
+        localStorage.setItem('user', JSON.stringify(user));
       }
-
-      if (!valid) return false;
-
-      // Update data
-      const updatedUser = {
-        ...user,
-        nama_lengkap: fullName,
-        no_hp: phone,
-        alamat: address,
-        notifications: {
-          email: document.getElementById('emailNotify').checked,
-          sms: document.getElementById('smsNotify').checked
-        },
-        theme: document.getElementById('darkMode').checked ? 'dark' : 'light'
-      };
-
-      // Simpan ke localStorage
-      localStorage.setItem('user', JSON.stringify(updatedUser));
-
-      // Simulasi API success (bisa diganti dengan fetch ke backend)
-      setTimeout(() => {
-        showToast('Pengaturan berhasil disimpan!');
-      }, 300);
-
-      return true;
     }
 
-    // ✅ Init
     document.addEventListener('DOMContentLoaded', () => {
-      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      const userStr = localStorage.getItem('user');
       const token = localStorage.getItem('token');
-      const isLoggedIn = !!(user && token);
+      const isLoggedIn = !!(userStr && token);
 
       if (!isLoggedIn) {
-        showToast('Silakan login terlebih dahulu', 'error');
+        showToast('🔐 Silakan login dulu', 'error');
         setTimeout(() => window.location.href = 'login.html', 1500);
         return;
       }
 
-      // Sidebar
-      const sidebar = document.getElementById('sidebar');
-      const mainLayout = document.getElementById('mainLayout');
-      sidebar.classList.add('show');
-      mainLayout.classList.add('with-sidebar');
+      const user = JSON.parse(userStr);
+      const userId = user.id;
 
-      // Nav
-      document.getElementById('navRight').innerHTML = `
-        <span style="color:#64748b">Halo, <strong>${user.nama_lengkap || user.username}</strong></span>
-      `;
+      document.getElementById('hamburgerBtn')?.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('show');
+      });
 
-      // Logout
-      document.getElementById('sidebar-logout-btn').onclick = () => {
+      document.getElementById('sidebar-logout-btn')?.addEventListener('click', () => {
         localStorage.removeItem('user');
         localStorage.removeItem('token');
-        location.reload();
-      };
+        showToast('👋 Sampai jumpa!', 'success');
+        setTimeout(() => location.reload(), 800);
+      });
 
-      // Load data
       loadUserData();
 
-      // Events
-      document.getElementById('newPassword').addEventListener('input', updatePasswordStrength);
-      document.getElementById('avatarInput').addEventListener('change', e => {
+      document.getElementById('profileAvatarInput')?.addEventListener('change', e => {
         const file = e.target.files[0];
-        if (file && file.type.startsWith('image/')) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            document.getElementById('avatarPreview').innerHTML = `<img src="${reader.result}" alt="Foto Profil">`;
-            // Simpan ke localStorage (base64 sementara)
-            const user = JSON.parse(localStorage.getItem('user') || '{}');
-            user.foto_profile = reader.result;
-            localStorage.setItem('user', JSON.stringify(user));
-          };
-          reader.readAsDataURL(file);
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('❌ Hanya file gambar yang diizinkan.', 'error');
+          return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          showToast('❌ Maksimal ukuran file 2 MB.', 'error');
+          return;
+        }
+        uploadAvatar(file, userId);
+      });
+
+      document.getElementById('settingsForm')?.addEventListener('submit', async e => {
+        e.preventDefault();
+        const saveBtn = document.getElementById('saveBtn');
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Menyimpan...';
+        }
+
+        try {
+          const token = localStorage.getItem('token');
+          if (!token) throw new Error('Token tidak ditemukan.');
+
+          const response = await fetch('http://localhost:3000/api/auth/profile', {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              nama_lengkap: document.getElementById('fullName').value.trim(),
+              no_hp: document.getElementById('phone').value.trim(),
+              alamat: document.getElementById('address').value.trim()
+            })
+          });
+
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Gagal menyimpan profil');
+
+          const user = JSON.parse(localStorage.getItem('user') || '{}');
+          user.nama_lengkap = result.user.nama_lengkap;
+          user.no_hp = result.user.no_hp;
+          user.alamat = result.user.alamat;
+          localStorage.setItem('user', JSON.stringify(user));
+
+          const sidebarUserEl = document.getElementById('sidebar-user-name');
+          if (sidebarUserEl) sidebarUserEl.textContent = user.nama_lengkap;
+
+          showToast('✅ Pengaturan berhasil disimpan!', 'success');
+        } catch (err) {
+          console.error('Save error:', err);
+          showToast(`❌ ${err.message || 'Gagal menyimpan pengaturan'}`, 'error');
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Simpan Perubahan';
+          }
         }
       });
 
-      document.getElementById('settingsForm').addEventListener('submit', e => {
-        e.preventDefault();
-        saveUserData();
+      document.getElementById('resetBtn')?.addEventListener('click', () => {
+        loadUserData();
+        showToast('🔄 Data dikembalikan.', 'success');
       });
 
-      document.getElementById('resetBtn').addEventListener('click', () => {
-        loadUserData();
-        showToast('Perubahan dibatalkan', 'success');
+      document.getElementById('contactAdminBtn')?.addEventListener('click', () => {
+        location.href = 'mailto:admin@dyraadoc.id?subject=[Dyraadoc]%20Permintaan%20Bantuan';
       });
     });
   </script>

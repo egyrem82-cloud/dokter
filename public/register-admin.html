@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar Admin - Dyraadoc</title>
+  
+  <!-- ✅ Favicon & Font (tanpa spasi!) -->
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0c4a6e 0%, #1e40af 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .register-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .header p {
+      margin-top: 0.5rem;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      display: block;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+
+    .form-section {
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e293b;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+    .password-toggle .material-symbols-outlined {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .strength-meter {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .strength-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #ef4444;
+      border-radius: 3px;
+      transition: width 0.3s, background 0.3s;
+    }
+    .strength-weak { background: #ef4444; }
+    .strength-medium { background: #f59e0b; }
+    .strength-strong { background: #10b981; }
+
+    .btn {
+      width: 100%;
+      padding: 0.875rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+    }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .success-message {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .footer-links {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+    .footer-links a {
+      color: #0d9488;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Animasi */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .register-container {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @media (max-width: 480px) {
+      .register-container { margin: 0.5rem; }
+      .form-section { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="logo">
+      <h1>Daftar Admin</h1>
+      <p>Khusus untuk tim administrator Klinik Asy-Syifa Husada</p>
+    </div>
+
+    <div class="form-section">
+      <form id="adminRegisterForm">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input type="text" id="nama" class="form-control" placeholder="Contoh: Alisa Kujou" required>
+          <div class="error-message" id="namaError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" id="email" class="form-control" placeholder="admin@dyraadoc.id" required>
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <div class="password-toggle">
+            <input type="password" id="password" class="form-control" placeholder="Minimal 8 karakter" required autocomplete="new-password">
+            <span class="material-symbols-outlined" id="togglePassword">visibility_off</span>
+          </div>
+          <div class="strength-meter">
+            <div class="strength-meter-fill" id="strengthFill"></div>
+          </div>
+          <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Konfirmasi Password *</label>
+          <div class="password-toggle">
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Ulangi password" required autocomplete="new-password">
+            <span class="material-symbols-outlined" id="toggleConfirmPassword">visibility_off</span>
+          </div>
+          <div class="error-message" id="confirmError"></div>
+        </div>
+
+        <!-- 🔧 Admin Secret Key (harus diaktifkan untuk register admin) -->
+        <div class="form-group" id="secretKeySection" style="display: block;">
+          <label class="form-label">Admin Secret Key *</label>
+          <input type="password" id="adminSecretKey" class="form-control" 
+                 placeholder="Masukkan admin secret key" required autocomplete="off">
+          <div class="error-message" id="secretKeyError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="registerBtn">
+          <span class="material-symbols-outlined">admin_panel_settings</span>
+          Buat Akun Admin
+        </button>
+
+        <div class="success-message" id="successMessage">
+          ✅ Akun admin berhasil dibuat!<br>
+          Silakan login dengan email dan password yang telah didaftarkan.
+        </div>
+
+        <div class="footer-links">
+          <a href="login.html">← Kembali ke Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 🔧 Toggle admin secret key section (aktifkan kalau pakai di backend)
+    function toggleSecretKeySection() {
+      const secretKeySection = document.getElementById('secretKeySection');
+      const secretKeyInput = document.getElementById('adminSecretKey');
+      
+      // Aktifkan admin secret key (karena backend di-config untuk pakai ini)
+      const isAdminSecretEnabled = true; // ✅ Selalu aktif
+      
+      if (isAdminSecretEnabled) {
+        secretKeySection.style.display = 'block';
+        secretKeyInput.required = true;
+      } else {
+        secretKeySection.style.display = 'none';
+        secretKeyInput.required = false;
+      }
+    }
+
+    // Validasi password strength
+    function checkPasswordStrength(password) {
+      let strength = 0;
+      
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+      
+      const fill = document.getElementById('strengthFill');
+      const width = Math.min(100, strength * 25);
+      
+      fill.style.width = width + '%';
+      
+      if (strength < 3) {
+        fill.className = 'strength-meter-fill strength-weak';
+        return { valid: false, message: 'Password terlalu lemah' };
+      } else if (strength === 3) {
+        fill.className = 'strength-meter-fill strength-medium';
+        return { valid: true, message: '' };
+      } else {
+        fill.className = 'strength-meter-fill strength-strong';
+        return { valid: true, message: '' };
+      }
+    }
+
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const input = document.getElementById('password');
+      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+      input.setAttribute('type', type);
+      this.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+    });
+
+    document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+      const input = document.getElementById('confirmPassword');
+      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+      input.setAttribute('type', type);
+      this.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+    });
+
+    // Validasi form
+    function validateForm() {
+      let isValid = true;
+      
+      // Reset errors
+      document.querySelectorAll('.error-message').forEach(el => {
+        el.style.display = 'none';
+      });
+      
+      // Nama
+      const nama = document.getElementById('nama').value.trim();
+      if (!nama) {
+        showError('namaError', 'Nama lengkap wajib diisi');
+        isValid = false;
+      } else if (nama.length < 3) {
+        showError('namaError', 'Nama minimal 3 karakter');
+        isValid = false;
+      }
+
+      // Email
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        showError('emailError', 'Email wajib diisi');
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        showError('emailError', 'Format email tidak valid');
+        isValid = false;
+      }
+
+      // Password
+      const password = document.getElementById('password').value;
+      if (!password) {
+        showError('passwordError', 'Password wajib diisi');
+        isValid = false;
+      } else {
+        const strength = checkPasswordStrength(password);
+        if (!strength.valid) {
+          showError('passwordError', strength.message);
+          isValid = false;
+        }
+      }
+
+      // Konfirmasi password
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      if (!confirmPassword) {
+        showError('confirmError', 'Konfirmasi password wajib diisi');
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        showError('confirmError', 'Password tidak sama');
+        isValid = false;
+      }
+
+      // Admin secret key (harus diisi karena diaktifkan)
+      const secretKey = document.getElementById('adminSecretKey').value;
+      if (!secretKey) {
+        showError('secretKeyError', 'Admin secret key wajib diisi');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    function showError(id, message) {
+      const el = document.getElementById(id);
+      el.textContent = message;
+      el.style.display = 'block';
+    }
+
+    // Submit form
+    document.getElementById('adminRegisterForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      if (!validateForm()) return;
+      
+      const btn = document.getElementById('registerBtn');
+      const successMsg = document.getElementById('successMessage');
+      
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined">progress_activity</span> Membuat...';
+      
+      try {
+        // ✅ Kirim ke backend dengan absolute URL
+        const backendUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+          ? `http://127.0.0.1:3000/api/register/admin`  // Use 127.0.0.1 instead of localhost for better compatibility
+          : `/api/register/admin`;
+        
+        console.log('[REGISTER] Sending to:', backendUrl);
+        
+        const requestBody = {
+          nama_lengkap: document.getElementById('nama').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value,
+          admin_secret_key: document.getElementById('adminSecretKey').value // ✅ Tambahin ini
+        };
+        
+        const response = await fetch(backendUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        const data = await response.json().catch(err => {
+          console.error('[REGISTER] JSON parse error:', err);
+          console.error('[REGISTER] Response text:', response.statusText);
+          throw new Error('Server response tidak valid');
+        });
+        
+        if (data.success) {
+          successMsg.style.display = 'block';
+          btn.style.display = 'none';
+          document.getElementById('adminRegisterForm').style.display = 'none';
+          
+          // Auto-redirect ke login setelah 3 detik
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 3000);
+        } else {
+          // Tampilkan error spesifik per field
+          if (data.field === 'nama_lengkap') {
+            showError('namaError', data.message);
+          } else if (data.field === 'email') {
+            showError('emailError', data.message);
+          } else if (data.field === 'password') {
+            showError('passwordError', data.message);
+          } else if (data.field === 'admin_secret_key') {
+            showError('secretKeyError', data.message);
+          } else {
+            alert('❌ Gagal membuat akun: ' + data.message);
+          }
+          btn.disabled = false;
+          btn.innerHTML = '<span class="material-symbols-outlined">admin_panel_settings</span> Buat Akun Admin';
+        }
+      } catch (err) {
+        console.error('[REGISTER] Error:', err);
+        showError('namaError', '❌ Gagal terhubung ke backend. Pastikan:\n1. Backend berjalan di http://localhost:3000\n2. CORS sudah ter-konfigurasi dengan benar');
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined">admin_panel_settings</span> Buat Akun Admin';
+      }
+    });
+
+    // Auto-check password strength
+    document.getElementById('password').addEventListener('input', function() {
+      checkPasswordStrength(this.value);
+    });
+
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', function() {
+      toggleSecretKeySection();
+    });
+  </script>
+</body>
+</html>

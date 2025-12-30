@@ -566,7 +566,7 @@
       </a>
       <a href="pilih-dokter.html" class="nav-item active">
         <span class="material-symbols-outlined">health_and_safety</span>
-        Pilih Dokter
+        Konsultasi
       </a>
       <a href="jadwal-dokter.html" class="nav-item">
         <span class="material-symbols-outlined">schedule</span>
@@ -576,10 +576,14 @@
         <span class="material-symbols-outlined">history</span>
         Riwayat
       </a>
+      <a href="antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">queue</span>
+        Antrean
+      </a>
     </nav>
     <div class="sidebar-footer">
       <div class="user-profile">
-        <div class="user-avatar">
+        <div class="user-avatar" id="sidebar-user-avatar">
           <span class="material-symbols-outlined">person</span>
         </div>
         <div class="user-info">
@@ -587,11 +591,17 @@
           <div class="user-role">Pasien</div>
         </div>
       </div>
-      <a href="settings.html" class="btn-setting">
+
+      <button id="helpBtn" class="btn-help" style="display:flex;align-items:center;gap:0.5rem;width:100%;padding:0.75rem 1.5rem;background:#dbeafe;color:#1d4ed8;border:none;border-radius:8px;font-weight:600;text-align:left;cursor:pointer;margin-top:0.5rem;">
+        <span class="material-symbols-outlined" style="font-size:1.2rem">help</span>
+        Butuh Bantuan?
+      </button>
+
+      <a href="settings.html" class="nav-item" style="padding:0.5rem 1.5rem;margin-top:0.5rem;">
         <span class="material-symbols-outlined">settings</span>
         Pengaturan
       </a>
-      <button id="sidebar-logout-btn" class="btn-logout">
+      <button id="sidebar-logout-btn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;">
         <span class="material-symbols-outlined">logout</span>
         Keluar
       </button>
@@ -611,8 +621,6 @@
         <img src="assets/img/logo.jpg" alt="Logo" class="logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover;">
         <span>Dyraadoc</span>
       </div>
-      <a href="dashboard.html" class="btn-outline">
-        <span class="material-symbols-outlined">arrow_back</span> Kembali
       </a>
     </nav>
 
@@ -664,7 +672,30 @@
     });
 
     function setupSidebar(user) {
-      safeSetText('sidebar-user-name', user.nama_lengkap || user.username);
+      // ✅ Update avatar dengan foto dari localStorage
+      const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+      const avatarEl = document.getElementById('sidebar-user-avatar');
+      if (user.foto_profile && avatarEl) {
+        // ✅ Cek dan fix path foto
+        let imgUrl = user.foto_profile;
+        if (imgUrl.startsWith('http')) {
+          // noop - URL lengkap
+        } else if (imgUrl.startsWith('/uploads/')) {
+          // Path lengkap: /uploads/filename.jpg
+          imgUrl = `http://localhost:3000${imgUrl}`;
+        } else {
+          // Path relatif: uploads/filename.jpg atau filename.jpg
+          if (imgUrl.startsWith('uploads/')) {
+            imgUrl = `http://localhost:3000/${imgUrl}`;
+          } else {
+            imgUrl = `http://localhost:3000/uploads/${imgUrl}`;
+          }
+        }
+
+        avatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+      } else if (avatarEl) {
+        avatarEl.innerHTML = `<span>${initial}</span>`;
+      }
 
       const logoutBtn = document.getElementById('sidebar-logout-btn');
       if (logoutBtn) {
@@ -699,7 +730,8 @@
     }
 
     function renderUserInfo(user) {
-      safeSetText('sidebar-user-name', user.nama_lengkap || user.username);
+      const userNameEl = document.getElementById('sidebar-user-name');
+      if (userNameEl) userNameEl.textContent = user.nama_lengkap || user.username;
     }
 
     function setupFilters() {

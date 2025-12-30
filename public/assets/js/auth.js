@@ -1,4 +1,4 @@
-// auth.js
+// auth.js - v2.1
 document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
@@ -28,16 +28,23 @@ async function handleLogin(e) {
       password
     });
 
+    console.log('✅ Login response:', response);
+    console.log('🔐 Token length:', response.token?.length);
+    console.log('👤 User:', response.user);
+
     // Simpan ke localStorage
     localStorage.setItem('user', JSON.stringify(response.user));
     localStorage.setItem('token', response.token);
+
+    console.log('💾 Stored in localStorage - Token:', localStorage.getItem('token')?.substring(0, 20));
+    console.log('💾 Stored in localStorage - User:', localStorage.getItem('user'));
 
     showToast('✅ Login berhasil!', 'success');
 
     // Redirect ke dashboard
     setTimeout(() => {
       window.location.href = 'dashboard.html';
-    }, 800);
+    }, 1500);
 
   } catch (err) {
     console.error('Login error:', err);
@@ -50,14 +57,34 @@ async function handleLogin(e) {
   }
 }
 
-// Helper: toast notifikasi
+// Helper: toast notifikasi dengan gaya yang lebih baik
 function showToast(message, type = 'info') {
-  const toast = document.getElementById('toast');
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.id = 'toast';
+  toast.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    background: ${type === 'error' ? '#fee2e2' : type === 'success' ? '#dcfce7' : '#dbeafe'};
+    color: ${type === 'error' ? '#b91c1c' : type === 'success' ? '#166534' : '#1d4ed8'};
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 9999;
+    font-weight: 500;
+    animation: slideInDown 0.3s ease;
+  `;
   toast.textContent = message;
-  toast.className = `toast ${type} show`;
+  document.body.appendChild(toast);
+
   setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3000);
+    if (toast.parentElement) {
+      toast.remove();
+    }
+  }, 3500);
 }
 
 // Helper: loading state
@@ -71,16 +98,19 @@ function showLoading(isLoading) {
 
 // Cek auth & redirect otomatis
 function checkAuthAndRedirect() {
-  const pagesThatRequireAuth = ['dashboard.html', 'chat-dokter.html'];
-  const currentPage = window.location.pathname.split('/').pop();
+  const pagesThatRequireAuth = ['dashboard.html', 'chat-dokter.html', 'antrean.html', 'riwayat-antrean.html'];
+  const currentPage = window.location.pathname.split('/').pop() || '';
 
   if (pagesThatRequireAuth.includes(currentPage)) {
-    const user = JSON.parse(localStorage.getItem('user'));
-    if (!user) {
-      showToast('🔐 Silakan login dulu', 'error');
-      setTimeout(() => {
-        window.location.href = 'login.html';
-      }, 1500);
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    
+    // Jika tidak ada token atau user, redirect ke login
+    if (!token || !user.id) {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+      return;
     }
   }
 }

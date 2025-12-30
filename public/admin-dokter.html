@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar Dokter - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .sidebar-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .sidebar-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+    }
+    .nav-item {
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .nav-item.active {
+      border-left: 4px solid var(--primary);
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 2rem;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    /* DOCTOR LIST */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .doctor-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.15);
+    }
+    .doctor-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+    .doctor-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+    .doctor-spec {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .doctor-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-inactive {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(13, 148, 136, 0.2);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 1.5rem 2rem;
+    }
+    .modal-header h2 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .modal-body {
+      padding: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e293b;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+    .error-message {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .success-message {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+    }
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(13, 148, 136, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .sidebar { width: 70px; }
+      .sidebar .sidebar-brand, .sidebar .sidebar-header span:last-child { display: none; }
+      .sidebar .nav-item span { display: none; }
+      .sidebar .nav-item { justify-content: center; }
+      .main-content { margin-left: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="admin-dokter.html" class="nav-item active">
+        <span class="material-symbols-outlined">medical_services</span>
+        <span>Dokter</span>
+      </a>
+      <a href="admin-pasien.html" class="nav-item">
+        <span class="material-symbols-outlined">people</span>
+        <span>Pasien</span>
+      </a>
+      <a href="admin-antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">queue</span>
+        <span>Antrean</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Daftar Dokter</h1>
+      <button class="btn btn-primary" onclick="openRegisterModal()">
+        <span class="material-symbols-outlined">person_add</span>
+        Tambah Dokter
+      </button>
+    </div>
+
+    <!-- Dokter List -->
+    <div class="doctors-grid" id="doctorsContainer">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Memuat daftar dokter...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: Daftar Dokter -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Daftar Dokter Baru</h2>
+      </div>
+      <div class="modal-body">
+        <form id="dokterRegisterForm">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap *</label>
+            <input type="text" id="nama" class="form-control" placeholder="dr. Haryo Hadiatho" required>
+            <div class="error-message" id="namaError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" id="email" class="form-control" placeholder="dokter@klinik.com" required>
+            <div class="error-message" id="emailError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Spesialisasi *</label>
+            <select id="spesialisasi" class="form-control" required>
+              <option value="">Pilih spesialisasi</option>
+              <option value="Umum">Dokter Umum</option>
+              <option value="Anak">Spesialis Anak</option>
+              <option value="Gigi">Dokter Gigi</option>
+              <option value="Kandungan">Spesialis Kandungan</option>
+              <option value="Jantung">Spesialis Jantung</option>
+              <option value="Saraf">Spesialis Saraf</option>
+              <option value="THT">Spesialis THT</option>
+              <option value="Mata">Spesialis Mata</option>
+              <option value="Kulit">Spesialis Kulit</option>
+              <option value="Psikiatri">Psikiatri</option>
+            </select>
+            <div class="error-message" id="spesialisasiError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor SIP</label>
+            <input type="text" id="sip" class="form-control" placeholder="Nomor Surat Izin Praktik">
+            <div class="error-message" id="sipError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="password" class="form-control" placeholder="Minimal 6 karakter" required>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Konfirmasi Password *</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Ulangi password" required>
+            <div class="error-message" id="confirmError"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="registerBtn">
+            <span class="material-symbols-outlined">person_add</span>
+            Buat Akun Dokter
+          </button>
+          <div class="success-message" id="successMessage">
+            ✅ Akun dokter berhasil dibuat!
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utility
+    const showLoading = (el) => {
+      el.innerHTML = `<div class="loading"><div class="spinner"></div><p>Memuat...</p></div>`;
+    };
+    const showError = (id, msg) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+    };
+    const hideErrors = () => {
+      document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+    };
+    const showToast = (msg, type = 'success') => {
+      const toast = document.createElement('div');
+      toast.innerHTML = `<div style="
+        position: fixed; top: 20px; right: 20px; z-index: 9999;
+        padding: 1rem 1.5rem; border-radius: 10px; color: white; font-weight: 500;
+        background: ${type === 'success' ? '#10b981' : '#ef4444'};
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: fadeIn 0.3s;
+      ">${msg}</div>`;
+      document.body.appendChild(toast.firstChild);
+      setTimeout(() => toast.firstChild?.remove(), 3000);
+    };
+
+    // Modal
+    function openRegisterModal() {
+      document.getElementById('registerModal').style.display = 'flex';
+      document.getElementById('dokterRegisterForm').reset();
+      document.getElementById('successMessage').style.display = 'none';
+      hideErrors();
+    }
+    function closeRegisterModal() {
+      document.getElementById('registerModal').style.display = 'none';
+    }
+    window.onclick = (e) => {
+      if (e.target.id === 'registerModal') closeRegisterModal();
+    };
+
+    // Auth check
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (!token || user.role !== 'admin') {
+      alert('⛔ Akses ditolak. Login sebagai admin dulu.');
+      window.location.href = 'login.html';
+    }
+
+    // Load dokter
+    async function loadDoctors() {
+      const container = document.getElementById('doctorsContainer');
+      showLoading(container);
+      
+      try {
+        const res = await fetch('http://localhost:3000/api/doctors', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        
+        const doctors = await res.json();
+        if (!Array.isArray(doctors) || doctors.length === 0) {
+          container.innerHTML = `<p style="text-align:center;color:#64748b;padding:2rem;">Belum ada dokter terdaftar.</p>`;
+          return;
+        }
+
+        container.innerHTML = doctors.map(d => `
+          <div class="doctor-card">
+            <div class="doctor-avatar">${(d.nama_lengkap || 'D')[0].toUpperCase()}</div>
+            <h3 class="doctor-name">${d.nama_lengkap || '–'}</h3>
+            <p class="doctor-spec">${d.spesialisasi || '–'}</p>
+            <div class="doctor-meta">
+              <span>${d.sip ? `SIP: ${d.sip}` : 'SIP tidak ada'}</span>
+              <span class="status-badge status-${d.is_active ? 'active' : 'inactive'}">
+                ${d.is_active ? 'Aktif' : 'Nonaktif'}
+              </span>
+            </div>
+            <p class="doctor-meta" style="margin-top:0.5rem;">
+              <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-3px;">mail</span>
+              ${d.email || '–'}
+            </p>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Gagal muat dokter:', err);
+        container.innerHTML = `<p style="text-align:center;color:#ef4444;padding:2rem;">❌ Gagal memuat daftar dokter.<br>${err.message}</p>`;
+      }
+    }
+
+    // Submit form
+    document.getElementById('dokterRegisterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideErrors();
+      
+      const btn = document.getElementById('registerBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined">sync</span> Sedang membuat...';
+
+      try {
+        const formData = {
+          nama_lengkap: document.getElementById('nama').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          spesialisasi: document.getElementById('spesialisasi').value,
+          sip: document.getElementById('sip').value.trim(),
+          password: document.getElementById('password').value
+        };
+
+        // Validasi sederhana
+        if (formData.password.length < 6) {
+          showError('passwordError', 'Password minimal 6 karakter');
+          btn.disabled = false;
+          btn.innerHTML = '<span class="material-symbols-outlined">person_add</span> Buat Akun Dokter';
+          return;
+        }
+        if (formData.password !== document.getElementById('confirmPassword').value) {
+          showError('confirmError', 'Password tidak cocok');
+          btn.disabled = false;
+          btn.innerHTML = '<span class="material-symbols-outlined">person_add</span> Buat Akun Dokter';
+          return;
+        }
+
+        const res = await fetch('http://localhost:3000/api/auth/register/dokter', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await res.json();
+        if (res.status === 409 && data.field) {
+          showError(`${data.field}Error`, `📧 ${data.error}`);
+          btn.disabled = false;
+          btn.innerHTML = '<span class="material-symbols-outlined">person_add</span> Buat Akun Dokter';
+        } else if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        } else {
+          document.getElementById('successMessage').style.display = 'block';
+          showToast('✅ Dokter berhasil ditambahkan!', 'success');
+          
+          setTimeout(() => {
+            closeRegisterModal();
+            loadDoctors(); // Refresh list
+          }, 1000);
+        }
+
+      } catch (err) {
+        console.error('[Register Error]:', err);
+        showToast(`❌ Gagal: ${err.message}`, 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined">person_add</span> Buat Akun Dokter';
+      }
+    });
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDoctors();
+    });
+  </script>
+</body>
+</html>

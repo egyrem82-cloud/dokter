@@ -14,4 +14,17 @@ const chatLimiter = rateLimit({
   skip: (req) => !!req.user, // jika req.user ada (sudah auth), lewati limit
 });
 
-module.exports = { chatLimiter };
+// ✅ Lighter limiter untuk read-only endpoints (history, fetch, dll)
+// 60 requests/hour = 1 per menit (lebih permissive untuk reading data)
+const readLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 jam
+  max: 60, // 60 requests/hour
+  message: {
+    error: '⚠️ Terlalu banyak permintaan data. Silakan coba lagi dalam beberapa menit.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => !!req.user, // Authenticated users bypass
+});
+
+module.exports = { chatLimiter, readLimiter };

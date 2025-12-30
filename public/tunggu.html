@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tunggu Panggilan - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <!-- ✅ FIXED: hapus spasi di font URL -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <style>
+    :root {
+      --primary: #0d9488; --primary-light: #ecfdf5; --bg-gray: #f8fafc;
+      --border: #e2e8f0; --radius: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--bg-gray); display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease;
+    }
+    @media (max-width: 991px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.show { transform: translateX(0); }
+    }
+
+    .sidebar-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .sidebar-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0c4a6e;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+    }
+    .nav-item {
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #64748b;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .nav-item.active {
+      border-left: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .user-name { font-size: 0.875rem; font-weight: 500; color: #0c4a6e; }
+    .user-role { font-size: 0.75rem; color: #64748b; }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+      border-radius: var(--radius);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: center;
+    }
+    .btn-logout:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* MAIN LAYOUT */
+    .main-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-left: 280px;
+    }
+    @media (max-width: 991px) {
+      .main-layout { margin-left: 0; }
+    }
+
+    .navbar {
+      background: white;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #0c4a6e;
+      cursor: pointer;
+    }
+    @media (max-width: 991px) {
+      .hamburger { display: block; }
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 2rem;
+    }
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin: 0;
+    }
+
+    .tiket-container {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .tiket-antrean {
+      background: white;
+      border: 3px dashed var(--primary);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .tiket-no {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+    .tiket-info {
+      text-align: left;
+      margin-top: 1.5rem;
+    }
+    .tiket-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .tiket-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-realtime {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .status-grid { grid-template-columns: 1fr; }
+    }
+    .status-item {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .status-sedang { background: #dcfce7; border: 2px solid #22c55e; }
+    .status-anda { background: #dbeafe; border: 2px solid #3b82f6; }
+    .status-no {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      margin: 0.25rem;
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body * { visibility: hidden; }
+      .tiket-antrean, .tiket-antrean * {
+        visibility: visible;
+      }
+      .tiket-antrean {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="pilih-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">health_and_safety</span> Konsultasi
+      </a>
+      <a href="jadwal-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">schedule</span> Jadwal
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <span class="material-symbols-outlined">history</span> Riwayat
+      </a>
+      <a href="antrean.html" class="nav-item active">
+        <span class="material-symbols-outlined">queue</span> Antrean
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-role">Pasien</div>
+        </div>
+      </div>
+
+      <button id="helpBtn" class="btn-help" style="display:flex;align-items:center;gap:0.5rem;width:100%;padding:0.75rem 1.5rem;background:#dbeafe;color:#1d4ed8;border:none;border-radius:8px;font-weight:600;text-align:left;cursor:pointer;margin-top:0.5rem;">
+        <span class="material-symbols-outlined" style="font-size:1.2rem">help</span>
+        Butuh Bantuan?
+      </button>
+
+      <a href="settings.html" class="nav-item" style="padding:0.5rem 1.5rem;margin-top:0.5rem;">
+        <span class="material-symbols-outlined">settings</span>
+        Pengaturan
+      </a>
+      <button id="sidebar-logout-btn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;">
+        <span class="material-symbols-outlined">logout</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <button class="hamburger" id="hamburgerBtn">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
+        <span>Dyraadoc</span>
+      </div>
+      <div class="nav-links">
+        <!-- Dinamis isi user -->
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <div class="header-icon">
+          <span class="material-symbols-outlined">timer</span>
+        </div>
+        <h1 class="page-title">Tunggu Panggilan</h1>
+        <p>Silakan menunggu di ruang tunggu. Anda akan dipanggil sesuai nomor antrean.</p>
+      </div>
+
+      <div class="tiket-container">
+        <div class="tiket-antrean" id="tiketAntrean">
+          <div style="margin-bottom:1.5rem;">
+            <img src="assets/img/logo.jpg" alt="Logo" style="width:60px;height:60px;border-radius:8px;object-fit:cover;margin:0 auto 0.5rem;display:block;">
+            <h3 style="font-size:1.5rem;font-weight:700;margin:0 0 0.25rem;">Klinik Asy-Syifa Husada</h3>
+            <p style="color:#64748b;margin:0;">Jl. Raya Takeran, Magetan</p>
+          </div>
+
+          <div style="background:#ecfdf5;border-radius:8px;padding:1.5rem;margin:1.5rem 0;">
+            <div class="tiket-no" id="tiketNo">U-047</div>
+            <p style="margin:0;color:#0c4a6e;font-weight:600;">Mohon tunggu panggilan</p>
+          </div>
+
+          <div class="tiket-info">
+            <div class="tiket-row">
+              <span style="font-weight:500;color:#475569;">Nama</span>
+              <span id="tiketNama">Alisa Kujou</span>
+            </div>
+            <div class="tiket-row">
+              <span style="font-weight:500;color:#475569;">Jenis</span>
+              <span id="tiketJenis">Rawat Jalan Umum</span>
+            </div>
+            <div class="tiket-row">
+              <span style="font-weight:500;color:#475569;">Keluhan</span>
+              <span id="tiketKeluhan">Batuk 3 hari, demam</span>
+            </div>
+            <div class="tiket-row">
+              <span style="font-weight:500;color:#475569;">Tanggal</span>
+              <span id="tiketTanggal">21 Des 2025</span>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;font-size:0.875rem;color:#64748b;">
+            <p>📞 +62 351 123456 | 🌐 dyraadoc.id</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-realtime">
+        <h3 style="font-size:1.25rem;font-weight:700;margin:0 0 1rem;display:flex;align-items:center;gap:0.5rem;">
+          <span class="material-symbols-outlined">live_tv</span>
+          Status Antrean Hari Ini
+        </h3>
+        <div class="status-grid" id="statusGrid">
+          <div class="status-item status-sedang">
+            <div style="font-size:0.9rem;font-weight:500;">Sedang Dilayani</div>
+            <div class="status-no">U-045</div>
+            <div>dr. Haryo</div>
+          </div>
+          <div class="status-item status-anda">
+            <div style="font-size:0.9rem;font-weight:500;">Anda</div>
+            <div class="status-no" id="statusAndaNo">U-047</div>
+            <div id="statusAndaNama">Alisa Kujou</div>
+          </div>
+          <div class="status-item status-menantu">
+            <div style="font-size:0.9rem;font-weight:500;">Berikutnya</div>
+            <div class="status-no">U-046</div>
+            <div>Anisa</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <button id="btnCetak" class="btn btn-outline no-print">
+          <span class="material-symbols-outlined">print</span> Cetak Tiket
+        </button>
+        <button id="btnRiwayat" class="btn btn-outline no-print">
+          <span class="material-symbols-outlined">history</span> Riwayat Antrean
+        </button>
+        <button id="btnDashboard" class="btn btn-outline no-print">
+          <span class="material-symbols-outlined">arrow_back</span> Kembali ke Dashboard
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar toggle
+    document.getElementById('hamburgerBtn')?.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('show');
+    });
+
+    // Logout
+    document.getElementById('sidebar-logout-btn')?.addEventListener('click', () => {
+      if (confirm('Yakin ingin keluar?')) {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+      }
+    });
+
+    // Init user
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.nama_lengkap || user.username) {
+      document.getElementById('sidebar-user-name').textContent = user.nama_lengkap || user.username;
+      
+      // ✅ Update avatar dengan foto dari localStorage
+      const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+      const avatarEl = document.querySelector('.user-avatar');
+      if (user.foto_profile && avatarEl) {
+        const imgUrl = user.foto_profile.startsWith('http')
+          ? user.foto_profile
+          : `http://localhost:3000${user.foto_profile}`;
+        avatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+      } else if (avatarEl) {
+        avatarEl.innerHTML = `<span>${initial}</span>`;
+      }
+    }
+
+    // Ambil data dari localStorage
+    const antrean = JSON.parse(localStorage.getItem('antrean_saat_ini') || '{}');
+    
+    if (!antrean.id) {
+      alert('❌ Belum ada antrean aktif. Silakan daftar dulu.');
+      window.location.href = 'antrean.html';
+    }
+
+    // Generate nomor realistis: hitung berdasarkan riwayat hari ini
+    const riwayat = JSON.parse(localStorage.getItem('riwayat_antrean') || '[]');
+    const hariIni = riwayat.filter(q => {
+      const d1 = new Date(q.created_at);
+      const d2 = new Date();
+      return d1.getDate() === d2.getDate() && d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
+    });
+    
+    const prefixMap = { umum: 'U', gigi: 'G', imunisasi: 'I' };
+    const prefix = prefixMap[antrean.jenis] || 'U';
+    const noUrut = hariIni.filter(q => q.jenis === antrean.jenis).length + 1;
+    const no = `${prefix}-${String(noUrut).padStart(3, '0')}`;
+
+    // Render tiket
+    document.getElementById('tiketNo').textContent = no;
+    document.getElementById('tiketNama').textContent = antrean.nama;
+    document.getElementById('tiketJenis').textContent = 
+      antrean.jenis === 'umum' ? 'Rawat Jalan Umum' :
+      antrean.jenis === 'gigi' ? 'Gigi & Mulut' : 'Imunisasi';
+    document.getElementById('tiketKeluhan').textContent = antrean.keluhan;
+    document.getElementById('tiketTanggal').textContent = new Date().toLocaleDateString('id-ID');
+
+    // Update status
+    document.getElementById('statusAndaNo').textContent = no;
+    document.getElementById('statusAndaNama').textContent = antrean.nama;
+
+    // Simpan ke riwayat
+    antrean.no = no;
+    riwayat.push(antrean);
+    localStorage.setItem('riwayat_antrean', JSON.stringify(riwayat));
+
+    // Button actions
+    document.getElementById('btnCetak').onclick = () => window.print();
+    document.getElementById('btnRiwayat').onclick = () => window.location.href = 'riwayat-antrean.html';
+    document.getElementById('btnDashboard').onclick = () => window.location.href = 'dashboard.html';
+  </script>
+</body>
+</html>

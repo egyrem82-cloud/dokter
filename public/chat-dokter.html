@@ -40,15 +40,7 @@
   </script>
 
   <style>
-    /* ========================================
-       🌿 CHAT.CSS — Google UI Style (Embedded)
-       ======================================== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    /* ... CSS SAMA SEPTEI SEBELUMNYA ... */
     :root {
       --primary: #0d9488;
       --primary-dark: #0f766e;
@@ -63,6 +55,8 @@
       --radius: 16px;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
@@ -74,7 +68,7 @@
       flex-direction: column;
     }
 
-    /* Navbar */
+    /* NAVBAR */
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -148,7 +142,7 @@
       font-weight: 600;
     }
 
-    /* Buttons */
+    /* BUTTONS */
     .btn {
       padding: 10px 20px;
       border-radius: 10px;
@@ -176,7 +170,7 @@
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
     }
 
-    /* Chat Container */
+    /* CHAT CONTAINER */
     .chat-container {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -187,7 +181,7 @@
       background: rgba(13, 148, 136, 0.1);
     }
 
-    /* Doctor Sidebar — Google Card Style */
+    /* DOCTOR SIDEBAR */
     .doctor-sidebar {
       background: white;
       padding: 1.8rem;
@@ -258,7 +252,7 @@
       background: var(--gray);
     }
 
-    /* Doctor Note — Gradient Warning */
+    /* DOCTOR NOTE */
     .doctor-note {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
       padding: 1.2rem;
@@ -290,7 +284,7 @@
       gap: 6px;
     }
 
-    /* Clinic & System Info — Modern Card */
+    /* INFO CARD */
     .info-card {
       background: white;
       border-radius: var(--radius);
@@ -341,7 +335,7 @@
     .text-success { color: #10b981; font-weight: 600; }
     .text-danger { color: #ef4444; font-weight: 600; }
 
-    /* Chat Area */
+    /* CHAT AREA */
     .chat-area {
       display: flex;
       flex-direction: column;
@@ -351,7 +345,7 @@
       overflow: hidden;
     }
 
-    /* Chat Header — Elevate */
+    /* CHAT HEADER */
     .chat-header {
       background: white;
       padding: 1.3rem 2rem;
@@ -390,7 +384,7 @@
       gap: 6px;
     }
 
-    /* Messages */
+    /* MESSAGES */
     .messages {
       flex: 1;
       overflow-y: auto;
@@ -403,22 +397,6 @@
 
     .message {
       max-width: 75%;
-      animation: fadeInUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .message.sent {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    .message.received {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-
-    .message-content {
       padding: 1rem 1.4rem;
       border-radius: 14px;
       word-wrap: break-word;
@@ -426,15 +404,18 @@
       font-size: 1rem;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       position: relative;
+      animation: fadeInUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
 
-    .message.sent .message-content {
+    .message.sent {
+      align-self: flex-end;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
       border-bottom-right-radius: 4px;
     }
 
-    .message.received .message-content {
+    .message.received {
+      align-self: flex-start;
       background: white;
       color: var(--text-primary);
       border: 1px solid var(--gray-light);
@@ -446,6 +427,7 @@
       color: var(--gray);
       margin-top: 0.4rem;
       padding: 0 0.25rem;
+      text-align: right;
     }
 
     @keyframes fadeInUp {
@@ -459,7 +441,7 @@
       }
     }
 
-    /* Typing Indicator */
+    /* TYPING INDICATOR */
     .typing-indicator {
       padding: 0 2rem 1.2rem;
       font-size: 0.95rem;
@@ -489,7 +471,7 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Chat Input */
+    /* CHAT INPUT */
     .chat-input {
       padding: 1.5rem 2rem;
       background: white;
@@ -545,7 +527,7 @@
       cursor: not-allowed;
     }
 
-    /* Toast */
+    /* TOAST */
     .toast {
       position: fixed;
       bottom: 2rem;
@@ -569,11 +551,11 @@
       transform: translateY(0);
     }
 
-    .toast.success { background: #10b981; }
-    .toast.warn { background: #f59e0b; }
-    .toast.error { background: #ef4444; }
+    .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+    .toast.warn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
 
-    /* Sidebar Mobile Styles */
+    /* MOBILE STYLES */
     .hamburger {
       display: none;
       cursor: pointer;
@@ -678,12 +660,6 @@
       margin-top: 0.5rem;
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .chat-container { grid-template-columns: 280px 1fr; }
-      .doctor-sidebar { padding: 1.2rem; }
-    }
-
     @media (max-width: 768px) {
       .chat-container { grid-template-columns: 1fr; }
       .doctor-sidebar { display: none; }
@@ -692,16 +668,10 @@
       .messages { padding: 1.5rem; }
       .chat-input { padding: 1.3rem 1.5rem; }
 
-      /* Sidebar toggle on mobile */
       .hamburger { display: flex; }
       .nav-links { display: none; }
-      .sidebar-overlay.active {
-        opacity: 1;
-        visibility: visible;
-      }
-      .sidebar-menu.active {
-        left: 0;
-      }
+      .sidebar-overlay.active { opacity: 1; visibility: visible; }
+      .sidebar-menu.active { left: 0; }
     }
 
     @media (max-width: 480px) {
@@ -744,7 +714,7 @@
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <aside class="sidebar-menu" id="sidebarMenu">
     <div class="sidebar-header">
-      <img src="assets/img/logo.jpg" alt="Logo" class="logo" style="width:36px; height:36px; border-radius:8px;">
+      <img src="assets/img/logo.jpg" alt="Logo" class="logo" style="width:36px; height:36px; border-radius:8px; object-fit:cover;">
       <span>Dyraadoc</span>
       <button class="close-sidebar" id="closeSidebar">&times;</button>
     </div>
@@ -809,11 +779,11 @@
     let messages = [];
     let currentDoctorId = 2;
 
-    function shadeColor(c, p) {
-      let R = parseInt(c.slice(1,3),16), G = parseInt(c.slice(3,5),16), B = parseInt(c.slice(5,7),16);
-      R = Math.min(255, Math.round(R*(100+p)/100));
-      G = Math.min(255, Math.round(G*(100+p)/100));
-      B = Math.min(255, Math.round(B*(100+p)/100));
+    function shadeColor(color, percent) {
+      let R = parseInt(color.slice(1,3),16), G = parseInt(color.slice(3,5),16), B = parseInt(color.slice(5,7),16);
+      R = Math.min(255, Math.round(R*(100+percent)/100));
+      G = Math.min(255, Math.round(G*(100+percent)/100));
+      B = Math.min(255, Math.round(B*(100+percent)/100));
       return `#${[R,G,B].map(x=>x.toString(16).padStart(2,'0')).join('')}`;
     }
 
@@ -944,6 +914,40 @@
       }
     }
 
+    // ✅ FIX: Gak ambil dari /api/antrean — ambil dari session chat
+    async function fetchChatSession(sessionId) {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        console.warn('[fetchChat] Token tidak ada');
+        return [];
+      }
+
+      try {
+        const res = await fetch(`http://localhost:3000/api/chat/session/${sessionId}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!res.ok) {
+          console.warn(`[fetchChat] HTTP ${res.status}`);
+          return [];
+        }
+
+        const data = await res.json();
+        if (data.success && data.data && data.data.messages) {
+          console.log(`[fetchChat] Loaded ${data.data.messages.length} messages from ${sessionId}`);
+          return data.data.messages;
+        }
+        return [];
+      } catch (err) {
+        console.error('[fetchChat] Error:', err);
+        return [];
+      }
+    }
+
     async function sendMessage(e) {
       if (e) e.preventDefault();
       const input = document.getElementById('messageInput');
@@ -951,13 +955,7 @@
       if (!text) return;
 
       let token = localStorage.getItem('token');
-      if (!token && location.hostname === 'localhost') {
-        const mockUser = { id: 101, nama_lengkap: "Pasien Uji", email: "pasien@example.com", role: "user" };
-        localStorage.setItem('user', JSON.stringify(mockUser));
-        localStorage.setItem('token', 'dev-token-2025-dyraadoc');
-        token = 'dev-token-2025-dyraadoc';
-      }
-
+      
       if (!token) {
         showToast('🔐 Login dulu, Onii-sama!', 'error');
         setTimeout(() => window.location.href = 'login.html', 1500);

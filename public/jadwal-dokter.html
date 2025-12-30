@@ -3,21 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Jadwal Dokter - Dyraadoc</title>
-  <!-- ✅ Preconnect & Fonts -->
+  <title>Jadwal Dokter - Klinik Asy-Syifa Husada</title>
+  <meta name="description" content="Jadwal praktik dokter di Klinik Asy-Syifa Husada, Takeran, Magetan — Umum & Gigi.">
+
+  <!-- ✅ FIXED: HAPUS SEMUA SPASI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
   <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
 
-  <!-- ✅ Schema.org — @context VALID -->
+  <!-- ✅ Schema.org VALID -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalOrganization",
     "name": "Klinik Asy-Syifa Husada",
     "alternateName": "Dyraadoc",
+    "url": "https://dyraadoc.id",
+    "sameAs": [
+      "https://wa.me/6287839753605",
+      "mailto:admin@dyraadoc.id"
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Jl. Raya Takeran",
@@ -26,13 +33,24 @@
       "postalCode": "63372",
       "addressCountry": "ID"
     },
-    "telephone": "+62351123456",
+    "telephone": "+6287839753605",
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       "opens": "07:30",
       "closes": "21:00"
-    }]
+    }, {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday"],
+      "opens": "13:00",
+      "closes": "21:00"
+    }, {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday"],
+      "opens": "13:00",
+      "closes": "17:00"
+    }],
+    "medicalSpecialty": ["GeneralPractice", "Dentistry"]
   }
   </script>
 
@@ -58,6 +76,7 @@
 
     html, body {
       height: 100%;
+      overflow-x: hidden;
     }
     body {
       font-family: 'Inter', sans-serif;
@@ -67,24 +86,45 @@
       flex-direction: column;
     }
 
+    /* SIDEBAR */
     .sidebar {
       width: 280px;
       background: white;
       border-right: 1px solid var(--border);
       position: fixed;
       top: 0;
-      left: 0;
+      left: -280px;
       height: 100%;
-      z-index: 90;
+      z-index: 1000;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
-      transform: translateX(0);
-      transition: transform 0.3s ease;
+      transition: left 0.3s ease;
     }
-    .sidebar.hidden, .sidebar:not(.show) { display: none; }
-    @media (max-width: 991px) {
-      .sidebar { display: none !important; }
+    .sidebar.show {
+      left: 0;
+    }
+    @media (min-width: 992px) {
+      .sidebar {
+        left: 0 !important;
+        box-shadow: none;
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    /* Overlay untuk mobile */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+      display: none;
+    }
+    .sidebar-overlay.show {
+      display: block;
     }
 
     .sidebar-header {
@@ -176,18 +216,20 @@
       margin-left: 0;
       transition: margin-left 0.3s ease;
     }
-    .main-layout.with-sidebar {
-      margin-left: 280px;
+    @media (min-width: 992px) {
+      .main-layout {
+        margin-left: 280px;
+      }
     }
 
     .navbar {
       background: white;
-      padding: 0.75rem 2rem;
+      padding: 0.75rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      z-index: 100;
+      z-index: 990;
     }
     .nav-brand {
       display: flex;
@@ -198,44 +240,19 @@
       color: var(--secondary);
     }
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
       object-fit: cover;
     }
-    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
 
-    .btn {
-      padding: 0.625rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s;
+    .hamburger {
+      background: none;
       border: none;
+      font-size: 1.8rem;
+      color: var(--secondary);
       cursor: pointer;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-outline {
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      background: transparent;
-    }
-    .btn-outline:hover {
-      background: var(--primary);
-      color: white;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
+      padding: 0.25rem;
     }
 
     .main-content {
@@ -247,43 +264,38 @@
     .container {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      padding: 1.5rem;
       flex: 1;
       display: flex;
       flex-direction: column;
+      gap: 1.5rem;
     }
 
     .page-header {
       display: flex;
-      align-items: flex-start;
-      gap: 2rem;
-      margin-bottom: 2rem;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
       flex-wrap: wrap;
-    }
-
-    .header-logo-wrapper {
-      flex: 0 0 auto;
-      margin: 0;
+      justify-content: center;
+      text-align: center;
     }
 
     .header-logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
       object-fit: cover;
       box-shadow: var(--shadow);
     }
 
     .header-title {
       flex: 1;
-      min-width: 300px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
+      min-width: 280px;
     }
     .header-icon { font-size: 2rem; color: var(--primary); }
     .header-text h1 {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--secondary);
       margin: 0;
@@ -297,14 +309,14 @@
     .filter-section {
       display: flex;
       gap: 0.75rem;
-      margin-bottom: 2rem;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
     }
 
     .search-box {
       flex: 1;
-      min-width: 280px;
+      min-width: 240px;
       position: relative;
     }
     .search-icon {
@@ -317,7 +329,7 @@
     }
     .search-box input {
       width: 100%;
-      padding: 0.875rem 1rem 0.875rem 3rem;
+      padding: 0.75rem 1rem 0.75rem 3rem;
       border: 2px solid var(--gray-light);
       border-radius: 12px;
       font-size: 1rem;
@@ -326,22 +338,21 @@
     }
 
     .filter-select {
-      padding: 0.875rem 1.5rem;
+      padding: 0.75rem 1.25rem;
       border: 2px solid var(--gray-light);
       border-radius: 12px;
       font-size: 1rem;
       background: white;
       box-shadow: var(--shadow);
       cursor: pointer;
-      min-width: 200px;
-      color: #1e293b;
+      min-width: 180px;
     }
 
-    /* ✅ BUTTONS UNTUK AKTIF / SEMUA */
     .view-toggle {
       display: flex;
       gap: 0.5rem;
-      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .view-btn {
       padding: 0.5rem 1rem;
@@ -355,6 +366,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      font-size: 0.9rem;
     }
     .view-btn.active {
       border-color: var(--primary);
@@ -365,30 +377,39 @@
       background: #f1f5f9;
     }
 
-    /* ✅ SECTION DOKTER AKTIF HARI INI — CARD VERTICAL */
+    .today-active-section, .all-doctors-section {
+      background: white;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
     .today-active-section {
-      background: #ecfdf5;
+      background: var(--primary-light);
       border: 1px solid #a7f3d0;
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      animation: fadeInUp 0.6s ease-out;
     }
-    .today-active-title {
-      font-size: 1.3rem;
+    .section-title {
+      font-size: 1.25rem;
       font-weight: 700;
-      color: #065f46;
+      color: var(--secondary);
       margin: 0 0 1rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .today-active-grid {
+
+    .doctors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 1rem;
     }
-    .today-doctor-card {
+    @media (max-width: 768px) {
+      .doctors-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .doctor-card {
       background: white;
       border-radius: 12px;
       box-shadow: var(--shadow);
@@ -398,133 +419,61 @@
       gap: 1rem;
       transition: transform 0.3s;
     }
-    .today-doctor-card:hover {
+    .doctor-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
-    .today-avatar {
+    .doctor-avatar {
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: var(--primary);
-      color: white;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: bold;
       font-size: 1.2rem;
+      color: white;
     }
-    .today-info {
+    .doctor-info {
       flex: 1;
     }
-    .today-name {
+    .doctor-name {
       font-weight: 600;
       color: var(--secondary);
       margin: 0 0 0.25rem;
     }
-    .today-specialty {
+    .doctor-specialty {
       font-size: 0.875rem;
       color: var(--gray);
       display: flex;
       align-items: center;
       gap: 4px;
     }
-    .today-schedule {
+    .doctor-schedule {
       margin-top: 0.5rem;
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.875rem;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .schedule-slot {
+      font-size: 0.85rem;
       color: var(--primary);
       background: var(--primary-light);
       padding: 0.25rem 0.75rem;
       border-radius: 6px;
-    }
-
-    /* ✅ SECTION SEMUA DOKTER — CARD VERTICAL */
-    .all-doctors-section {
-      display: none;
-      background: white;
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: var(--shadow);
-    }
-    .all-doctors-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin: 0 0 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .all-doctors-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1rem;
-    }
-    .all-doctor-card {
-      background: white;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      padding: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      transition: transform 0.3s;
-    }
-    .all-doctor-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
-    .all-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-    .all-info {
-      flex: 1;
-    }
-    .all-name {
-      font-weight: 600;
-      color: var(--secondary);
-      margin: 0 0 0.25rem;
-    }
-    .all-specialty {
-      font-size: 0.875rem;
-      color: var(--gray);
       display: flex;
       align-items: center;
       gap: 4px;
     }
-    .all-schedule {
-      margin-top: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 0.25rem 0.75rem;
-      border-radius: 6px;
-    }
 
-    .loading, .error-message {
+    .loading, .error-message, .no-data {
       text-align: center;
-      padding: 2rem;
+      padding: 1.5rem;
       color: var(--primary);
     }
     .spinner {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border: 4px solid var(--primary-light);
       border-top: 4px solid var(--primary);
       border-radius: 50%;
@@ -538,147 +487,117 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      color: var(--secondary);
-      cursor: pointer;
-    }
-    @media (max-width: 768px) {
-      .hamburger { display: block; }
-      .nav-links { display: none; }
-      .page-header { flex-direction: column; align-items: center; text-align: center; }
-      .header-logo { margin: 0 auto 1.5rem; }
-      .filter-section { flex-direction: column; }
-      .today-active-grid, .all-doctors-grid { grid-template-columns: 1fr; }
-    }
-
     .footer {
       background: var(--secondary);
       color: white;
-      padding: 1.25rem 2rem;
+      padding: 1rem;
       flex-shrink: 0;
+      font-size: 0.9rem;
     }
     .footer-content {
-      max-width: 1400px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
     }
     .footer-logo-text {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1rem;
     }
     .footer-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
       object-fit: cover;
     }
-    .footer-info p { margin: 0 0 0.5rem; font-size: 0.9rem; }
     .footer-links {
       display: flex;
       gap: 1rem;
-      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .footer-link {
       color: #67e8f9;
       text-decoration: none;
-      font-size: 0.9rem;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .footer-link:hover {
-      color: white;
-      text-decoration: underline;
-    }
-    .footer-separator { color: #67e8f9; font-size: 0.9rem; }
+    .footer-link:hover { color: white; text-decoration: underline; }
 
     .login-cta {
       text-align: center;
-      margin: 2rem auto 3rem;
+      margin: 1.5rem auto;
       max-width: 500px;
     }
-    .login-cta p {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      color: var(--gray);
-    }
+    .login-cta p { margin-bottom: 1rem; color: var(--gray); }
   </style>
 </head>
 <body>
+  <!-- Overlay mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
       <span class="sidebar-brand">Dyraadoc</span>
     </div>
-    <nav class="sidebar-nav">
-      <a href="dashboard.html" class="nav-item">
-        <span class="material-symbols-outlined">dashboard</span> Dashboard
-      </a>
-      <a href="pilih-dokter.html" class="nav-item">
-        <span class="material-symbols-outlined">health_and_safety</span> Pilih Dokter
-      </a>
-      <a href="jadwal-dokter.html" class="nav-item active">
-        <span class="material-symbols-outlined">schedule</span> Jadwal
-      </a>
-      <a href="riwayat.html" class="nav-item">
-        <span class="material-symbols-outlined">history</span> Riwayat
-      </a>
+    
+    <!-- NAVIGATION DYNAMIC -->
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Diisi oleh JS -->
     </nav>
+    
     <div class="sidebar-footer">
-      <div class="user-profile">
-        <div class="user-avatar">
+      <div class="user-profile" id="sidebarUserProfile" style="display:none;">
+        <div class="user-avatar" id="sidebarAvatar">
           <span class="material-symbols-outlined">person</span>
         </div>
         <div class="user-info">
-          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-name" id="sidebarUserName">User</div>
           <div class="user-role">Pasien</div>
         </div>
       </div>
-      <a href="settings.html" class="btn-setting">
+
+      <button id="helpBtn" class="btn-help" style="display:flex;align-items:center;gap:0.5rem;width:100%;padding:0.75rem 1.5rem;background:#dbeafe;color:#1d4ed8;border:none;border-radius:8px;font-weight:600;text-align:left;cursor:pointer;margin-top:0.5rem;">
+        <span class="material-symbols-outlined" style="font-size:1.2rem">help</span>
+        Butuh Bantuan?
+      </button>
+
+      <a href="settings.html" class="nav-item" style="padding:0.5rem 1.5rem;margin-top:0.5rem;display:none;" id="settingsLink">
         <span class="material-symbols-outlined">settings</span> Pengaturan
       </a>
-      <button id="sidebar-logout-btn" class="btn-logout">
+      <button id="sidebarLogoutBtn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;display:none;">
         <span class="material-symbols-outlined">logout</span> Keluar
       </button>
     </div>
   </aside>
 
-  <div class="main-layout" id="mainLayout">
+  <div class="main-layout">
     <nav class="navbar">
       <div class="nav-brand">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <img src="assets/img/logo.jpg" alt="Logo Klinik" class="logo" />
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
         <span>Dyraadoc</span>
       </div>
-      <div class="nav-links" id="navRight">
-        <!-- Diisi dinamis -->
-      </div>
+      <div class="nav-links" id="navRight"></div>
     </nav>
 
     <main class="main-content">
       <div class="container">
         <div class="page-header">
-          <div class="header-logo-wrapper">
-            <img src="assets/img/logo.jpg" alt="Logo Dyraadoc" class="header-logo">
-          </div>
+          <img src="assets/img/logo.jpg" alt="Logo" class="header-logo">
           <div class="header-title">
             <span class="header-icon"><span class="material-symbols-outlined">calendar_month</span></span>
             <div class="header-text">
               <h1>Jadwal Dokter Kami</h1>
-              <p>Lihat jadwal praktik spesialis di Klinik Asy-Syifa Husada</p>
+              <p>Lihat jadwal praktik di Klinik Asy-Syifa Husada</p>
             </div>
           </div>
         </div>
@@ -693,52 +612,40 @@
             <option value="Umum">Umum</option>
             <option value="Gigi & Mulut">Gigi & Mulut</option>
           </select>
-          <!-- ✅ TOMBOL VIEW: AKTIF vs SEMUA -->
           <div class="view-toggle">
             <button id="viewActiveBtn" class="view-btn active">
-              <span class="material-symbols-outlined">schedule</span> Hanya Aktif Hari Ini
+              <span class="material-symbols-outlined">check_circle</span> Aktif Hari Ini
             </button>
             <button id="viewAllBtn" class="view-btn">
-              <span class="material-symbols-outlined">people</span> Lihat Semua Dokter
+              <span class="material-symbols-outlined">people</span> Semua Dokter
             </button>
           </div>
         </div>
 
-        <!-- ✅ DOKTER AKTIF HARI INI -->
         <section class="today-active-section" id="todayActiveSection">
-          <h2 class="today-active-title">
+          <h2 class="section-title">
             <span class="material-symbols-outlined">check_circle</span>
             Dokter Aktif Hari Ini
           </h2>
-          <div class="today-active-grid" id="todayActiveGrid">
-            <!-- Diisi via JS -->
-          </div>
+          <div class="doctors-grid" id="todayActiveGrid"></div>
         </section>
 
-        <!-- ✅ SEMUA DOKTER -->
-        <section class="all-doctors-section" id="allDoctorsSection">
-          <h2 class="all-doctors-title">
+        <section class="all-doctors-section" id="allDoctorsSection" style="display:none;">
+          <h2 class="section-title">
             <span class="material-symbols-outlined">people</span>
             Semua Dokter
           </h2>
-          <div class="all-doctors-grid" id="allDoctorsGrid">
-            <!-- Diisi via JS -->
-          </div>
+          <div class="doctors-grid" id="allDoctorsGrid"></div>
         </section>
 
         <div id="schedule-loading" class="loading" style="display: flex;">
           <div class="spinner"></div>
-          <p>Memuat jadwal dokter...</p>
-        </div>
-        <div id="schedule-error" class="error-message" style="display: none;">
-          <span class="material-symbols-outlined">warning</span>
-          <h3>Gagal Memuat Jadwal</h3>
-          <p>Coba refresh halaman.</p>
+          <p>Memuat jadwal...</p>
         </div>
 
         <div id="login-cta" class="login-cta" style="display: none;">
-          <p>🔐 Silakan login untuk mengakses fitur chat dengan dokter.</p>
-          <a href="login.html" class="btn btn-primary">
+          <p>🔐 Login dulu ya, biar bisa chat dokter~</p>
+          <a href="login.html" class="btn btn-outline">
             <span class="material-symbols-outlined">login</span> Login Sekarang
           </a>
         </div>
@@ -748,256 +655,298 @@
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-logo-text">
-          <img src="assets/img/logo.jpg" alt="Logo Klinik" class="footer-logo" />
+          <img src="assets/img/logo.jpg" alt="Logo" class="footer-logo" />
           <span>Klinik Asy-Syifa Husada</span>
         </div>
-        <div class="footer-info">
-          <p>© 2025 Klinik Asy-Syifa Husada — Takeran, Magetan</p>
-          <div class="footer-links">
-            <a href="#" class="footer-link">
-              <span class="material-symbols-outlined">info</span> Tentang Kami
-            </a>
-            <span class="footer-separator">•</span>
-            <a href="tel:+62351123456" class="footer-link">
-              <span class="material-symbols-outlined">phone</span> +62 351 123456
-            </a>
-          </div>
+        <p>© 2025 — Takeran, Magetan</p>
+        <div class="footer-links">
+          <a href="tel:+6287839753605" class="footer-link">
+            <span class="material-symbols-outlined">phone</span> +62 878-3975-3605
+          </a>
+          <a href="https://wa.me/6287839753605" target="_blank" class="footer-link">
+            <span class="material-symbols-outlined">chat</span> Chat via WhatsApp
+          </a>
         </div>
       </div>
     </footer>
   </div>
 
   <script>
+    // DATA DOKTER
     const DOCTORS = [
-      { id:1, name:"dr. Sad Omega Kencanawaty", specialty:"Umum", avatar:"S", color:"#8b5cf6" },
-      { id:2, name:"dr. Haryo Hadiatho", specialty:"Umum", avatar:"H", color:"#0d9488" },
-      { id:3, name:"dr. Reny Endyawati", specialty:"Umum", avatar:"R", color:"#0c4a6e" },
-      { id:4, name:"dr. Debora Singgih", specialty:"Umum", avatar:"D", color:"#f59e0b" },
-      { id:5, name:"drg. Sella Dumaika Desmonda", specialty:"Gigi & Mulut", avatar:"S", color:"#ec4899" }
+      { id: 1, name: "dr. Sad Omega Kencanawaty", specialty: "Umum", avatar: "S", color: "#8b5cf6" },
+      { id: 2, name: "dr. Haryo Hadiatho", specialty: "Umum", avatar: "H", color: "#0d9488" },
+      { id: 3, name: "dr. Reny Endyawati", specialty: "Umum", avatar: "R", color: "#0c4a6e" },
+      { id: 4, name: "dr. Debora Singgih", specialty: "Umum", avatar: "D", color: "#f59e0b" },
+      { id: 5, name: "drg. Sella Dumaika Desmonda", specialty: "Gigi & Mulut", avatar: "S", color: "#ec4899" }
     ];
+
     const JADWAL = {
       1: [{ hari: ["Sabtu", "Minggu"], jam: "13:00–17:00" }],
-      2: [{ hari: ["Senin","Selasa","Rabu","Kamis","Jumat"], jam: "07:30–12:30" }],
-      3: [{ hari: ["Senin","Selasa","Rabu","Kamis","Jumat"], jam: "17:30–21:00" }],
-      4: [{ hari: ["Senin","Selasa","Rabu","Kamis","Jumat"], jam: "14:00–17:30" }, { hari: ["Sabtu"], jam: "17:30–21:00" }],
-      5: [{ hari: ["Senin","Selasa","Rabu","Kamis","Jumat"], jam: "16:00–20:00" }]
+      2: [{ hari: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"], jam: "07:30–12:30" }],
+      3: [{ hari: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"], jam: "17:30–21:00" }],
+      4: [
+        { hari: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"], jam: "14:00–17:30" },
+        { hari: ["Sabtu"], jam: "17:30–21:00" }
+      ],
+      5: [{ hari: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"], jam: "16:00–20:00" }]
     };
-    let allDoctors = DOCTORS.map(d => ({ ...d, jadwal: JADWAL[d.id] || [] }));
 
-    function getHariIndonesia(date = new Date()) {
-      return ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][date.getDay()];
-    }
-    function isDoctorActiveToday(doctor) {
-      const today = getHariIndonesia();
-      return doctor.jadwal.some(s => s.hari.includes(today));
-    }
+    let allDoctors = DOCTORS.map(d => {
+      const doctor = {
+        ...d,
+        jadwal: JADWAL[d.id] || []
+      };
+      doctor.isActiveToday = () => {
+        const hari = [
+          'Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'
+        ][new Date().getDay()];
+        const jadwal = doctor.jadwal || [];
+        return jadwal.some(s => s.hari && s.hari.includes(hari));
+      };
+      return doctor;
+    });
 
-    function initUI() {
-      const user = JSON.parse(localStorage.getItem('user') || 'null');
-      const token = localStorage.getItem('token');
-      const isLoggedIn = !!(user && token);
+    // SIDEBAR CONTROL
+    function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
-      const mainLayout = document.getElementById('mainLayout');
+      const overlay = document.getElementById('sidebarOverlay');
+      const isOpen = sidebar.classList.contains('show');
+      
+      sidebar.classList.toggle('show', !isOpen);
+      overlay.classList.toggle('show', !isOpen);
+      document.body.style.overflow = !isOpen ? 'hidden' : '';
+    }
+
+    document.getElementById('hamburgerBtn').addEventListener('click', toggleSidebar);
+    document.getElementById('sidebarOverlay').addEventListener('click', toggleSidebar);
+
+    // Close sidebar on nav click (mobile)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.nav-item') && window.innerWidth < 992) {
+        document.getElementById('sidebar').classList.remove('show');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ✅ FIXED - cek element dulu
+    function initUI() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const token = localStorage.getItem('token');
+      const isLoggedIn = user && token;
+
+      // ✅ Cek dulu element ada atau nggak
       const navRight = document.getElementById('navRight');
       const loginCta = document.getElementById('login-cta');
+      const sidebarNav = document.getElementById('sidebarNav');
+      const sidebarUserProfile = document.getElementById('sidebarUserProfile');
+      const sidebarAvatar = document.getElementById('sidebarAvatar');
+      const sidebarUserName = document.getElementById('sidebarUserName');
+      const settingsLink = document.getElementById('settingsLink');
+      const logoutBtn = document.getElementById('sidebarLogoutBtn');
 
+      // Render sidebar based on login status
       if (isLoggedIn) {
-        sidebar.classList.add('show');
-        mainLayout.classList.add('with-sidebar');
-        navRight.innerHTML = `<span style="color:#64748b">Halo, <strong>${user.nama_lengkap || user.username}</strong></span>`;
-        loginCta.style.display = 'none';
-        document.getElementById('sidebar-user-name').textContent = user.nama_lengkap || user.username;
+        // ✅ User sudah login → sidebar lengkap
+        if (sidebarNav) {
+          sidebarNav.innerHTML = `
+            <a href="dashboard.html" class="nav-item">
+              <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="pilih-dokter.html" class="nav-item">
+              <span class="material-symbols-outlined">health_and_safety</span> Konsultasi
+            </a>
+            <a href="jadwal-dokter.html" class="nav-item active">
+              <span class="material-symbols-outlined">schedule</span> Jadwal
+            </a>
+            <a href="riwayat.html" class="nav-item">
+              <span class="material-symbols-outlined">history</span> Riwayat
+            </a>
+            <a href="antrean.html" class="nav-item">
+              <span class="material-symbols-outlined">queue</span> Antrean
+            </a>
+          `;
+        }
+        
+        // Show user info & logout
+        if (sidebarUserProfile) sidebarUserProfile.style.display = 'flex';
+        if (sidebarUserName) sidebarUserName.textContent = user.nama_lengkap || user.username;
+        if (settingsLink) settingsLink.style.display = 'block';
+        if (logoutBtn) logoutBtn.style.display = 'block';
+
+        // ✅ Avatar - cek dulu element ada atau nggak
+        if (sidebarAvatar) {
+          if (user.foto_profile) {
+            let imgUrl = user.foto_profile;
+            if (imgUrl.startsWith('http')) {
+              // noop
+            } else if (imgUrl.startsWith('/uploads/')) {
+              imgUrl = `http://localhost:3000${imgUrl}`;
+            } else {
+              imgUrl = `http://localhost:3000/uploads/${imgUrl.replace(/^uploads\//, '')}`;
+            }
+            sidebarAvatar.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.parentElement.innerHTML='<span>${(user.nama_lengkap || 'U').charAt(0).toUpperCase()}</span>';">`;
+          } else {
+            const initial = (user.nama_lengkap || 'U').charAt(0).toUpperCase();
+            sidebarAvatar.innerHTML = `<span>${initial}</span>`;
+          }
+        }
+
+        // Hide login CTA
+        if (loginCta) loginCta.style.display = 'none';
+        
+        // Set nav right
+        if (navRight) navRight.innerHTML = `<span style="color:#64748b">Halo, <strong>${user.nama_lengkap || user.username}</strong></span>`;
+        
       } else {
-        sidebar.classList.remove('show');
-        mainLayout.classList.remove('with-sidebar');
-        navRight.innerHTML = `<a href="login.html" class="btn btn-outline"><span class="material-symbols-outlined">login</span> Login</a>`;
-        loginCta.style.display = 'block';
+        // ❌ Belum login → sidebar minimal
+        if (sidebarNav) {
+          sidebarNav.innerHTML = `
+            <div style="padding: 0.75rem 1.5rem; color: var(--gray); font-size: 0.9rem; display: flex; align-items: center; gap: 0.75rem;">
+              <span class="material-symbols-outlined">info</span>
+              Untuk akses fitur lengkap, silakan <a href="login.html" style="color: var(--primary); font-weight: 600;">Login</a> atau <a href="daftar.html" style="color: var(--primary); font-weight: 600;">Daftar</a>
+            </div>
+          `;
+        }
+        
+        // Hide user info & logout
+        if (sidebarUserProfile) sidebarUserProfile.style.display = 'none';
+        if (settingsLink) settingsLink.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+
+        // Show login CTA
+        if (loginCta) loginCta.style.display = 'block';
+        
+        // Set nav right
+        if (navRight) {
+          navRight.innerHTML = `<a href="login.html" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.9rem;">
+            <span class="material-symbols-outlined" style="font-size:1.2rem">login</span> Login
+          </a>`;
+        }
       }
 
-      const logoutBtn = document.getElementById('sidebar-logout-btn');
+      // ✅ Logout handler - cek dulu element ada
       if (logoutBtn) {
         logoutBtn.onclick = () => {
-          localStorage.removeItem('user');
-          localStorage.removeItem('token');
-          location.reload();
+          if (confirm('Yakin ingin keluar?')) {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            location.reload();
+          }
         };
       }
+
+      // ✅ Help button handler - cek dulu element ada
+      const helpBtn = document.getElementById('helpBtn');
+      if (helpBtn) {
+        helpBtn.onclick = () => {
+          if (isLoggedIn) {
+            alert("Panduan penggunaan sistem Dyraadoc:\n\n- Dashboard: Lihat ringkasan kunjungan dan antrean\n- Konsultasi: Pilih dokter dan mulai chat\n- Jadwal: Lihat jadwal praktik dokter\n- Riwayat: Lihat riwayat konsultasi dan antrean\n- Antrean: Ambil nomor antrean\n\nUntuk bantuan lebih lanjut, hubungi WA resmi kami.");
+          } else {
+            alert("Belum login? Ikuti panduan ini:\n\n1. Klik 'Login' di pojok kanan atas\n2. Masukkan email dan password Anda\n3. Atau klik 'Daftar' untuk membuat akun baru\n\nSetelah login, Anda bisa mengakses semua fitur seperti: ambil antrean, chat dokter, dan lihat riwayat konsultasi.");
+          }
+        };
+      };
     }
 
-    // ✅ Render Dokter Aktif Hari Ini
-    function renderTodayActiveDoctors() {
-      const grid = document.getElementById('todayActiveGrid');
-      if (!grid) return;
+    // RENDER
+    function renderDoctors(doctors, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return; // ✅ Cek dulu element ada
+      
+      if (doctors.length === 0) {
+        container.innerHTML = `<p class="no-data">Tidak ada dokter ditemukan.</p>`;
+        return;
+      }
 
-      const todayDoctors = allDoctors.filter(isDoctorActiveToday);
-
-      grid.innerHTML = todayDoctors.length > 0
-        ? todayDoctors.map(d => `
-            <div class="today-doctor-card">
-              <div class="today-avatar" style="background:${d.color}">${d.avatar}</div>
-              <div class="today-info">
-                <div class="today-name">${d.name}</div>
-                <div class="today-specialty">
-                  <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
-                </div>
-                <div class="today-schedule">
-                  <span class="material-symbols-outlined">event</span>
-                  ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
-                </div>
-              </div>
-            </div>
-          `).join('')
-        : `<p class="no-active">Tidak ada dokter aktif hari ini.</p>`;
-    }
-
-    // ✅ Render Semua Dokter
-    function renderAllDoctors() {
-      const grid = document.getElementById('allDoctorsGrid');
-      if (!grid) return;
-
-      grid.innerHTML = allDoctors.map(d => `
-        <div class="all-doctor-card">
-          <div class="all-avatar" style="background:${d.color}">${d.avatar}</div>
-          <div class="all-info">
-            <div class="all-name">${d.name}</div>
-            <div class="all-specialty">
+      container.innerHTML = doctors.map(d => `
+        <div class="doctor-card">
+          <div class="doctor-avatar" style="background:${d.color}">${d.avatar}</div>
+          <div class="doctor-info">
+            <div class="doctor-name">${d.name}</div>
+            <div class="doctor-specialty">
               <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
             </div>
-            <div class="all-schedule">
-              <span class="material-symbols-outlined">event</span>
-              ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
+            <div class="doctor-schedule">
+              ${d.jadwal.map(s => `
+                <div class="schedule-slot">
+                  <span class="material-symbols-outlined">event</span>
+                  ${s.hari.join(', ')} • ${s.jam}
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    // ✅ Toggle View
+    // TOGGLE VIEW
     function toggleView(view) {
-      const todaySection = document.getElementById('todayActiveSection');
+      const activeSection = document.getElementById('todayActiveSection');
       const allSection = document.getElementById('allDoctorsSection');
       const activeBtn = document.getElementById('viewActiveBtn');
       const allBtn = document.getElementById('viewAllBtn');
 
+      if (!activeSection || !allSection || !activeBtn || !allBtn) return; // ✅ Cek dulu element ada
+
       if (view === 'active') {
-        todaySection.style.display = 'block';
+        activeSection.style.display = 'block';
         allSection.style.display = 'none';
         activeBtn.classList.add('active');
         allBtn.classList.remove('active');
+        renderDoctors(allDoctors.filter(d => d.isActiveToday()), 'todayActiveGrid');
       } else {
-        todaySection.style.display = 'none';
+        activeSection.style.display = 'none';
         allSection.style.display = 'block';
         activeBtn.classList.remove('active');
         allBtn.classList.add('active');
+        renderDoctors(allDoctors, 'allDoctorsGrid');
       }
     }
 
+    // INIT
     document.addEventListener('DOMContentLoaded', () => {
       initUI();
-      renderTodayActiveDoctors();
-      renderAllDoctors();
+      
+      // Hide loading
+      const loading = document.getElementById('schedule-loading');
+      if (loading) loading.style.display = 'none';
 
-      document.getElementById('searchDoctor')?.addEventListener('input', e => {
-        const q = e.target.value.toLowerCase();
-        // Filter dokter berdasarkan pencarian
-        const filtered = allDoctors.filter(d => 
-          d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q)
-        );
-        
-        // Update tampilan sesuai view yang aktif
-        if (document.getElementById('viewActiveBtn').classList.contains('active')) {
-          const todayFiltered = filtered.filter(isDoctorActiveToday);
-          document.getElementById('todayActiveGrid').innerHTML = todayFiltered.length > 0
-            ? todayFiltered.map(d => `
-                <div class="today-doctor-card">
-                  <div class="today-avatar" style="background:${d.color}">${d.avatar}</div>
-                  <div class="today-info">
-                    <div class="today-name">${d.name}</div>
-                    <div class="today-specialty">
-                      <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
-                    </div>
-                    <div class="today-schedule">
-                      <span class="material-symbols-outlined">event</span>
-                      ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
-                    </div>
-                  </div>
-                </div>
-              `).join('')
-            : `<p class="no-active">Tidak ada dokter aktif hari ini.</p>`;
-        } else {
-          document.getElementById('allDoctorsGrid').innerHTML = filtered.map(d => `
-            <div class="all-doctor-card">
-              <div class="all-avatar" style="background:${d.color}">${d.avatar}</div>
-              <div class="all-info">
-                <div class="all-name">${d.name}</div>
-                <div class="all-specialty">
-                  <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
-                </div>
-                <div class="all-schedule">
-                  <span class="material-symbols-outlined">event</span>
-                  ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
-                </div>
-              </div>
-            </div>
-          `).join('');
-        }
-      });
+      // Render awal
+      renderDoctors(allDoctors.filter(d => d.isActiveToday()), 'todayActiveGrid');
+      renderDoctors(allDoctors, 'allDoctorsGrid');
 
-      document.getElementById('filterSpecialty')?.addEventListener('change', e => {
-        const v = e.target.value;
-        const filtered = v ? allDoctors.filter(d => d.specialty === v) : allDoctors;
+      // Filter
+      const searchInput = document.getElementById('searchDoctor');
+      const filterSelect = document.getElementById('filterSpecialty');
+      const activeBtn = document.getElementById('viewActiveBtn');
+      const allBtn = document.getElementById('viewAllBtn');
 
-        if (document.getElementById('viewActiveBtn').classList.contains('active')) {
-          const todayFiltered = filtered.filter(isDoctorActiveToday);
-          document.getElementById('todayActiveGrid').innerHTML = todayFiltered.length > 0
-            ? todayFiltered.map(d => `
-                <div class="today-doctor-card">
-                  <div class="today-avatar" style="background:${d.color}">${d.avatar}</div>
-                  <div class="today-info">
-                    <div class="today-name">${d.name}</div>
-                    <div class="today-specialty">
-                      <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
-                    </div>
-                    <div class="today-schedule">
-                      <span class="material-symbols-outlined">event</span>
-                      ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
-                    </div>
-                  </div>
-                </div>
-              `).join('')
-            : `<p class="no-active">Tidak ada dokter aktif hari ini.</p>`;
-        } else {
-          document.getElementById('allDoctorsGrid').innerHTML = filtered.map(d => `
-            <div class="all-doctor-card">
-              <div class="all-avatar" style="background:${d.color}">${d.avatar}</div>
-              <div class="all-info">
-                <div class="all-name">${d.name}</div>
-                <div class="all-specialty">
-                  <span class="material-symbols-outlined">local_hospital</span> ${d.specialty}
-                </div>
-                <div class="all-schedule">
-                  <span class="material-symbols-outlined">event</span>
-                  ${d.jadwal[0].hari.join(', ')} — ${d.jadwal[0].jam}
-                </div>
-              </div>
-            </div>
-          `).join('');
-        }
-      });
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          const q = e.target.value.toLowerCase();
+          const filtered = allDoctors.filter(d =>
+            d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q)
+          );
+          const isTodayView = activeBtn?.classList.contains('active');
+          const target = isTodayView ? 'todayActiveGrid' : 'allDoctorsGrid';
+          renderDoctors(isTodayView ? filtered.filter(d => d.isActiveToday()) : filtered, target);
+        });
+      }
 
-      // Toggle View
-      document.getElementById('viewActiveBtn')?.addEventListener('click', () => {
-        toggleView('active');
-      });
-      document.getElementById('viewAllBtn')?.addEventListener('click', () => {
-        toggleView('all');
-      });
+      if (filterSelect) {
+        filterSelect.addEventListener('change', e => {
+          const v = e.target.value;
+          const filtered = v ? allDoctors.filter(d => d.specialty === v) : allDoctors;
+          const isTodayView = activeBtn?.classList.contains('active');
+          const target = isTodayView ? 'todayActiveGrid' : 'allDoctorsGrid';
+          renderDoctors(isTodayView ? filtered.filter(d => d.isActiveToday()) : filtered, target);
+        });
+      }
 
-      // Mobile sidebar
-      document.getElementById('hamburgerBtn')?.addEventListener('click', () => {
-        document.getElementById('sidebar').classList.toggle('active');
-        document.body.style.overflow = document.getElementById('sidebar').classList.contains('active') ? 'hidden' : '';
-      });
+      if (activeBtn) activeBtn.addEventListener('click', () => toggleView('active'));
+      if (allBtn) allBtn.addEventListener('click', () => toggleView('all'));
     });
   </script>
 </body>

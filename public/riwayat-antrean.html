@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Antrean - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <!-- ✅ FIXED: Font URLs (hapus spasi!) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #0c4a6e;
+      --bg-white: #ffffff;
+      --bg-gray: #f8fafc;
+      --border-light: #e2e8f0;
+      --shadow-md: 0 4px 12px rgba(13, 148, 136, 0.1);
+      --shadow-lg: 0 10px 20px rgba(13, 148, 136, 0.15);
+      --radius-lg: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-gray); color: #1e293b; display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--border-light);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease;
+    }
+    @media (max-width: 991px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.show { transform: translateX(0); }
+    }
+
+    .sidebar-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .sidebar-brand { font-weight: 700; font-size: 1.25rem; color: var(--secondary); }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #64748b;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: #ecfdf5;
+      color: var(--primary);
+    }
+    .nav-item.active { border-left: 3px solid var(--primary); }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .user-name { font-size: 0.875rem; font-weight: 500; color: var(--secondary); }
+    .user-role { font-size: 0.75rem; color: #64748b; }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: center;
+    }
+    .btn-logout:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-help {
+      display: block;
+      width: 100%;
+      padding: 0.75rem 1.5rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 0.75rem;
+    }
+    .btn-help:hover {
+      background: #bfdbfe;
+      transform: translateY(-1px);
+    }
+
+    /* MAIN LAYOUT */
+    .main-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-left: 280px;
+    }
+    @media (max-width: 991px) {
+      .main-layout { margin-left: 0; }
+    }
+
+    .navbar {
+      background: white;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+    @media (max-width: 991px) {
+      .hamburger { display: block; }
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .user-badge .material-symbols-outlined {
+      font-size: 1.2rem;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      flex: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .header-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 2rem;
+    }
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .page-subtitle {
+      color: #64748b;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .riwayat-list {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      min-height: 200px;
+      position: relative;
+    }
+
+    .riwayat-empty, .riwayat-loading, .riwayat-error {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #94a3b8;
+    }
+    .riwayat-error {
+      color: #b91c1c;
+    }
+
+    .riwayat-item {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-light);
+      align-items: start;
+    }
+    .riwayat-item:last-child {
+      border-bottom: none;
+    }
+
+    .riwayat-info {
+      font-size: 0.95rem;
+    }
+    .riwayat-info div {
+      margin: 0.2rem 0;
+    }
+    .riwayat-no {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .riwayat-jenis {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+    .riwayat-keluhan {
+      color: #475569;
+      font-style: italic;
+    }
+    .riwayat-time {
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .riwayat-status {
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .status-selesai { background: #dcfce7; color: #166534; }
+    .status-batal { background: #fee2e2; color: #b91c1c; }
+    .status-menunggu,
+    .status-dipanggil,
+    .status-aktif { background: #dbeafe; color: #1d4ed8; }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      margin-top: 1rem;
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      display: inline-flex;
+      gap: 0.5rem;
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* Animasi */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .fade {
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* Loading indicator */
+    .loading-dots {
+      display: inline-block;
+    }
+    .loading-dots::after {
+      content: '.';
+      animation: dots 1.5s infinite;
+    }
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo.jpg" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-brand">Dyraadoc</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="pilih-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">health_and_safety</span> Konsultasi
+      </a>
+      <a href="jadwal-dokter.html" class="nav-item">
+        <span class="material-symbols-outlined">schedule</span> Jadwal
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <span class="material-symbols-outlined">history</span> Riwayat Konsultasi
+      </a>
+      <a href="riwayat-antrean.html" class="nav-item active">
+        <span class="material-symbols-outlined">queue</span> Riwayat Antrean
+      </a>
+      <a href="antrean.html" class="nav-item">
+        <span class="material-symbols-outlined">add_circle</span> Ambil Antrean
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar" id="sidebar-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-role">Pasien</div>
+        </div>
+      </div>
+      <a href="settings.html" class="nav-item" style="padding:0.5rem 1.5rem;margin-top:0.5rem;">
+        <span class="material-symbols-outlined">settings</span>
+        Pengaturan
+      </a>
+      <button id="sidebar-logout-btn" class="nav-item" style="padding:0.5rem 1.5rem;color:#ef4444;">
+        <span class="material-symbols-outlined">logout</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <button class="hamburger" id="hamburgerBtn">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
+        <span>Dyraadoc</span>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <div class="header-icon">
+          <span class="material-symbols-outlined">history</span>
+        </div>
+        <h1 class="page-title">Riwayat Antrean</h1>
+        <p class="page-subtitle">
+          <span id="lastUpdate"></span>
+        </p>
+      </div>
+
+      <div class="riwayat-list" id="riwayatList">
+        <div class="riwayat-loading">Memuat riwayat<span class="loading-dots"></span></div>
+      </div>
+
+      <div style="text-align:center; margin-top: 1.5rem;">
+        <a href="antrean.html" class="btn btn-outline">
+          <span class="material-symbols-outlined">add</span> Ambil Antrean Baru
+        </a>
+        <button id="refreshBtn" class="btn btn-outline" style="margin-left: 0.75rem;">
+          <span class="material-symbols-outlined">refresh</span> Segarkan
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // === UTILS ===
+    function formatTime(dateStr) {
+      const d = new Date(dateStr);
+      if (isNaN(d)) return '–';
+      return d.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit'
+      }) + ' • ' + d.toLocaleDateString('id-ID', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    function getJenisLabel(jenis) {
+      const map = { umum: 'Umum', gigi: 'Gigi', imunisasi: 'Imunisasi' };
+      return map[jenis] || jenis;
+    }
+
+    // === NORMALISASI DATA ===
+    function normalizeAntrean(item) {
+      // Support struktur dari localStorage (antrean.html) DAN API
+      return {
+        no: item.no || item.nomor_urut || item.id || '–',
+        nama: item.nama || item.nama_lengkap || '–',
+        jenis: item.jenis || 'umum',
+        keluhan: item.keluhan || '–',
+        status: (item.status || 'menunggu').toLowerCase(),
+        created_at: item.created_at || item.tanggal || new Date().toISOString()
+      };
+    }
+
+    // === RENDER ===
+    function renderRiwayatList(riwayat, container) {
+      if (!Array.isArray(riwayat)) riwayat = [];
+
+      const lastUpdateEl = document.getElementById('lastUpdate');
+      const now = new Date();
+      lastUpdateEl.textContent = `Terakhir diperbarui: ${now.toLocaleTimeString('id-ID', { hour12: false })}`;
+
+      if (riwayat.length === 0) {
+        container.innerHTML = `
+          <div class="riwayat-empty">
+            <span class="material-symbols-outlined" style="font-size:3rem;color:#cbd5e1;display:block;margin-bottom:1rem;">history</span>
+            Belum ada riwayat antrean<br>
+            <small style="color:#94a3b8;margin-top:0.5rem;display:block;">Ambil nomor antrean terlebih dahulu.</small>
+          </div>
+        `;
+        return;
+      }
+
+      // Urutkan: terbaru di atas
+      const sorted = [...riwayat].map(normalizeAntrean).sort((a, b) => {
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+
+      const items = sorted.map(q => {
+        let statusClass = 'status-menunggu';
+        let statusText = 'Menunggu';
+        switch (q.status) {
+          case 'selesai': statusClass = 'status-selesai'; statusText = 'Selesai'; break;
+          case 'batal': statusClass = 'status-batal'; statusText = 'Dibatalkan'; break;
+          case 'dipanggil': statusClass = 'status-dipanggil'; statusText = 'Dipanggil'; break;
+        }
+
+        return `
+          <div class="riwayat-item fade">
+            <div class="riwayat-info">
+              <div><span class="riwayat-no">${q.no}</span></div>
+              <div><strong>${q.nama}</strong></div>
+              <div>
+                <span class="riwayat-jenis">${getJenisLabel(q.jenis)}</span>
+                <span class="riwayat-keluhan">${q.keluhan}</span>
+              </div>
+              <div class="riwayat-time">${formatTime(q.created_at)}</div>
+            </div>
+            <div>
+              <div class="riwayat-status ${statusClass}">${statusText}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = items;
+    }
+
+    // === FETCH DATA ===
+    async function fetchRiwayat() {
+      const listEl = document.getElementById('riwayatList');
+
+      try {
+        // ✅ Coba API dulu
+        listEl.innerHTML = '<div class="riwayat-loading">Mengambil data dari server<span class="loading-dots"></span></div>';
+        
+        const result = await API.get('/antrean'); // API.js harus punya method ini
+        
+        if (result.success && Array.isArray(result.data)) {
+          // Simpan ke localStorage untuk offline
+          localStorage.setItem('riwayat_antrean', JSON.stringify(result.data));
+          renderRiwayatList(result.data, listEl);
+          return true;
+        } else {
+          throw new Error(result.message || 'Respons tidak valid');
+        }
+      } catch (err) {
+        console.warn('[API] Gagal:', err.message);
+        
+        // ✅ Fallback ke localStorage
+        try {
+          const localData = JSON.parse(localStorage.getItem('riwayat_antrean') || '[]');
+          if (Array.isArray(localData) && localData.length > 0) {
+            listEl.innerHTML = '<div class="riwayat-loading">Server tidak tersedia, menggunakan data lokal<span class="loading-dots"></span></div>';
+            setTimeout(() => renderRiwayatList(localData, listEl), 800);
+            return true;
+          }
+        } catch (e) {
+          console.error('[localStorage] Error parse:', e);
+        }
+
+        // ✅ Data benar-benar kosong
+        listEl.innerHTML = `<div class="riwayat-error">
+          <span class="material-symbols-outlined" style="font-size:3rem;display:block;margin-bottom:1rem;">cloud_off</span>
+          Gagal memuat riwayat<br>
+          <small>${err.message || 'Periksa koneksi internet Anda'}</small>
+        </div>`;
+        return false;
+      }
+    }
+
+    // === INIT USER ===
+    (() => {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const userNameEl = document.getElementById('sidebar-user-name');
+      const avatarEl = document.getElementById('sidebar-avatar');
+
+      if (user.nama_lengkap || user.username) {
+        const name = user.nama_lengkap || user.username;
+        userNameEl.textContent = name;
+
+        if (user.foto_profile && avatarEl) {
+          const imgUrl = user.foto_profile.startsWith('http')
+            ? user.foto_profile
+            : `http://localhost:3000${user.foto_profile}`;
+          avatarEl.innerHTML = `<img src="${imgUrl}" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+        } else if (avatarEl) {
+          const initial = (name || 'U').charAt(0).toUpperCase();
+          avatarEl.innerHTML = `<span>${initial}</span>`;
+        }
+      }
+    })();
+
+    // === EVENT HANDLERS ===
+    document.getElementById('hamburgerBtn')?.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('show');
+    });
+
+    document.getElementById('sidebar-logout-btn')?.addEventListener('click', () => {
+      if (confirm('Yakin ingin keluar?')) {
+        localStorage.clear(); // clear semua, termasuk riwayat cache
+        window.location.href = 'login.html';
+      }
+    });
+
+    document.getElementById('refreshBtn')?.addEventListener('click', () => {
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined">progress_activity</span> Memuat...';
+      
+      fetchRiwayat().finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="material-symbols-outlined">refresh</span> Segarkan';
+      });
+    });
+
+    // ✅ REAL-TIME: localStorage change (dari tab lain)
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'riwayat_antrean' || e.key === 'antrean_saat_ini') {
+        console.log('[Real-Time] Perubahan lokal terdeteksi → refresh');
+        fetchRiwayat();
+      }
+    });
+
+    // ✅ AUTO-REFRESH tiap 7 detik (lebih tenang dari 5 detik)
+    setInterval(fetchRiwayat, 7000);
+
+    // ✅ ON LOAD
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchRiwayat();
+    });
+  </script>
+</body>
+</html>

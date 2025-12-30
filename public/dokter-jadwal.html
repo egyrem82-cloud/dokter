@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jadwal Praktik - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .user-details h3 {
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .user-details p {
+      color: #64748b;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+    .schedule-container {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .schedule-form {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #0d9488;
+      color: white;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .schedule-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      position: relative;
+    }
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .schedule-day {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0d9488;
+    }
+    .schedule-time {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .schedule-info h3 {
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+    .schedule-info p {
+      color: #64748b;
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+    .schedule-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .status-buka {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-tutup {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Jadwal Praktik</h1>
+      <p>Atur jadwal praktik Anda</p>
+      
+      <div class="user-info">
+        <div class="user-avatar">D</div>
+        <div class="user-details">
+          <h3 id="dokterName">Dokter</h3>
+          <p id="spesialisasi">Spesialis Umum</p>
+          <p id="dokterEmail">dokter@klinik.com</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="dokter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="dokter-antrean.html" class="nav-link">Antrean</a>
+      <a href="dokter-konsultasi.html" class="nav-link">Konsultasi</a>
+      <a href="dokter-jadwal.html" class="nav-link active">Jadwal</a>
+      <a href="dokter-profil.html" class="nav-link">Profil</a>
+    </div>
+
+    <div class="schedule-container">
+      <h2>Tambah Jadwal Baru</h2>
+      <div class="schedule-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hari</label>
+            <select id="hari">
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis">Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+              <option value="Minggu">Minggu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jam Mulai</label>
+            <input type="time" id="jamMulai" value="08:00">
+          </div>
+          <div class="form-group">
+            <label>Jam Selesai</label>
+            <input type="time" id="jamSelesai" value="17:00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="status">
+            <option value="buka">Buka</option>
+            <option value="tutup">Tutup</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="tambahJadwal()">Tambah Jadwal</button>
+      </div>
+
+      <h2>Jadwal Praktik Saya</h2>
+      <div class="schedule-list" id="scheduleList">
+        <!-- Jadwal akan muncul di sini -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai dokter
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'dokter') {
+      alert('Akses ditolak. Hanya dokter yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Tampilkan info dokter
+    document.getElementById('dokterName').textContent = user.nama_lengkap || user.email || 'Dokter';
+    document.getElementById('spesialisasi').textContent = user.spesialisasi || 'Spesialis Umum';
+    document.getElementById('dokterEmail').textContent = user.email || 'dokter@klinik.com';
+
+    // Fungsi logout
+    function logout() {
+      if (confirm('Yakin ingin logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Fungsi untuk ambil data jadwal
+    async function loadJadwal() {
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/jadwal/${user.id}`, { headers });
+        
+        if (!response.ok) throw new Error('Gagal ambil data jadwal');
+        
+        const jadwal = await response.json();
+        renderJadwal(jadwal);
+
+      } catch (err) {
+        console.error('Load jadwal error:', err);
+        alert('Gagal mengambil data jadwal');
+      }
+    }
+
+    // Fungsi untuk render jadwal
+    function renderJadwal(jadwal) {
+      const container = document.getElementById('scheduleList');
+      
+      if (jadwal.length === 0) {
+        container.innerHTML = `
+          <div class="schedule-card">
+            <h3>Belum ada jadwal</h3>
+            <p>Tambahkan jadwal praktik Anda terlebih dahulu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = jadwal.map(j => `
+        <div class="schedule-card">
+          <div class="schedule-header">
+            <div class="schedule-day">${j.hari}</div>
+            <div class="schedule-time">${j.jam_mulai} - ${j.jam_selesai}</div>
+          </div>
+          <div class="schedule-info">
+            <h3>${user.nama_lengkap || 'Dokter'}</h3>
+            <p><strong>Status:</strong> 
+              <span class="status ${j.status === 'buka' ? 'status-buka' : 'status-tutup'}">
+                ${j.status === 'buka' ? '🟢 Buka' : '🔴 Tutup'}
+              </span>
+            </p>
+            <p><strong>Dibuat:</strong> ${new Date(j.created_at).toLocaleDateString('id-ID')}</p>
+          </div>
+          <div class="schedule-actions">
+            <button class="btn btn-primary" onclick="editJadwal(${j.id})">Edit</button>
+            <button class="btn btn-danger" onclick="hapusJadwal(${j.id})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Fungsi untuk tambah jadwal
+    async function tambahJadwal() {
+      const hari = document.getElementById('hari').value;
+      const jamMulai = document.getElementById('jamMulai').value;
+      const jamSelesai = document.getElementById('jamSelesai').value;
+      const status = document.getElementById('status').value;
+
+      if (!hari || !jamMulai || !jamSelesai) {
+        alert('Harap isi semua field');
+        return;
+      }
+
+      if (jamMulai >= jamSelesai) {
+        alert('Jam selesai harus lebih besar dari jam mulai');
+        return;
+      }
+
+      const jadwal = {
+        hari,
+        jam_mulai: jamMulai,
+        jam_selesai: jamSelesai,
+        status,
+        dokter_id: user.id
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/dokter/jadwal', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(jadwal)
+        });
+
+        if (!response.ok) throw new Error('Gagal tambah jadwal');
+
+        alert('Jadwal berhasil ditambahkan!');
+        document.getElementById('jamMulai').value = '08:00';
+        document.getElementById('jamSelesai').value = '17:00';
+        loadJadwal(); // Refresh data
+      } catch (err) {
+        console.error('Tambah jadwal error:', err);
+        alert('Gagal menambahkan jadwal');
+      }
+    }
+
+    // Fungsi untuk hapus jadwal
+    async function hapusJadwal(id) {
+      if (!confirm('Yakin ingin menghapus jadwal ini?')) return;
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/dokter/jadwal/${id}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Gagal hapus jadwal');
+
+        alert('Jadwal berhasil dihapus!');
+        loadJadwal(); // Refresh data
+      } catch (err) {
+        console.error('Hapus jadwal error:', err);
+        alert('Gagal menghapus jadwal');
+      }
+    }
+
+    // Fungsi untuk edit jadwal
+    function editJadwal(id) {
+      alert('Fitur edit jadwal akan segera hadir');
+    }
+
+    // Load data saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', loadJadwal);
+  </script>
+</body>
+</html>

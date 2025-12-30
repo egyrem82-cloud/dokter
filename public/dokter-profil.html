@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profil Dokter - Dyraadoc</title>
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .header h1 {
+      color: #0d9488;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .user-details h3 {
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .user-details p {
+      color: #64748b;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .nav-link.active {
+      background: #0d9488;
+      color: white;
+    }
+    .nav-link:hover {
+      background: #cbd5e1;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+    .profile-container {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(13, 148, 136, 0.1);
+    }
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .profile-info h2 {
+      color: #0d9488;
+      margin-bottom: 1rem;
+    }
+    .profile-info p {
+      color: #64748b;
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+    .profile-form {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #0d9488;
+      color: white;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .change-password {
+      background: #fef2f2;
+      border-left: 4px solid #ef4444;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .change-password h3 {
+      color: #ef4444;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Profil Saya</h1>
+      <p>Kelola informasi pribadi Anda</p>
+      
+      <div class="user-info">
+        <div class="user-avatar">D</div>
+        <div class="user-details">
+          <h3 id="dokterName">Dokter</h3>
+          <p id="spesialisasi">Spesialis Umum</p>
+          <p id="dokterEmail">dokter@klinik.com</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="dokter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="dokter-antrean.html" class="nav-link">Antrean</a>
+      <a href="dokter-konsultasi.html" class="nav-link">Konsultasi</a>
+      <a href="dokter-jadwal.html" class="nav-link">Jadwal</a>
+      <a href="dokter-profil.html" class="nav-link active">Profil</a>
+    </div>
+
+    <div class="profile-container">
+      <div class="profile-card">
+        <div class="profile-avatar">D</div>
+        <div class="profile-info">
+          <h2 id="profileName">Dokter</h2>
+          <p><strong>Spesialisasi:</strong> <span id="profileSpesialisasi">Umum</span></p>
+          <p><strong>Email:</strong> <span id="profileEmail">dokter@klinik.com</span></p>
+          <p><strong>Status:</strong> <span id="profileStatus">🟢 Online</span></p>
+          <p><strong>ID Dokter:</strong> <span id="profileId">001</span></p>
+        </div>
+      </div>
+
+      <h2>Edit Profil</h2>
+      <div class="profile-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="namaLengkap" placeholder="dr. Haryo Hadiatho">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="dokter@klinik.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Spesialisasi</label>
+            <input type="text" id="spesialisasiEdit" placeholder="Spesialis Umum">
+          </div>
+          <div class="form-group">
+            <label>SIP</label>
+            <input type="text" id="sip" placeholder="Nomor SIP">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="updateProfile()">Simpan Perubahan</button>
+      </div>
+
+      <div class="change-password">
+        <h3>Ganti Password</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password Lama</label>
+            <input type="password" id="passwordLama" placeholder="Masukkan password lama">
+          </div>
+          <div class="form-group">
+            <label>Password Baru</label>
+            <input type="password" id="passwordBaru" placeholder="Masukkan password baru">
+          </div>
+        </div>
+        <button class="btn btn-danger" onclick="gantiPassword()">Ganti Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cek apakah user login sebagai dokter
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token || user.role !== 'dokter') {
+      alert('Akses ditolak. Hanya dokter yang bisa mengakses halaman ini.');
+      window.location.href = 'login.html';
+      exit;
+    }
+
+    // Tampilkan info dokter
+    document.getElementById('dokterName').textContent = user.nama_lengkap || user.email || 'Dokter';
+    document.getElementById('spesialisasi').textContent = user.spesialisasi || 'Spesialis Umum';
+    document.getElementById('dokterEmail').textContent = user.email || 'dokter@klinik.com';
+
+    // Tampilkan info profil
+    document.getElementById('profileName').textContent = user.nama_lengkap || 'Dokter';
+    document.getElementById('profileSpesialisasi').textContent = user.spesialisasi || 'Umum';
+    document.getElementById('profileEmail').textContent = user.email || 'dokter@klinik.com';
+    document.getElementById('profileId').textContent = user.id || '001';
+
+    // Isi form dengan data user
+    document.getElementById('namaLengkap').value = user.nama_lengkap || '';
+    document.getElementById('email').value = user.email || '';
+    document.getElementById('spesialisasiEdit').value = user.spesialisasi || '';
+    document.getElementById('sip').value = user.sip || '';
+
+    // Fungsi logout
+    function logout() {
+      if (confirm('Yakin ingin logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Fungsi untuk update profil
+    async function updateProfile() {
+      const namaLengkap = document.getElementById('namaLengkap').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const spesialisasi = document.getElementById('spesialisasiEdit').value.trim();
+      const sip = document.getElementById('sip').value.trim();
+
+      if (!namaLengkap || !email) {
+        alert('Nama lengkap dan email wajib diisi');
+        return;
+      }
+
+      const profileData = {
+        nama_lengkap: namaLengkap,
+        email: email,
+        spesialisasi: spesialisasi,
+        sip: sip
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/dokter/profile', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(profileData)
+        });
+
+        if (!response.ok) throw new Error('Gagal update profil');
+
+        alert('Profil berhasil diperbarui!');
+        
+        // Update localStorage
+        const updatedUser = { ...user, ...profileData };
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+        
+        // Refresh halaman
+        location.reload();
+      } catch (err) {
+        console.error('Update profile error:', err);
+        alert('Gagal memperbarui profil');
+      }
+    }
+
+    // Fungsi untuk ganti password
+    async function gantiPassword() {
+      const passwordLama = document.getElementById('passwordLama').value;
+      const passwordBaru = document.getElementById('passwordBaru').value;
+
+      if (!passwordLama || !passwordBaru) {
+        alert('Password lama dan baru wajib diisi');
+        return;
+      }
+
+      if (passwordBaru.length < 6) {
+        alert('Password baru minimal 6 karakter');
+        return;
+      }
+
+      const passwordData = {
+        password_lama: passwordLama,
+        password_baru: passwordBaru
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/dokter/password', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(passwordData)
+        });
+
+        if (!response.ok) throw new Error('Gagal ganti password');
+
+        alert('Password berhasil diganti!');
+        
+        // Kosongkan form
+        document.getElementById('passwordLama').value = '';
+        document.getElementById('passwordBaru').value = '';
+      } catch (err) {
+        console.error('Ganti password error:', err);
+        alert('Gagal mengganti password');
+      }
+    }
+
+    // Load data saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Profil dokter dimuat');
+    });
+  </script>
+</body>
+</html>

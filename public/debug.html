@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔧 Advanced Debug Panel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .card { background: white; padding: 20px; border-radius: 12px; margin: 15px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    h1 { color: white; margin-bottom: 20px; }
+    h3 { color: #667eea; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+    button { padding: 12px 20px; margin: 5px; cursor: pointer; border: none; border-radius: 6px; font-weight: 600; transition: all 0.3s; }
+    .btn-danger { background: #ef4444; color: white; }
+    .btn-danger:hover { background: #dc2626; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(239,68,68,0.4); }
+    .btn-success { background: #10b981; color: white; }
+    .btn-success:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(16,185,129,0.4); }
+    .btn-info { background: #3b82f6; color: white; }
+    .btn-info:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59,130,246,0.4); }
+    .btn-warning { background: #f59e0b; color: white; }
+    .btn-warning:hover { background: #d97706; transform: translateY(-2px); }
+    .btn-secondary { background: #8b5cf6; color: white; }
+    .btn-secondary:hover { background: #7c3aed; transform: translateY(-2px); }
+    pre { background: #f5f5f5; padding: 15px; border-radius: 6px; overflow-x: auto; border-left: 4px solid #667eea; font-size: 13px; line-height: 1.5; max-height: 300px; overflow-y: auto; }
+    .status-box { padding: 15px; border-radius: 6px; margin: 10px 0; }
+    .status-ok { background: #d1fae5; border-left: 4px solid #10b981; color: #065f46; }
+    .status-error { background: #fee2e2; border-left: 4px solid #ef4444; color: #7f1d1d; }
+    .status-warning { background: #fef3c7; border-left: 4px solid #f59e0b; color: #78350f; }
+    .section { margin-bottom: 20px; }
+    .button-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .input-group { margin: 10px 0; }
+    input, select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; max-width: 300px; }
+    textarea { padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; font-family: monospace; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; color: #333; }
+    .alert { padding: 12px; border-radius: 6px; margin: 10px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .console-log { background: #1e1e1e; color: #00ff00; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto; }
+    .log-item { margin: 5px 0; }
+    .log-info { color: #00ff00; }
+    .log-error { color: #ff4444; }
+    .log-warn { color: #ffaa00; }
+    .tab-buttons { display: flex; gap: 5px; margin-bottom: 15px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 15px; background: #e0e7ff; border: 2px solid #667eea; color: #667eea; cursor: pointer; border-radius: 6px; font-weight: 600; }
+    .tab-btn.active { background: #667eea; color: white; }
+    .api-endpoint { background: #f9fafb; padding: 10px; border-radius: 6px; margin: 5px 0; border-left: 3px solid #3b82f6; }
+    .env-var { background: #f0fdf4; padding: 10px; border-radius: 6px; margin: 5px 0; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔧 Advanced Debug Panel - Professional Diagnostics</h1>
+    
+    <!-- Tab Navigation -->
+    <div class="card">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab('status')">📊 Status</button>
+        <button class="tab-btn" onclick="showTab('storage')">💾 Storage</button>
+        <button class="tab-btn" onclick="showTab('network')">🌐 Network</button>
+        <button class="tab-btn" onclick="showTab('console')">📝 Console</button>
+        <button class="tab-btn" onclick="showTab('api')">🔗 API Tester</button>
+        <button class="tab-btn" onclick="showTab('profile')">👤 Profile</button>
+        <button class="tab-btn" onclick="showTab('env')">⚙️ Environment</button>
+      </div>
+    </div>
+
+    <!-- STATUS TAB -->
+    <div id="status-tab" class="card" style="display: block;">
+      <h3>📊 System Status</h3>
+      <div id="statusPanel"></div>
+      <div class="button-group" style="margin-top: 15px;">
+        <button class="btn-success" onclick="refreshDisplay()">🔄 Refresh All</button>
+        <button class="btn-warning" onclick="performHealthCheck()">❤️ Health Check</button>
+      </div>
+    </div>
+
+    <!-- STORAGE TAB -->
+    <div id="storage-tab" class="card" style="display: none;">
+      <h3>💾 Storage Contents</h3>
+      
+      <div class="section">
+        <label><strong>localStorage</strong></label>
+        <pre id="localStorageContent">Loading...</pre>
+        <button class="btn-danger" onclick="clearLocalStorage()">🗑️ Clear localStorage</button>
+      </div>
+
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+
+      <div class="section">
+        <label><strong>sessionStorage</strong></label>
+        <pre id="sessionStorageContent">Loading...</pre>
+        <button class="btn-danger" onclick="clearSessionStorage()">🗑️ Clear sessionStorage</button>
+      </div>
+
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+
+      <div class="section">
+        <label><strong>Cookies</strong></label>
+        <pre id="cookiesContent">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>IndexedDB</strong></label>
+        <pre id="indexeddbContent">Loading...</pre>
+      </div>
+    </div>
+
+    <!-- NETWORK TAB -->
+    <div id="network-tab" class="card" style="display: none;">
+      <h3>🌐 Network & API Status</h3>
+      
+      <div class="section">
+        <label><strong>Configured Endpoints</strong></label>
+        <div id="endpointsList"></div>
+      </div>
+
+      <div class="section">
+        <label><strong>Server Health</strong></label>
+        <button class="btn-info" onclick="checkServerHealth()">🏥 Check Server</button>
+        <pre id="serverHealthStatus" style="margin-top: 10px;">Not checked yet...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>API Connectivity</strong></label>
+        <button class="btn-info" onclick="testAllEndpoints()">🧪 Test All Endpoints</button>
+        <pre id="apiTestResults" style="margin-top: 10px;">Not tested yet...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>Network Info</strong></label>
+        <pre id="networkInfo">Loading...</pre>
+      </div>
+    </div>
+
+    <!-- CONSOLE TAB -->
+    <div id="console-tab" class="card" style="display: none;">
+      <h3>📝 Console Logger</h3>
+      
+      <div class="section">
+        <button class="btn-info" onclick="startConsoleCapture()">▶️ Start Capture</button>
+        <button class="btn-warning" onclick="stopConsoleCapture()">⏹️ Stop Capture</button>
+        <button class="btn-danger" onclick="clearConsoleLog()">🗑️ Clear Log</button>
+      </div>
+
+      <div class="console-log" id="consoleLog">Console output will appear here...</div>
+
+      <div class="section" style="margin-top: 15px;">
+        <label><strong>Execute Custom JS</strong></label>
+        <textarea id="customCode" rows="5" placeholder="Enter JavaScript code here...">// Example: console.log('Hello World')
+localStorage.getItem('token')</textarea>
+        <button class="btn-secondary" onclick="executeCustomCode()" style="margin-top: 10px;">Execute</button>
+      </div>
+    </div>
+
+    <!-- API TESTER TAB -->
+    <div id="api-tab" class="card" style="display: none;">
+      <h3>🔗 API Tester</h3>
+      
+      <div class="section">
+        <label><strong>API Endpoint</strong></label>
+        <select id="apiEndpoint" style="width: 100%;">
+          <option value="">-- Select Endpoint --</option>
+          <option value="/api/auth/profile">GET /api/auth/profile</option>
+          <option value="/api/doctors">GET /api/doctors</option>
+          <option value="/api/chat/list">GET /api/chat/list</option>
+          <option value="/api/antrean">GET /api/antrean</option>
+          <option value="custom">Custom URL</option>
+        </select>
+      </div>
+
+      <div class="section" id="customUrlSection" style="display: none;">
+        <label><strong>Custom URL</strong></label>
+        <input type="text" id="customUrl" placeholder="http://localhost:3000/api/...">
+      </div>
+
+      <div class="section">
+        <label><strong>Method</strong></label>
+        <select id="apiMethod">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <label><strong>Request Body (JSON)</strong></label>
+        <textarea id="apiBody" rows="5" placeholder="{}"></textarea>
+      </div>
+
+      <div class="section">
+        <button class="btn-success" onclick="sendAPIRequest()">📤 Send Request</button>
+      </div>
+
+      <div class="section">
+        <label><strong>Response</strong></label>
+        <pre id="apiResponse">No response yet...</pre>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="profile-tab" class="card" style="display: none;">
+      <h3>👤 User Profile Debug</h3>
+      
+      <div class="section">
+        <label><strong>Stored User Data</strong></label>
+        <pre id="userDataStored">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>Stored Token</strong></label>
+        <pre id="tokenDataStored">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>Token Analysis</strong></label>
+        <pre id="tokenAnalysis">No token...</pre>
+      </div>
+
+      <div class="section">
+        <button class="btn-success" onclick="testLoginAPI()">🧪 Generate Test Token</button>
+        <button class="btn-info" onclick="fetchUserProfile()">📥 Fetch Profile from Server</button>
+      </div>
+    </div>
+
+    <!-- ENVIRONMENT TAB -->
+    <div id="env-tab" class="card" style="display: none;">
+      <h3>⚙️ Environment & Configuration</h3>
+      
+      <div class="section">
+        <label><strong>Browser Info</strong></label>
+        <pre id="browserInfo">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>Application Config</strong></label>
+        <pre id="appConfig">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <label><strong>Memory Usage</strong></label>
+        <pre id="memoryInfo">Loading...</pre>
+      </div>
+
+      <div class="section">
+        <button class="btn-info" onclick="updateEnvironmentInfo()">🔄 Refresh Environment</button>
+      </div>
+    </div>
+
+    <!-- Token Info (Always Visible) -->
+    <div class="card">
+      <h3>🔐 Token Information</h3>
+      <div id="tokenInfo"></div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <h3>⚡ Quick Actions</h3>
+      <div class="button-group">
+        <button class="btn-info" onclick="window.location.href='login.html'">🔐 Login Page</button>
+        <button class="btn-info" onclick="window.location.href='dashboard.html'">📊 Dashboard</button>
+        <button class="btn-info" onclick="window.location.href='settings.html'">⚙️ Settings</button>
+        <button class="btn-info" onclick="window.open(window.location.origin)">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    let consoleCapturingLogs = [];
+    let isCapturingConsole = false;
+
+    // Tab Switching
+    function showTab(tabName) {
+      document.querySelectorAll('[id$="-tab"]').forEach(el => el.style.display = 'none');
+      document.getElementById(tabName + '-tab').style.display = 'block';
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Logger Functions
+    function addConsoleLog(message, type = 'info') {
+      const timestamp = new Date().toLocaleTimeString();
+      const logClass = type === 'error' ? 'log-error' : type === 'warn' ? 'log-warn' : 'log-info';
+      const logDiv = document.getElementById('consoleLog');
+      const item = document.createElement('div');
+      item.className = `log-item ${logClass}`;
+      item.textContent = `[${timestamp}] ${message}`;
+      logDiv.appendChild(item);
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    function startConsoleCapture() {
+      isCapturingConsole = true;
+      consoleCapturingLogs = [];
+      const originalLog = console.log;
+      const originalError = console.error;
+      const originalWarn = console.warn;
+
+      console.log = (...args) => {
+        originalLog(...args);
+        addConsoleLog(args.join(' '), 'info');
+      };
+      console.error = (...args) => {
+        originalError(...args);
+        addConsoleLog(args.join(' '), 'error');
+      };
+      console.warn = (...args) => {
+        originalWarn(...args);
+        addConsoleLog(args.join(' '), 'warn');
+      };
+      addConsoleLog('✅ Console capture started', 'info');
+    }
+
+    function stopConsoleCapture() {
+      isCapturingConsole = false;
+      console.log = console.log.bind(window.console);
+      addConsoleLog('⏹️ Console capture stopped', 'info');
+    }
+
+    function clearConsoleLog() {
+      document.getElementById('consoleLog').innerHTML = 'Console cleared...';
+      consoleCapturingLogs = [];
+    }
+
+    function executeCustomCode() {
+      const code = document.getElementById('customCode').value;
+      try {
+        const result = eval(code);
+        addConsoleLog(`Result: ${JSON.stringify(result)}`, 'info');
+        document.getElementById('apiResponse').textContent = JSON.stringify(result, null, 2);
+      } catch (err) {
+        addConsoleLog(`Error: ${err.message}`, 'error');
+        alert('Error: ' + err.message);
+      }
+    }
+
+    // Storage Functions
+    function refreshDisplay() {
+      const storage = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        storage[key] = localStorage.getItem(key);
+      }
+      document.getElementById('localStorageContent').textContent = JSON.stringify(storage, null, 2);
+
+      const sessionStorage2 = {};
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        sessionStorage2[key] = sessionStorage.getItem(key);
+      }
+      document.getElementById('sessionStorageContent').textContent = JSON.stringify(sessionStorage2, null, 2);
+
+      updateStatus();
+      updateTokenInfo();
+      updateCookies();
+      updateIndexedDB();
+      updateNetworkInfo();
+    }
+
+    function updateStatus() {
+      const token = localStorage.getItem('token');
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      let html = '';
+
+      if (!token && !user.id) {
+        html = '<div class="status-error">❌ Not logged in - localStorage is empty</div>';
+      } else if (token && user.id) {
+        html = `<div class="status-ok">✅ Logged in as: <strong>${user.nama_lengkap || user.email}</strong></div>`;
+        html += `<div class="status-ok">Token length: ${token.length} chars</div>`;
+        html += `<div class="status-ok">Email: ${user.email || 'N/A'}</div>`;
+        html += `<div class="status-ok">Role: ${user.role || 'N/A'}</div>`;
+      } else {
+        html = '<div class="status-warning">⚠️ Partial data - token or user missing</div>';
+      }
+
+      document.getElementById('statusPanel').innerHTML = html;
+    }
+
+    function updateTokenInfo() {
+      const token = localStorage.getItem('token');
+      let html = '';
+
+      if (!token) {
+        html = '<div class="status-error">No token stored</div>';
+      } else {
+        html = `<div class="status-ok">✅ Token stored (${token.length} chars)</div>`;
+        html += `<div><strong>Token Preview:</strong></div>`;
+        html += `<pre>${token.substring(0, 80)}...</pre>`;
+        
+        // Try to decode JWT
+        try {
+          const parts = token.split('.');
+          if (parts.length === 3) {
+            html += '<div class="status-ok">✅ Valid JWT format</div>';
+            try {
+              const payload = JSON.parse(atob(parts[1]));
+              html += '<div><strong>Decoded Payload:</strong></div>';
+              html += `<pre>${JSON.stringify(payload, null, 2)}</pre>`;
+            } catch (e) {
+              html += '<div class="status-warning">⚠️ Could not decode payload</div>';
+            }
+          } else {
+            html += `<div class="status-error">❌ Invalid JWT (${parts.length} parts)</div>`;
+          }
+        } catch (e) {
+          html += `<div class="status-error">❌ Error: ${e.message}</div>`;
+        }
+      }
+
+      document.getElementById('tokenInfo').innerHTML = html;
+    }
+
+    function updateCookies() {
+      const cookies = document.cookie ? document.cookie.split('; ').reduce((acc, cookie) => {
+        const [name, ...rest] = cookie.split('=');
+        acc[name] = rest.join('=');
+        return acc;
+      }, {}) : {};
+      
+      document.getElementById('cookiesContent').textContent = Object.keys(cookies).length > 0 
+        ? JSON.stringify(cookies, null, 2) 
+        : '(No cookies found)';
+    }
+
+    function updateIndexedDB() {
+      if (!window.indexedDB) {
+        document.getElementById('indexeddbContent').textContent = '(IndexedDB not supported)';
+        return;
+      }
+
+      const dbRequest = indexedDB.databases?.();
+      if (dbRequest && typeof dbRequest.then === 'function') {
+        dbRequest.then(dbs => {
+          document.getElementById('indexeddbContent').textContent = dbs.length > 0 
+            ? JSON.stringify(dbs, null, 2)
+            : '(No IndexedDB databases)';
+        }).catch(() => {
+          document.getElementById('indexeddbContent').textContent = '(Could not access IndexedDB)';
+        });
+      } else {
+        document.getElementById('indexeddbContent').textContent = '(IndexedDB access method not available)';
+      }
+    }
+
+    function updateNetworkInfo() {
+      const info = {
+        'User Agent': navigator.userAgent,
+        'Language': navigator.language,
+        'Online': navigator.onLine ? 'Yes' : 'No',
+        'Memory (if available)': navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'N/A',
+        'CPU Cores': navigator.hardwareConcurrency || 'N/A',
+        'Connection Type': navigator.connection?.effectiveType || 'N/A'
+      };
+      document.getElementById('networkInfo').textContent = JSON.stringify(info, null, 2);
+    }
+
+    function updateEndpointsList() {
+      const endpoints = [
+        '/api/auth/profile',
+        '/api/doctors',
+        '/api/chat/list',
+        '/api/antrean',
+        '/api/users/profile',
+        '/api/auth/logout'
+      ];
+      
+      let html = '';
+      endpoints.forEach(ep => {
+        html += `<div class="api-endpoint"><code>${ep}</code></div>`;
+      });
+      document.getElementById('endpointsList').innerHTML = html;
+    }
+
+    async function checkServerHealth() {
+      const statusEl = document.getElementById('serverHealthStatus');
+      statusEl.textContent = '⏳ Checking...';
+      
+      try {
+        const response = await fetch(API_BASE.replace('/api', '') + '/health', {
+          method: 'GET',
+          timeout: 5000
+        });
+        
+        if (response.ok) {
+          statusEl.textContent = '✅ Server is healthy\n' + JSON.stringify(await response.json(), null, 2);
+        } else {
+          statusEl.textContent = `⚠️ Server responded with status ${response.status}`;
+        }
+      } catch (err) {
+        statusEl.textContent = `❌ Server error: ${err.message}`;
+      }
+    }
+
+    async function testAllEndpoints() {
+      const resultsEl = document.getElementById('apiTestResults');
+      resultsEl.textContent = '⏳ Testing all endpoints...';
+      
+      const endpoints = [
+        { method: 'GET', url: '/api/doctors' },
+        { method: 'GET', url: '/api/auth/profile' }
+      ];
+
+      const results = [];
+      for (const ep of endpoints) {
+        try {
+          const response = await fetch(API_BASE + ep.url, {
+            method: ep.method,
+            headers: {
+              'Authorization': `Bearer ${localStorage.getItem('token') || 'NO_TOKEN'}`
+            }
+          });
+          
+          results.push({
+            endpoint: `${ep.method} ${ep.url}`,
+            status: response.status,
+            ok: response.ok,
+            statusText: response.statusText
+          });
+        } catch (err) {
+          results.push({
+            endpoint: `${ep.method} ${ep.url}`,
+            error: err.message
+          });
+        }
+      }
+      
+      resultsEl.textContent = JSON.stringify(results, null, 2);
+    }
+
+    async function sendAPIRequest() {
+      const endpoint = document.getElementById('apiEndpoint').value;
+      const method = document.getElementById('apiMethod').value;
+      const bodyText = document.getElementById('apiBody').value;
+      const customUrl = document.getElementById('customUrl').value;
+      const responseEl = document.getElementById('apiResponse');
+
+      if (!endpoint && !customUrl) {
+        alert('⚠️ Select endpoint or enter custom URL');
+        return;
+      }
+
+      const url = endpoint === 'custom' ? customUrl : (API_BASE + endpoint);
+      
+      try {
+        const options = {
+          method: method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+          }
+        };
+
+        if (bodyText && method !== 'GET') {
+          options.body = bodyText;
+        }
+
+        responseEl.textContent = '⏳ Sending request...';
+        const response = await fetch(url, options);
+        const data = await response.json();
+
+        responseEl.textContent = JSON.stringify({
+          status: response.status,
+          statusText: response.statusText,
+          data: data
+        }, null, 2);
+
+        addConsoleLog(`✅ API Request successful: ${response.status}`, 'info');
+      } catch (err) {
+        responseEl.textContent = `❌ Error: ${err.message}`;
+        addConsoleLog(`❌ API Request failed: ${err.message}`, 'error');
+      }
+    }
+
+    async function fetchUserProfile() {
+      try {
+        const response = await fetch(API_BASE + '/auth/profile', {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server returned ${response.status}`);
+        }
+
+        const profile = await response.json();
+        document.getElementById('userDataStored').textContent = JSON.stringify(profile, null, 2);
+        addConsoleLog('✅ Profile fetched successfully', 'info');
+      } catch (err) {
+        document.getElementById('userDataStored').textContent = `❌ Error: ${err.message}`;
+        addConsoleLog(`❌ Profile fetch failed: ${err.message}`, 'error');
+      }
+    }
+
+    function clearLocalStorage() {
+      if (confirm('⚠️ Clear all localStorage? You will need to login again.')) {
+        localStorage.clear();
+        addConsoleLog('✅ localStorage cleared', 'info');
+        refreshDisplay();
+        alert('✅ localStorage cleared');
+      }
+    }
+
+    function clearSessionStorage() {
+      if (confirm('⚠️ Clear all sessionStorage?')) {
+        sessionStorage.clear();
+        addConsoleLog('✅ sessionStorage cleared', 'info');
+        refreshDisplay();
+        alert('✅ sessionStorage cleared');
+      }
+    }
+
+    async function testLoginAPI() {
+      try {
+        const response = await fetch(API_BASE + '/auth/test-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const result = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(result.error || 'Test login failed');
+        }
+
+        localStorage.setItem('user', JSON.stringify(result.user));
+        localStorage.setItem('token', result.token);
+
+        addConsoleLog(`✅ Test token generated`, 'info');
+        alert(`✅ Test login successful!\n\nUser: ${result.user.nama_lengkap}\nToken length: ${result.token.length}`);
+        
+        refreshDisplay();
+      } catch (err) {
+        addConsoleLog(`❌ Test login failed: ${err.message}`, 'error');
+        alert(`❌ Test login failed: ${err.message}`);
+      }
+    }
+
+    function performHealthCheck() {
+      const checks = {
+        localStorage: localStorage.length > 0 ? '✅' : '❌',
+        sessionStorage: sessionStorage.length > 0 ? '⚠️' : '✅ (empty)',
+        token: localStorage.getItem('token') ? '✅' : '❌',
+        user: localStorage.getItem('user') ? '✅' : '❌',
+        cookies: document.cookie ? '✅' : '❌',
+        online: navigator.onLine ? '✅' : '❌'
+      };
+
+      alert(`Health Check Results:\n${JSON.stringify(checks, null, 2)}`);
+    }
+
+    function updateEnvironmentInfo() {
+      const browserInfo = {
+        'Browser': navigator.userAgent.split(' ').slice(-1)[0],
+        'Platform': navigator.platform,
+        'Language': navigator.languages[0],
+        'Screen Size': `${screen.width}x${screen.height}`,
+        'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone
+      };
+
+      const appConfig = {
+        'API Base': API_BASE,
+        'Location': window.location.href,
+        'Protocol': window.location.protocol,
+        'Hostname': window.location.hostname,
+        'Port': window.location.port || 'default'
+      };
+
+      document.getElementById('browserInfo').textContent = JSON.stringify(browserInfo, null, 2);
+      document.getElementById('appConfig').textContent = JSON.stringify(appConfig, null, 2);
+
+      if (performance.memory) {
+        const memory = {
+          'Used JS Memory': `${(performance.memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
+          'Total JS Memory': `${(performance.memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
+          'Memory Limit': `${(performance.memory.jsHeapSizeLimit / 1048576).toFixed(2)} MB`
+        };
+        document.getElementById('memoryInfo').textContent = JSON.stringify(memory, null, 2);
+      } else {
+        document.getElementById('memoryInfo').textContent = '(Memory API not available)';
+      }
+    }
+
+    // API endpoint selector
+    document.addEventListener('DOMContentLoaded', () => {
+      const endpointSelect = document.getElementById('apiEndpoint');
+      if (endpointSelect) {
+        endpointSelect.addEventListener('change', (e) => {
+          document.getElementById('customUrlSection').style.display = 
+            e.target.value === 'custom' ? 'block' : 'none';
+        });
+      }
+
+      refreshDisplay();
+      updateEndpointsList();
+      updateEnvironmentInfo();
+    });
+  </script>
+</body>
+</html>

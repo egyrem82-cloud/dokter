@@ -6,7 +6,6 @@
   <title>Dyraadoc • Klinik Asy-Syifa Husada - Takeran, Magetan</title>
   <meta name="description" content="Pelayanan kesehatan terpercaya di Takeran, Magetan — Cepat, Aman, dan Penuh Keikhlasan.">
   
-  <!-- ✅ FIXED: HAPUS SEMUA SPASI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +14,6 @@
   <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
   
   <style>
-    /* ========================================
-       🌿 HOME.CSS — Google UI Style (Embedded)
-       ======================================== */
     * {
       margin: 0;
       padding: 0;
@@ -35,6 +31,7 @@
       --card-bg: #ffffff;
       --shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
       --shadow-hover: 0 8px 20px rgba(13, 148, 136, 0.15);
+      --shadow-lg: 0 10px 40px rgba(13, 148, 136, 0.1);
       --radius: 16px;
     }
 
@@ -44,7 +41,6 @@
       color: #1e293b;
       line-height: 1.6;
       overflow-x: hidden;
-      padding-bottom: 80px;
     }
 
     /* Navbar */
@@ -70,6 +66,7 @@
       font-size: 1.3rem;
       color: var(--secondary);
       transition: transform 0.3s;
+      text-decoration: none;
     }
 
     .nav-brand:hover {
@@ -108,6 +105,81 @@
       transform: translateY(-2px);
     }
 
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--secondary);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: white;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+      transition: right 0.3s;
+      z-index: 1000;
+      padding: 2rem;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--gray-light);
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-menu-links a {
+      padding: 1rem;
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 600;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu-links a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 999;
+    }
+
+    .menu-overlay.active {
+      display: block;
+    }
+
     /* Buttons */
     .btn {
       padding: 10px 20px;
@@ -121,6 +193,7 @@
       transition: all 0.3s;
       border: none;
       font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
     }
 
     .btn-outline {
@@ -330,7 +403,144 @@
       line-height: 1.6;
     }
 
-    /* Contact */
+    /* Lokasi Section */
+    .lokasi-foto {
+      padding: 4rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .lokasi-foto h2 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .lokasi-foto h2 .title-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lokasi-foto h2 .title-underline {
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      margin: 0.75rem auto 0;
+    }
+
+    .lokasi-card {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(13, 148, 136, 0.1);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .lokasi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(13, 148, 136, 0.18);
+    }
+
+    .lokasi-image {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lokasi-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .lokasi-image:hover img {
+      transform: scale(1.1);
+    }
+
+    .maps-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.2));
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .maps-button {
+      background: rgba(13, 148, 136, 0.9);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .maps-button:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .lokasi-info {
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .lokasi-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .lokasi-info p {
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .lokasi-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-item .material-symbols-outlined {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    .gps-info {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* Contact Section */
     .contact-section {
       padding: 4rem 5%;
       background: linear-gradient(135deg, var(--primary-light) 0%, #dbeafe 100%);
@@ -355,7 +565,7 @@
       background: white;
       padding: 3rem;
       border-radius: var(--radius);
-      box-shadow: 0 8px 30px rgba(13, 148, 136, 0.12);
+      box-shadow: var(--shadow-lg);
       position: relative;
       border: 2px solid rgba(13, 148, 136, 0.1);
     }
@@ -476,16 +686,8 @@
       }
     }
 
-    .ticker-content a {
-      color: #e0f2fe;
-      text-decoration: none;
+    .ticker-content span {
       margin: 0 25px;
-      transition: color 0.3s;
-    }
-
-    .ticker-content a:hover {
-      color: white;
-      text-decoration: underline;
     }
 
     /* Assistant Panel */
@@ -558,6 +760,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      font-family: 'Inter', sans-serif;
     }
 
     .assistant-btn:hover {
@@ -582,6 +785,7 @@
       background: linear-gradient(135deg, var(--secondary), #0369a1);
       color: white;
       margin-top: 4rem;
+      margin-bottom: 60px;
       position: relative;
       overflow: hidden;
     }
@@ -601,18 +805,6 @@
       font-size: 1rem;
     }
 
-    .footer a {
-      color: #67e8f9;
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.3s;
-    }
-
-    .footer a:hover {
-      color: white;
-      text-decoration: underline;
-    }
-
     /* Material Icons */
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -626,7 +818,29 @@
     }
 
     /* Responsive */
+    @media (max-width: 992px) {
+      .lokasi-card {
+        flex-direction: column;
+      }
+
+      .lokasi-image {
+        width: 100%;
+      }
+
+      .lokasi-image img {
+        border-radius: 16px 16px 0 0;
+      }
+    }
+
     @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
       .hero {
         flex-direction: column;
         text-align: center;
@@ -642,8 +856,8 @@
         height: 280px;
       }
 
-      .nav-links {
-        display: none;
+      .hero-cta {
+        justify-content: center;
       }
 
       .info-grid,
@@ -659,6 +873,15 @@
         bottom: 80px;
         right: 15px;
       }
+
+      .assistant-bubble {
+        max-width: 220px;
+      }
+
+      .assistant-actions {
+        flex-direction: column;
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -667,7 +890,7 @@
   <div id="assistant-panel" class="assistant-panel">
     <div class="assistant-avatar">🌿</div>
     <div class="assistant-bubble">
-      Assalamu’alaikum, ada yang bisa <strong>Dyraadoc</strong> bantu?
+      Assalamu'alaikum, ada yang bisa <strong>Dyraadoc</strong> bantu?
     </div>
     <div class="assistant-actions">
       <button class="assistant-btn" onclick="showJadwal()">
@@ -679,12 +902,39 @@
     </div>
   </div>
 
+  <!-- Mobile Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMobileMenu()"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="nav-brand">
+        <img src="assets/img/logo.jpg" alt="Logo" class="logo" />
+        <span>Asy-Syifa</span>
+      </div>
+      <button class="hamburger" onclick="closeMobileMenu()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="mobile-menu-links">
+      <a href="jadwal-dokter.html">
+        <span class="material-symbols-outlined">event</span> Jadwal Dokter
+      </a>
+      <a href="login.html">
+        <span class="material-symbols-outlined">login</span> Masuk
+      </a>
+      <a href="daftar.html">
+        <span class="material-symbols-outlined">person_add</span> Daftar
+      </a>
+    </div>
+  </div>
+
   <!-- Navbar -->
   <nav class="navbar">
-    <div class="nav-brand">
+    <a href="index.html" class="nav-brand">
       <img src="assets/img/logo.jpg" alt="Logo Asy-Syifa Husada" class="logo" />
       <span>Klinik Asy-Syifa Husada</span>
-    </div>
+    </a>
     <div class="nav-links">
       <a href="jadwal-dokter.html" class="nav-link">
         <span class="material-symbols-outlined">event</span> Jadwal Dokter
@@ -696,6 +946,9 @@
         <span class="material-symbols-outlined">person_add</span> Daftar
       </a>
     </div>
+    <button class="hamburger" onclick="openMobileMenu()">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
   </nav>
 
   <!-- Hero Section -->
@@ -745,6 +998,58 @@
     </div>
   </section>
 
+  <!-- Lokasi Section -->
+  <section class="lokasi-foto">
+    <h2>
+      <span class="title-gradient">Lokasi Kami</span>
+      <span class="title-underline"></span>
+    </h2>
+
+    <div class="lokasi-card">
+      <a href="https://maps.app.goo.gl/XK9jJxQwY8QvZvHt8" target="_blank" class="lokasi-image">
+        <img src="assets/img/klinik-facade.jpg" 
+             alt="Gedung Klinik Asy-Syifa Husada di Jl. Raya Takeran"
+             onerror="this.src='https://placehold.co/600x400/ecfdf5/0d9488?text=Foto+Klinik+Belum+Ada'">
+        <div class="maps-overlay">
+          <div class="maps-button">
+            <span class="material-symbols-outlined">navigation</span>
+            Buka di Google Maps
+          </div>
+        </div>
+      </a>
+
+      <div class="lokasi-info">
+        <h3>Mudah Ditemukan, Nyaman Dikunjungi</h3>
+        <p>
+          Berada di pusat Takeran, persis di sebelah apotek <strong>Kimia Farma</strong>, 
+          dengan area parkir luas dan akses jalan lebar. 
+          Gedung berlantai 2 dengan nuansa hijau toska yang menenangkan.
+        </p>
+        <div class="lokasi-features">
+          <div class="feature-item">
+            <span class="material-symbols-outlined">directions_car</span>
+            <span><strong>Parkir luas</strong> untuk mobil & motor</span>
+          </div>
+          <div class="feature-item">
+            <span class="material-symbols-outlined">accessible</span>
+            <span><strong>Ramah lansia & disabilitas</strong></span>
+          </div>
+          <div class="feature-item">
+            <span class="material-symbols-outlined">wifi</span>
+            <span><strong>WiFi gratis</strong> di ruang tunggu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gps-info">
+      <p>
+        <span class="material-symbols-outlined" style="vertical-align:-3px; font-size:1rem;">map</span>
+        <strong>Koordinat GPS:</strong> -7.5832°, 111.3981°
+      </p>
+    </div>
+  </section>
+
   <!-- Contact & Location -->
   <section class="contact-section">
     <div class="contact-card">
@@ -763,7 +1068,7 @@
           <span class="material-symbols-outlined">call</span>
           <div>
             <strong>WA Resmi</strong>: 
-            <a href="https://wa.me/087839753605" target="_blank">+62 878-3975-3605</a>
+            <a href="https://wa.me/6287839753605" target="_blank">+62 878-3975-3605</a>
           </div>
         </li>
         <li>
@@ -791,56 +1096,44 @@
   <div class="news-ticker">
     <span class="ticker-label">📰 Berita Kesehatan Hari Ini:</span>
     <div class="ticker-content" id="tickerContent">
-      Memuat berita kesehatan terkini...
+      <span>Vaksinasi lansia capai 98% di Puskesmas Takeran</span>
+      <span>Klinik Asy-Syifa layani konsultasi gigi gratis tiap Sabtu</span>
+      <span>Tips sehat Ramadan: perbanyak kurma & air putih saat sahur</span>
+      <span>DBD turun 40% berkat gerakan PSN 3M+</span>
+      <span>Rapid test antigen hasil 15 menit tersedia di Asy-Syifa</span>
     </div>
   </div>
 
   <script>
-    // ===== HOME.JS — Embedded =====
     function showJadwal() {
       window.location.href = 'jadwal-dokter.html';
     }
+    
     function goToRegister() {
       window.location.href = 'daftar.html';
     }
-    async function loadHealthNews() {
-      const tickerEl = document.getElementById('tickerContent');
-      if (!tickerEl) return;
-      try {
-        // ✅ FIXED: hapus spasi di ceid=ID:id
-        const rssUrl = 'https://news.google.com/rss/search?q=kesehatan+indonesia&hl=id&gl=ID&ceid=ID:id';
-        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(proxyUrl);
-        const data = await res.json();
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(data.contents, 'text/xml');
-        const items = Array.from(doc.querySelectorAll('item'))
-          .slice(0, 12)
-          .map(item => ({
-            title: item.querySelector('title')?.textContent?.replace(/[\u200B-\u200D\uFEFF]/g, '') || '[Berita]',
-            link: item.querySelector('link')?.textContent || '#'
-          }));
-        const repeated = [...items, ...items, ...items];
-        tickerEl.innerHTML = repeated.map(item => 
-          `<a href="${item.link}" target="_blank">${item.title}</a>`
-        ).join(' • ');
-      } catch (err) {
-        console.warn('⚠️ Fallback ke berita lokal');
-        const localNews = [
-          "Vaksinasi lansia capai 98% di Puskesmas Takeran",
-          "Klinik Asy-Syifa layani konsultasi gigi gratis tiap Sabtu",
-          "Tips sehat Ramadan: perbanyak kurma & air putih saat sahur",
-          "DBD turun 40% berkat gerakan PSN 3M+",
-          "Rapid test antigen hasil 15 menit tersedia di Asy-Syifa"
-        ];
-        tickerEl.innerHTML = [...localNews, ...localNews, ...localNews].join(' • ');
-      }
+
+    function openMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('active');
+      document.getElementById('menuOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('active');
+      document.getElementById('menuOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const panel = document.getElementById('assistant-panel');
       if (panel) setTimeout(() => panel.classList.add('show'), 800);
-      loadHealthNews();
-      setInterval(loadHealthNews, 20 * 60 * 1000);
+      
+      const tickerEl = document.getElementById('tickerContent');
+      if (tickerEl) {
+        const original = tickerEl.innerHTML;
+        tickerEl.innerHTML = `${original} ${original} ${original}`;
+      }
     });
   </script>
 </body>
