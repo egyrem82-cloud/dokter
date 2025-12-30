@@ -1,34 +1,38 @@
 # render.yaml
 services:
   - type: web
-    name: klinik-sehat-api
+    name: klinik-dokter-api
     runtime: node
-    env: node
-    region: singapore        # bisa ganti: oregon, frankfurt, etc.
-    plan: free               # atau starter/standard
-    branch: main             # sesuaikan dengan branch utama Onii-sama
-    rootDir: server          # direktori backend
-    buildCommand: |
-      npm install
-      npm run build          # jika ada (misal TypeScript)
+    region: singapore
+    plan: free
+    branch: main
+    rootDir: server
+    buildCommand: npm install
     startCommand: node app.js
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: 10000         # Render inject PORT, tapi kita lock biar aman
-      - key: DATABASE_URL
-        sync: false          # nanti diisi manual di dashboard Render
+        value: 10000
       - key: JWT_SECRET
-        generateValue: true  # Render generate otomatis (32+ chars)
+        generateValue: true
       - key: JWT_ISSUER
         value: dyraadoc-api
       - key: JWT_EXPIRES_IN
         value: 7d
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
 
   - type: static
-    name: klinik-sehat-frontend
+    name: klinik-dokter-frontend
     branch: main
-    buildCommand: echo "No build needed"
     staticPublishPath: ./public
-    envVars: []
+    buildCommand: echo "No build needed"
